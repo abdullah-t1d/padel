@@ -1,0 +1,81 @@
+{
+  "description": "Measurement-driven improvements made during the project. Values were produced by the same scripts before and after each change.",
+  "cycles": [
+    {
+      "id": "I1",
+      "technique": "Cyclomatic complexity",
+      "finding": "First measurement of the final feature set found functions above McCabe's threshold of 10.",
+      "before": {
+        "functions": 127,
+        "max_cc": 15,
+        "max_cc_function": "reports_page",
+        "over_10": 5,
+        "mean_cc": 3.4,
+        "functions_over_10": [
+          {
+            "function": "bar_chart",
+            "file": "padel_desk/web/charts.py",
+            "cc": 12
+          },
+          {
+            "function": "dashboard",
+            "file": "padel_desk/web/pages.py",
+            "cc": 11
+          },
+          {
+            "function": "booking_form",
+            "file": "padel_desk/web/pages.py",
+            "cc": 12
+          },
+          {
+            "function": "booking_detail",
+            "file": "padel_desk/web/pages.py",
+            "cc": 11
+          },
+          {
+            "function": "reports_page",
+            "file": "padel_desk/web/reports.py",
+            "cc": 15
+          }
+        ]
+      },
+      "action": "Extracted helper functions from the five HTML-rendering functions (dashboard, booking form, booking detail, reports page, bar chart). Behaviour unchanged; all tests re-run.",
+      "after_source": "cyclomatic.json (current run)"
+    },
+    {
+      "id": "I2",
+      "technique": "Mutation check (test effectiveness)",
+      "finding": "First run: 13 of 14 mutants killed (score 0.9286). Surviving mutant: Cancelled count uses the wrong status. In the existing lifecycle test the confirmed and cancelled counts were both 1, so swapping them was not detected.",
+      "before": {
+        "killed": 13,
+        "total": 14,
+        "score": 0.9286
+      },
+      "action": "Added test_counts_distinguish_confirmed_and_cancelled, which uses different confirmed and cancelled counts.",
+      "after_source": "mutation.json (current run)"
+    },
+    {
+      "id": "I3",
+      "technique": "Reliability workload",
+      "finding": "The first workload run reported 33 unexpected responses. Inspection showed they were errors in the test harness, not in the system: conflict attempts were aimed at seeded bookings in the past (correctly rejected with 400, past date) and one target booking had been cancelled concurrently (slot correctly released). No server errors occurred and the integrity audit passed.",
+      "before": {
+        "unexpected_responses": 33,
+        "server_errors": 0
+      },
+      "action": "Conflict attempts now target only future bookings created during the run, and a concurrent cancellation of the target is recognised as a valid outcome.",
+      "after_source": "workload.json (current run)"
+    },
+    {
+      "id": "I4",
+      "technique": "GQM metric M5.2 (conflicting requests rejected)",
+      "finding": "After the security changes the full run reported M5.2 = 98.46 % (64 of 65). The one 'unrejected' attempt was a booking accepted because its target had been cancelled concurrently (outcome 'released'), which is correct behaviour. The harness also counted targets that were already cancelled as 409 without sending any request, inflating the rejected count. The integrity audit (0 overlapping confirmed pairs) showed no double booking had occurred.",
+      "before": {
+        "conflicts_attempted": 65,
+        "conflicts_rejected": 64,
+        "ratio_percent": 98.46
+      },
+      "action": "Corrected the harness: 'skipped' (no request sent) and 'released' (target cancelled concurrently) outcomes are reported separately and excluded from the attempted count. No application change was needed.",
+      "after_source": "workload.json (current run)"
+    }
+  ]
+}
