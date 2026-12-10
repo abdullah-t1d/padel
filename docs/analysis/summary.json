@@ -1,0 +1,1317 @@
+{
+  "environment": {
+    "generated_at": "2026-12-10T08:33:01",
+    "python": "3.13.2",
+    "implementation": "CPython",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+    "argv": "quality/run_all.py"
+  },
+  "tools": {
+    "sourcemonitor": "SourceMonitor 3.5.16 is installed on the development machine, but it supports only C++, C, C#, VB.NET, Delphi, Java, Visual Basic 6 and HTML (vendor README). Padel Desk is written in Python with CSS and JavaScript, so SourceMonitor could not measure it. All metrics were therefore computed with the scripts in quality/, which use Python's own tokenize and ast modules and can be re-run by anyone.",
+    "coverage": "coverage.py (statement and branch coverage)",
+    "plots": "matplotlib (flowgraph images)"
+  },
+  "loc": {
+    "application": {
+      "physical": 3061,
+      "blank": 437,
+      "cloc": 235,
+      "ncloc": 2389,
+      "loc": 2624,
+      "inline_comments": 4,
+      "functions": 191,
+      "bytes": 143423,
+      "characters": 141525,
+      "es": 967,
+      "files": 23,
+      "comment_density": 0.0896
+    },
+    "python": {
+      "physical": 2714,
+      "blank": 413,
+      "cloc": 215,
+      "ncloc": 2086,
+      "loc": 2301,
+      "inline_comments": 4,
+      "functions": 178,
+      "bytes": 124464,
+      "characters": 122857,
+      "es": 967,
+      "files": 21,
+      "comment_density": 0.0934
+    },
+    "frontend": {
+      "physical": 347,
+      "blank": 24,
+      "cloc": 20,
+      "ncloc": 303,
+      "loc": 323,
+      "inline_comments": 0,
+      "functions": 13,
+      "bytes": 18959,
+      "characters": 18668,
+      "es": 0,
+      "files": 2,
+      "comment_density": 0.0619
+    },
+    "tests": {
+      "physical": 1535,
+      "blank": 278,
+      "cloc": 45,
+      "ncloc": 1212,
+      "loc": 1257,
+      "inline_comments": 22,
+      "functions": 175,
+      "bytes": 72094,
+      "characters": 71212,
+      "es": 788,
+      "files": 13,
+      "comment_density": 0.0358
+    },
+    "modules": [
+      {
+        "physical": 49,
+        "blank": 7,
+        "cloc": 8,
+        "ncloc": 34,
+        "inline_comments": 0,
+        "functions": 1,
+        "classes": 0,
+        "es": 23,
+        "loc": 42,
+        "comment_density": 0.1905,
+        "bytes": 1848,
+        "characters": 1848,
+        "file": "app.py",
+        "language": "Python"
+      },
+      {
+        "physical": 8,
+        "blank": 1,
+        "cloc": 6,
+        "ncloc": 1,
+        "inline_comments": 0,
+        "functions": 0,
+        "classes": 0,
+        "es": 1,
+        "loc": 7,
+        "comment_density": 0.8571,
+        "bytes": 243,
+        "characters": 243,
+        "file": "padel_desk/__init__.py",
+        "language": "Python"
+      },
+      {
+        "physical": 24,
+        "blank": 9,
+        "cloc": 2,
+        "ncloc": 13,
+        "inline_comments": 0,
+        "functions": 4,
+        "classes": 0,
+        "es": 4,
+        "loc": 15,
+        "comment_density": 0.1333,
+        "bytes": 736,
+        "characters": 736,
+        "file": "padel_desk/activity.py",
+        "language": "Python"
+      },
+      {
+        "physical": 193,
+        "blank": 23,
+        "cloc": 28,
+        "ncloc": 142,
+        "inline_comments": 0,
+        "functions": 9,
+        "classes": 0,
+        "es": 67,
+        "loc": 170,
+        "comment_density": 0.1647,
+        "bytes": 8796,
+        "characters": 8796,
+        "file": "padel_desk/analytics.py",
+        "language": "Python"
+      },
+      {
+        "physical": 242,
+        "blank": 33,
+        "cloc": 18,
+        "ncloc": 191,
+        "inline_comments": 0,
+        "functions": 15,
+        "classes": 0,
+        "es": 120,
+        "loc": 209,
+        "comment_density": 0.0861,
+        "bytes": 10977,
+        "characters": 10977,
+        "file": "padel_desk/bookings.py",
+        "language": "Python"
+      },
+      {
+        "physical": 34,
+        "blank": 9,
+        "cloc": 7,
+        "ncloc": 18,
+        "inline_comments": 0,
+        "functions": 0,
+        "classes": 0,
+        "es": 14,
+        "loc": 25,
+        "comment_density": 0.28,
+        "bytes": 891,
+        "characters": 891,
+        "file": "padel_desk/config.py",
+        "language": "Python"
+      },
+      {
+        "physical": 152,
+        "blank": 9,
+        "cloc": 14,
+        "ncloc": 129,
+        "inline_comments": 0,
+        "functions": 3,
+        "classes": 0,
+        "es": 20,
+        "loc": 143,
+        "comment_density": 0.0979,
+        "bytes": 5440,
+        "characters": 5440,
+        "file": "padel_desk/db.py",
+        "language": "Python"
+      },
+      {
+        "physical": 26,
+        "blank": 11,
+        "cloc": 6,
+        "ncloc": 9,
+        "inline_comments": 0,
+        "functions": 1,
+        "classes": 5,
+        "es": 3,
+        "loc": 15,
+        "comment_density": 0.4,
+        "bytes": 737,
+        "characters": 737,
+        "file": "padel_desk/errors.py",
+        "language": "Python"
+      },
+      {
+        "physical": 113,
+        "blank": 12,
+        "cloc": 17,
+        "ncloc": 84,
+        "inline_comments": 0,
+        "functions": 5,
+        "classes": 0,
+        "es": 47,
+        "loc": 101,
+        "comment_density": 0.1683,
+        "bytes": 5199,
+        "characters": 5199,
+        "file": "padel_desk/payments.py",
+        "language": "Python"
+      },
+      {
+        "physical": 30,
+        "blank": 7,
+        "cloc": 7,
+        "ncloc": 16,
+        "inline_comments": 0,
+        "functions": 3,
+        "classes": 0,
+        "es": 12,
+        "loc": 23,
+        "comment_density": 0.3043,
+        "bytes": 1106,
+        "characters": 1106,
+        "file": "padel_desk/pricing.py",
+        "language": "Python"
+      },
+      {
+        "physical": 63,
+        "blank": 7,
+        "cloc": 7,
+        "ncloc": 49,
+        "inline_comments": 1,
+        "functions": 2,
+        "classes": 0,
+        "es": 30,
+        "loc": 56,
+        "comment_density": 0.125,
+        "bytes": 2674,
+        "characters": 2611,
+        "file": "padel_desk/seed.py",
+        "language": "Python"
+      },
+      {
+        "physical": 67,
+        "blank": 13,
+        "cloc": 13,
+        "ncloc": 41,
+        "inline_comments": 0,
+        "functions": 5,
+        "classes": 1,
+        "es": 21,
+        "loc": 54,
+        "comment_density": 0.2407,
+        "bytes": 2546,
+        "characters": 2546,
+        "file": "padel_desk/settings.py",
+        "language": "Python"
+      },
+      {
+        "physical": 172,
+        "blank": 31,
+        "cloc": 17,
+        "ncloc": 124,
+        "inline_comments": 0,
+        "functions": 14,
+        "classes": 0,
+        "es": 94,
+        "loc": 141,
+        "comment_density": 0.1206,
+        "bytes": 6225,
+        "characters": 6221,
+        "file": "padel_desk/validation.py",
+        "language": "Python"
+      },
+      {
+        "physical": 1,
+        "blank": 0,
+        "cloc": 1,
+        "ncloc": 0,
+        "inline_comments": 0,
+        "functions": 0,
+        "classes": 0,
+        "es": 0,
+        "loc": 1,
+        "comment_density": 1.0,
+        "bytes": 58,
+        "characters": 58,
+        "file": "padel_desk/web/__init__.py",
+        "language": "Python"
+      },
+      {
+        "physical": 121,
+        "blank": 18,
+        "cloc": 14,
+        "ncloc": 89,
+        "inline_comments": 0,
+        "functions": 8,
+        "classes": 0,
+        "es": 61,
+        "loc": 103,
+        "comment_density": 0.1359,
+        "bytes": 5321,
+        "characters": 5200,
+        "file": "padel_desk/web/charts.py",
+        "language": "Python"
+      },
+      {
+        "physical": 74,
+        "blank": 13,
+        "cloc": 12,
+        "ncloc": 49,
+        "inline_comments": 1,
+        "functions": 5,
+        "classes": 0,
+        "es": 20,
+        "loc": 61,
+        "comment_density": 0.1967,
+        "bytes": 3524,
+        "characters": 3450,
+        "file": "padel_desk/web/exports.py",
+        "language": "Python"
+      },
+      {
+        "physical": 159,
+        "blank": 38,
+        "cloc": 4,
+        "ncloc": 117,
+        "inline_comments": 0,
+        "functions": 16,
+        "classes": 0,
+        "es": 34,
+        "loc": 121,
+        "comment_density": 0.0331,
+        "bytes": 5474,
+        "characters": 5315,
+        "file": "padel_desk/web/layout.py",
+        "language": "Python"
+      },
+      {
+        "physical": 432,
+        "blank": 55,
+        "cloc": 8,
+        "ncloc": 369,
+        "inline_comments": 0,
+        "functions": 22,
+        "classes": 0,
+        "es": 101,
+        "loc": 377,
+        "comment_density": 0.0212,
+        "bytes": 24433,
+        "characters": 24001,
+        "file": "padel_desk/web/pages.py",
+        "language": "Python"
+      },
+      {
+        "physical": 202,
+        "blank": 31,
+        "cloc": 7,
+        "ncloc": 164,
+        "inline_comments": 0,
+        "functions": 13,
+        "classes": 0,
+        "es": 56,
+        "loc": 171,
+        "comment_density": 0.0409,
+        "bytes": 12605,
+        "characters": 12403,
+        "file": "padel_desk/web/quality_page.py",
+        "language": "Python"
+      },
+      {
+        "physical": 103,
+        "blank": 16,
+        "cloc": 1,
+        "ncloc": 86,
+        "inline_comments": 0,
+        "functions": 6,
+        "classes": 0,
+        "es": 23,
+        "loc": 87,
+        "comment_density": 0.0115,
+        "bytes": 5256,
+        "characters": 5153,
+        "file": "padel_desk/web/reports.py",
+        "language": "Python"
+      },
+      {
+        "physical": 449,
+        "blank": 70,
+        "cloc": 18,
+        "ncloc": 361,
+        "inline_comments": 2,
+        "functions": 46,
+        "classes": 5,
+        "es": 216,
+        "loc": 379,
+        "comment_density": 0.0475,
+        "bytes": 20375,
+        "characters": 19926,
+        "file": "padel_desk/web/server.py",
+        "language": "Python"
+      },
+      {
+        "physical": 288,
+        "blank": 18,
+        "cloc": 15,
+        "ncloc": 255,
+        "inline_comments": 0,
+        "functions": 0,
+        "classes": 0,
+        "es": null,
+        "loc": 270,
+        "comment_density": 0.0556,
+        "bytes": 16571,
+        "characters": 16283,
+        "file": "static/style.css",
+        "language": "CSS"
+      },
+      {
+        "physical": 59,
+        "blank": 6,
+        "cloc": 5,
+        "ncloc": 48,
+        "inline_comments": 0,
+        "functions": 13,
+        "classes": 0,
+        "es": null,
+        "loc": 53,
+        "comment_density": 0.0943,
+        "bytes": 2388,
+        "characters": 2385,
+        "file": "static/app.js",
+        "language": "JavaScript"
+      }
+    ]
+  },
+  "halstead": {
+    "key_functions": [
+      {
+        "title": "Booking validation",
+        "function": "validate_booking",
+        "file": "padel_desk/validation.py",
+        "n1": 27,
+        "n2": 18,
+        "N1": 106,
+        "N2": 55,
+        "n": 45,
+        "N": 161,
+        "V": 884.19,
+        "D": 41.25,
+        "E": 36472.77,
+        "T_seconds": 2026.3
+      },
+      {
+        "title": "Booking conflict detection",
+        "function": "find_conflicts",
+        "file": "padel_desk/bookings.py",
+        "n1": 17,
+        "n2": 14,
+        "N1": 31,
+        "N2": 21,
+        "n": 31,
+        "N": 52,
+        "V": 257.62,
+        "D": 12.75,
+        "E": 3284.63,
+        "T_seconds": 182.5
+      },
+      {
+        "title": "Booking creation",
+        "function": "create_booking",
+        "file": "padel_desk/bookings.py",
+        "n1": 27,
+        "n2": 41,
+        "N1": 104,
+        "N2": 84,
+        "n": 68,
+        "N": 188,
+        "V": 1144.44,
+        "D": 27.66,
+        "E": 31653.62,
+        "T_seconds": 1758.5
+      },
+      {
+        "title": "Payment processing",
+        "function": "process_payment",
+        "file": "padel_desk/payments.py",
+        "n1": 29,
+        "n2": 37,
+        "N1": 113,
+        "N2": 70,
+        "n": 66,
+        "N": 183,
+        "V": 1106.12,
+        "D": 27.43,
+        "E": 30343.68,
+        "T_seconds": 1685.8
+      },
+      {
+        "title": "Cancellation and refund",
+        "function": "cancel_booking",
+        "file": "padel_desk/bookings.py",
+        "n1": 19,
+        "n2": 22,
+        "N1": 58,
+        "N2": 49,
+        "n": 41,
+        "N": 107,
+        "V": 573.26,
+        "D": 21.16,
+        "E": 12129.62,
+        "T_seconds": 673.9
+      },
+      {
+        "title": "Refund processing",
+        "function": "refund_captured_payment",
+        "file": "padel_desk/payments.py",
+        "n1": 15,
+        "n2": 21,
+        "N1": 54,
+        "N2": 40,
+        "n": 36,
+        "N": 94,
+        "V": 485.97,
+        "D": 14.29,
+        "E": 6942.47,
+        "T_seconds": 385.7
+      }
+    ],
+    "module_sum": {
+      "N1": 6556,
+      "N2": 4521,
+      "V": 85933.97,
+      "E": 7902226.37,
+      "T_hours": 121.95
+    }
+  },
+  "cyclomatic": {
+    "summary": {
+      "functions": 178,
+      "total_cc": 542,
+      "mean_cc": 3.04,
+      "max_cc": 10,
+      "max_cc_function": "bookings_list",
+      "over_10": 0,
+      "share_at_most_10": 1.0,
+      "risk_bands": {
+        "low": 156,
+        "moderate": 22,
+        "high": 0,
+        "very high": 0
+      },
+      "graph_vs_count_mismatches": []
+    },
+    "key_functions": [
+      {
+        "title": "Booking validation",
+        "function": "validate_booking",
+        "file": "padel_desk/validation.py",
+        "nodes": 12,
+        "edges": 15,
+        "predicate_nodes": 4,
+        "vg": 5,
+        "cc": 5,
+        "image": "docs/analysis/flowgraphs/validate_booking.png"
+      },
+      {
+        "title": "Booking conflict detection",
+        "function": "find_conflicts",
+        "file": "padel_desk/bookings.py",
+        "nodes": 10,
+        "edges": 13,
+        "predicate_nodes": 4,
+        "vg": 5,
+        "cc": 5,
+        "image": "docs/analysis/flowgraphs/find_conflicts.png"
+      },
+      {
+        "title": "Booking creation",
+        "function": "create_booking",
+        "file": "padel_desk/bookings.py",
+        "nodes": 7,
+        "edges": 8,
+        "predicate_nodes": 2,
+        "vg": 3,
+        "cc": 3,
+        "image": "docs/analysis/flowgraphs/create_booking.png"
+      },
+      {
+        "title": "Payment processing",
+        "function": "process_payment",
+        "file": "padel_desk/payments.py",
+        "nodes": 14,
+        "edges": 19,
+        "predicate_nodes": 6,
+        "vg": 7,
+        "cc": 7,
+        "image": "docs/analysis/flowgraphs/process_payment.png"
+      },
+      {
+        "title": "Cancellation and refund",
+        "function": "cancel_booking",
+        "file": "padel_desk/bookings.py",
+        "nodes": 7,
+        "edges": 8,
+        "predicate_nodes": 2,
+        "vg": 3,
+        "cc": 3,
+        "image": "docs/analysis/flowgraphs/cancel_booking.png"
+      },
+      {
+        "title": "Refund processing",
+        "function": "refund_captured_payment",
+        "file": "padel_desk/payments.py",
+        "nodes": 5,
+        "edges": 5,
+        "predicate_nodes": 1,
+        "vg": 2,
+        "cc": 2,
+        "image": "docs/analysis/flowgraphs/refund_captured_payment.png"
+      }
+    ],
+    "top": [
+      {
+        "file": "padel_desk/web/pages.py",
+        "function": "bookings_list",
+        "line": 292,
+        "end_line": 320,
+        "nodes": 3,
+        "edges": 2,
+        "components": 1,
+        "predicate_nodes": 0,
+        "binary_decisions": 0,
+        "vg": 1,
+        "decisions": {
+          "if": 0,
+          "loop": 0,
+          "except": 0,
+          "boolean": 0,
+          "hidden": 9,
+          "total": 9
+        },
+        "cc": 10,
+        "consistent": true,
+        "risk": "moderate"
+      },
+      {
+        "file": "padel_desk/web/server.py",
+        "function": "_dispatch",
+        "line": 373,
+        "end_line": 393,
+        "nodes": 13,
+        "edges": 18,
+        "components": 1,
+        "predicate_nodes": 4,
+        "binary_decisions": 6,
+        "vg": 7,
+        "decisions": {
+          "if": 2,
+          "loop": 0,
+          "except": 3,
+          "boolean": 1,
+          "hidden": 3,
+          "total": 9
+        },
+        "cc": 10,
+        "consistent": true,
+        "risk": "moderate"
+      },
+      {
+        "file": "padel_desk/analytics.py",
+        "function": "summary",
+        "line": 31,
+        "end_line": 69,
+        "nodes": 3,
+        "edges": 2,
+        "components": 1,
+        "predicate_nodes": 0,
+        "binary_decisions": 0,
+        "vg": 1,
+        "decisions": {
+          "if": 0,
+          "loop": 0,
+          "except": 0,
+          "boolean": 0,
+          "hidden": 8,
+          "total": 8
+        },
+        "cc": 9,
+        "consistent": true,
+        "risk": "moderate"
+      },
+      {
+        "file": "padel_desk/web/charts.py",
+        "function": "bar_chart",
+        "line": 76,
+        "end_line": 105,
+        "nodes": 12,
+        "edges": 15,
+        "components": 1,
+        "predicate_nodes": 4,
+        "binary_decisions": 4,
+        "vg": 5,
+        "decisions": {
+          "if": 2,
+          "loop": 2,
+          "except": 0,
+          "boolean": 0,
+          "hidden": 4,
+          "total": 8
+        },
+        "cc": 9,
+        "consistent": true,
+        "risk": "moderate"
+      },
+      {
+        "file": "padel_desk/bookings.py",
+        "function": "availability",
+        "line": 222,
+        "end_line": 242,
+        "nodes": 11,
+        "edges": 14,
+        "components": 1,
+        "predicate_nodes": 4,
+        "binary_decisions": 4,
+        "vg": 5,
+        "decisions": {
+          "if": 1,
+          "loop": 3,
+          "except": 0,
+          "boolean": 0,
+          "hidden": 3,
+          "total": 7
+        },
+        "cc": 8,
+        "consistent": true,
+        "risk": "moderate"
+      },
+      {
+        "file": "padel_desk/pricing.py",
+        "function": "calculate_price",
+        "line": 14,
+        "end_line": 25,
+        "nodes": 12,
+        "edges": 16,
+        "components": 1,
+        "predicate_nodes": 5,
+        "binary_decisions": 5,
+        "vg": 6,
+        "decisions": {
+          "if": 2,
+          "loop": 1,
+          "except": 0,
+          "boolean": 2,
+          "hidden": 2,
+          "total": 7
+        },
+        "cc": 8,
+        "consistent": true,
+        "risk": "moderate"
+      },
+      {
+        "file": "padel_desk/bookings.py",
+        "function": "search_bookings",
+        "line": 187,
+        "end_line": 208,
+        "nodes": 12,
+        "edges": 16,
+        "components": 1,
+        "predicate_nodes": 5,
+        "binary_decisions": 5,
+        "vg": 6,
+        "decisions": {
+          "if": 4,
+          "loop": 1,
+          "except": 0,
+          "boolean": 0,
+          "hidden": 1,
+          "total": 6
+        },
+        "cc": 7,
+        "consistent": true,
+        "risk": "moderate"
+      },
+      {
+        "file": "padel_desk/payments.py",
+        "function": "process_payment",
+        "line": 19,
+        "end_line": 60,
+        "nodes": 14,
+        "edges": 19,
+        "components": 1,
+        "predicate_nodes": 6,
+        "binary_decisions": 6,
+        "vg": 7,
+        "decisions": {
+          "if": 5,
+          "loop": 0,
+          "except": 1,
+          "boolean": 0,
+          "hidden": 0,
+          "total": 6
+        },
+        "cc": 7,
+        "consistent": true,
+        "risk": "moderate"
+      },
+      {
+        "file": "padel_desk/seed.py",
+        "function": "_seed_one",
+        "line": 39,
+        "end_line": 63,
+        "nodes": 12,
+        "edges": 16,
+        "components": 1,
+        "predicate_nodes": 5,
+        "binary_decisions": 5,
+        "vg": 6,
+        "decisions": {
+          "if": 2,
+          "loop": 0,
+          "except": 2,
+          "boolean": 1,
+          "hidden": 1,
+          "total": 6
+        },
+        "cc": 7,
+        "consistent": true,
+        "risk": "moderate"
+      },
+      {
+        "file": "padel_desk/settings.py",
+        "function": "load",
+        "line": 55,
+        "end_line": 67,
+        "nodes": 3,
+        "edges": 2,
+        "components": 1,
+        "predicate_nodes": 0,
+        "binary_decisions": 0,
+        "vg": 1,
+        "decisions": {
+          "if": 0,
+          "loop": 0,
+          "except": 0,
+          "boolean": 0,
+          "hidden": 6,
+          "total": 6
+        },
+        "cc": 7,
+        "consistent": true,
+        "risk": "moderate"
+      },
+      {
+        "file": "padel_desk/web/charts.py",
+        "function": "hbar_list",
+        "line": 108,
+        "end_line": 121,
+        "nodes": 8,
+        "edges": 9,
+        "components": 1,
+        "predicate_nodes": 2,
+        "binary_decisions": 2,
+        "vg": 3,
+        "decisions": {
+          "if": 1,
+          "loop": 1,
+          "except": 0,
+          "boolean": 0,
+          "hidden": 4,
+          "total": 6
+        },
+        "cc": 7,
+        "consistent": true,
+        "risk": "moderate"
+      },
+      {
+        "file": "padel_desk/web/pages.py",
+        "function": "courts_page",
+        "line": 139,
+        "end_line": 190,
+        "nodes": 11,
+        "edges": 13,
+        "components": 1,
+        "predicate_nodes": 3,
+        "binary_decisions": 3,
+        "vg": 4,
+        "decisions": {
+          "if": 1,
+          "loop": 2,
+          "except": 0,
+          "boolean": 0,
+          "hidden": 3,
+          "total": 6
+        },
+        "cc": 7,
+        "consistent": true,
+        "risk": "moderate"
+      }
+    ]
+  },
+  "function_points": {
+    "ufc": 116,
+    "gsc_sum": 31,
+    "tcf": 0.96,
+    "fp": 111.36,
+    "fp_rounded": 111,
+    "counts": {
+      "EI": 4,
+      "EO": 9,
+      "EQ": 3,
+      "EIF": 1,
+      "ILF": 4
+    },
+    "summary_table": [
+      {
+        "type": "EI",
+        "name": "External inputs",
+        "simple": {
+          "count": 0,
+          "weight": 3,
+          "points": 0
+        },
+        "average": {
+          "count": 2,
+          "weight": 4,
+          "points": 8
+        },
+        "complex": {
+          "count": 2,
+          "weight": 6,
+          "points": 12
+        },
+        "total": 20
+      },
+      {
+        "type": "EO",
+        "name": "External outputs",
+        "simple": {
+          "count": 1,
+          "weight": 4,
+          "points": 4
+        },
+        "average": {
+          "count": 5,
+          "weight": 5,
+          "points": 25
+        },
+        "complex": {
+          "count": 3,
+          "weight": 7,
+          "points": 21
+        },
+        "total": 50
+      },
+      {
+        "type": "EQ",
+        "name": "External inquiries",
+        "simple": {
+          "count": 1,
+          "weight": 3,
+          "points": 3
+        },
+        "average": {
+          "count": 2,
+          "weight": 4,
+          "points": 8
+        },
+        "complex": {
+          "count": 0,
+          "weight": 6,
+          "points": 0
+        },
+        "total": 11
+      },
+      {
+        "type": "ILF",
+        "name": "Internal logical files",
+        "simple": {
+          "count": 4,
+          "weight": 5,
+          "points": 20
+        },
+        "average": {
+          "count": 0,
+          "weight": 7,
+          "points": 0
+        },
+        "complex": {
+          "count": 0,
+          "weight": 10,
+          "points": 0
+        },
+        "total": 20
+      },
+      {
+        "type": "EIF",
+        "name": "External interface files",
+        "simple": {
+          "count": 0,
+          "weight": 7,
+          "points": 0
+        },
+        "average": {
+          "count": 0,
+          "weight": 10,
+          "points": 0
+        },
+        "complex": {
+          "count": 1,
+          "weight": 15,
+          "points": 15
+        },
+        "total": 15
+      }
+    ],
+    "sensitivity": {
+      "ifpug_weights_ufc": 119,
+      "ifpug_weights_fp": 114.24,
+      "courts_excluded_ufc": 111,
+      "courts_excluded_fp": 106.56,
+      "all_average_ufc": 111
+    },
+    "ncloc_per_fp": 21.5
+  },
+  "cocomo": {
+    "selected": {
+      "mode": "organic",
+      "a": 3.2,
+      "b": 1.05,
+      "c": 2.5,
+      "d": 0.38,
+      "kloc": 2.389,
+      "effort_pm": 7.99,
+      "duration_months": 5.51,
+      "staff": 1.45,
+      "cost_sar": 119800.0
+    },
+    "all_modes": [
+      {
+        "mode": "organic",
+        "a": 3.2,
+        "b": 1.05,
+        "c": 2.5,
+        "d": 0.38,
+        "kloc": 2.389,
+        "effort_pm": 7.99,
+        "duration_months": 5.51,
+        "staff": 1.45,
+        "cost_sar": 119800.0
+      },
+      {
+        "mode": "semi-detached",
+        "a": 3.0,
+        "b": 1.12,
+        "c": 2.5,
+        "d": 0.35,
+        "kloc": 2.389,
+        "effort_pm": 7.96,
+        "duration_months": 5.17,
+        "staff": 1.54,
+        "cost_sar": 119300.0
+      },
+      {
+        "mode": "embedded",
+        "a": 2.8,
+        "b": 1.2,
+        "c": 2.5,
+        "d": 0.32,
+        "kloc": 2.389,
+        "effort_pm": 7.96,
+        "duration_months": 4.86,
+        "staff": 1.64,
+        "cost_sar": 119400.0
+      }
+    ],
+    "sensitivity": {
+      "python_only": {
+        "mode": "organic",
+        "a": 3.2,
+        "b": 1.05,
+        "c": 2.5,
+        "d": 0.38,
+        "kloc": 2.086,
+        "effort_pm": 6.93,
+        "duration_months": 5.22,
+        "staff": 1.33,
+        "cost_sar": 103900.0
+      },
+      "including_tests": {
+        "mode": "organic",
+        "a": 3.2,
+        "b": 1.05,
+        "c": 2.5,
+        "d": 0.38,
+        "kloc": 3.601,
+        "effort_pm": 12.29,
+        "duration_months": 6.48,
+        "staff": 1.89,
+        "cost_sar": 184300.0
+      }
+    },
+    "cost_per_person_month_sar": 15000,
+    "mode_reason": "Small team of two students, a well-understood problem (booking and payment records), no hardware or real-time constraints and no regulated external interfaces: this matches the course description of an organic project."
+  },
+  "maintainability": {
+    "functions_measured": 178,
+    "functions_skipped": 0,
+    "mean_MI": 112.16,
+    "min_MI": 69.46,
+    "min_function": "courts_page",
+    "bands": {
+      "high": 161,
+      "moderate": 17,
+      "low": 0
+    },
+    "share_at_least_65": 1.0
+  },
+  "tests": {
+    "total": 133,
+    "passed": 133,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "duration_seconds": 8.53,
+    "pass_rate": 1.0,
+    "by_module": {
+      "test_analytics": {
+        "category": "Dashboard and report accuracy",
+        "passed": 10,
+        "failed": 0,
+        "error": 0,
+        "skipped": 0
+      },
+      "test_app": {
+        "category": "Command-line launcher",
+        "passed": 2,
+        "failed": 0,
+        "error": 0,
+        "skipped": 0
+      },
+      "test_bookings": {
+        "category": "Booking creation, overlap, modification and cancellation",
+        "passed": 26,
+        "failed": 0,
+        "error": 0,
+        "skipped": 0
+      },
+      "test_concurrency": {
+        "category": "Concurrent booking and payment attempts",
+        "passed": 7,
+        "failed": 0,
+        "error": 0,
+        "skipped": 0
+      },
+      "test_payments": {
+        "category": "Simulated payments, duplicates and refunds",
+        "passed": 11,
+        "failed": 0,
+        "error": 0,
+        "skipped": 0
+      },
+      "test_persistence": {
+        "category": "Database persistence and constraints",
+        "passed": 4,
+        "failed": 0,
+        "error": 0,
+        "skipped": 0
+      },
+      "test_pricing": {
+        "category": "Price calculation",
+        "passed": 7,
+        "failed": 0,
+        "error": 0,
+        "skipped": 0
+      },
+      "test_quality_tools": {
+        "category": "Measurement toolkit verification",
+        "passed": 17,
+        "failed": 0,
+        "error": 0,
+        "skipped": 0
+      },
+      "test_security": {
+        "category": "Settings, security headers, origin check, rate limit, CSV safety",
+        "passed": 13,
+        "failed": 0,
+        "error": 0,
+        "skipped": 0
+      },
+      "test_validation": {
+        "category": "Validation, invalid input and boundary values",
+        "passed": 20,
+        "failed": 0,
+        "error": 0,
+        "skipped": 0
+      },
+      "test_web": {
+        "category": "HTTP integration tests and CSV exports",
+        "passed": 16,
+        "failed": 0,
+        "error": 0,
+        "skipped": 0
+      }
+    }
+  },
+  "coverage": {
+    "tool": "coverage.py 7.18.0",
+    "percent_combined": 97.25,
+    "statement_percent": 98.31,
+    "branch_percent": 92.66,
+    "totals": {
+      "statements": 1243,
+      "covered_statements": 1222,
+      "missing": 21,
+      "branches": 286,
+      "covered_branches": 265,
+      "partial_branches": 21
+    }
+  },
+  "requirements": {
+    "total": 23,
+    "covered": 23,
+    "percent": 100.0
+  },
+  "mutation": {
+    "total": 14,
+    "killed": 14,
+    "score": 1.0
+  },
+  "workload": {
+    "worst_page_p95_ms": 37.39,
+    "booking_creation_p95_ms": 29.83,
+    "reliability": {
+      "threads": 8,
+      "operations": 600,
+      "elapsed_seconds": 3.68,
+      "throughput_rps": 163.1,
+      "failures": 0,
+      "failure_rate": 0.0,
+      "server_errors": 0,
+      "invalid_inputs": 65,
+      "invalid_inputs_rejected": 65,
+      "conflicts_attempted": 63,
+      "conflicts_rejected": 63,
+      "conflicts_skipped": 9,
+      "conflicts_released": 1
+    },
+    "integrity": {
+      "overlapping_booking_pairs": 0,
+      "bookings_with_duplicate_payments": 0,
+      "paid_bookings_without_payment": 0,
+      "cancelled_bookings_not_refunded": 0,
+      "refunds_not_matching_payment": 0,
+      "ledger_difference": 0,
+      "passed": true
+    }
+  },
+  "gqm": {
+    "metrics_total": 23,
+    "metrics_met": 22,
+    "goals": [
+      {
+        "id": "G1",
+        "name": "Functional correctness",
+        "met": true
+      },
+      {
+        "id": "G2",
+        "name": "Reliability",
+        "met": true
+      },
+      {
+        "id": "G3",
+        "name": "Maintainability",
+        "met": false
+      },
+      {
+        "id": "G4",
+        "name": "Performance efficiency",
+        "met": true
+      },
+      {
+        "id": "G5",
+        "name": "Booking integrity",
+        "met": true
+      },
+      {
+        "id": "G6",
+        "name": "Payment consistency",
+        "met": true
+      }
+    ]
+  },
+  "limitations": [
+    "Function Point classification (item types, DET/FTR/RET counts, the 14 GSC ratings) is a manual, subjective judgement; a different analyst could reasonably obtain a slightly different count.",
+    "COCOMO was calibrated on large 1970s projects; for about 2 KLOC its estimate is only indicative, and the cost in SAR depends entirely on the stated person-month cost assumption.",
+    "Halstead counting rules for Python were adapted from the lecture's C rules; other tools that use different rules give different absolute values.",
+    "Performance values were measured on one development laptop with a local SQLite file and no network; they are not production benchmarks.",
+    "Mutation testing used a small hand-written set of mutants that target the business rules, not an exhaustive automatic mutant generator.",
+    "The application has no authentication or CSRF protection because it is a local single-user academic demo; these would be required before any real deployment.",
+    "Payments are simulated ledger records; no payment provider, card data or real money is involved."
+  ],
+  "recommendations": [
+    "Add authentication, roles (manager, front desk) and CSRF tokens before multi-user deployment.",
+    "Move HTML generation into template files to reduce the size of the view functions (largest Halstead volumes are in the web layer).",
+    "Raise comment density in the web layer by documenting the remaining view helpers.",
+    "Track defects found after delivery to measure defect density (defects per KLOC and per FP).",
+    "Repeat the workload on the deployment hardware and add an end-to-end browser test."
+  ]
+}

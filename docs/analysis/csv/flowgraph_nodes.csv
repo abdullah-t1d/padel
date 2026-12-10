@@ -1,0 +1,56 @@
+function,node,kind,source_lines,label
+validate_booking,1,start,109,def validate_booking(...)
+validate_booking,2,stmt,116 117 118 119 120 121 122 123 124 125 126,errors = {}
+validate_booking,3,decision,127,"for (field, (value, error)) in checks"
+validate_booking,4,decision,128,error
+validate_booking,5,stmt,129,errors[field] = error
+validate_booking,6,stmt,131,cleaned[field] = value
+validate_booking,7,decision,132,not errors
+validate_booking,8,stmt,133,"errors = schedule_errors(cleaned, now)"
+validate_booking,9,decision,134,errors
+validate_booking,10,stmt,135,raise ValidationError('Please correct the hig...
+validate_booking,11,stmt,136 137 138,cleaned['end_hour'] = cleaned['start_hour'] +...
+validate_booking,12,stop,138,exit
+find_conflicts,1,start,43,def find_conflicts(...)
+find_conflicts,2,stmt,49 50 51 52 53,"rows = conn.execute(""SELECT id, reference, st..."
+find_conflicts,3,decision,54,for row in rows
+find_conflicts,4,decision,55,row['id'] == exclude_id
+find_conflicts,5,stmt,56,continue
+find_conflicts,6,decision,57,row['start_hour'] < end_hour
+find_conflicts,7,decision,57,start_hour < row['end_hour']
+find_conflicts,8,stmt,58,conflicts.append(row)
+find_conflicts,9,stmt,59,return conflicts
+find_conflicts,10,stop,59,exit
+create_booking,1,start,76,def create_booking(...)
+create_booking,2,decision,78 79 80 81 82 83 84,try
+create_booking,3,decision,85 86 87 88,conflicts
+create_booking,4,stmt,89,raise _conflict_error(conflicts)
+create_booking,5,stmt,90 91 92 93 94 95 96 97 98 99 100 101 102 107,next_id = conn.execute('SELECT COALESCE(MAX(i...
+create_booking,6,stmt,103 105 106,except sqlite3.IntegrityError
+create_booking,7,stop,107,exit
+process_payment,1,start,19,def process_payment(...)
+process_payment,2,decision,27 28 29,try
+process_payment,3,decision,30 31,idempotency_key
+process_payment,4,decision,32 33 34 35,previous is not None
+process_payment,5,stmt,36,"return get_transaction(conn, previous['id'])"
+process_payment,6,decision,37 38 39,booking is None
+process_payment,7,stmt,40,raise NotFoundError('Booking not found.')
+process_payment,8,decision,41,booking['status'] != 'confirmed'
+process_payment,9,stmt,42,raise PaymentError('A cancelled booking canno...
+process_payment,10,decision,43,booking['payment_status'] == 'paid'
+process_payment,11,stmt,44,"raise PaymentError(f""Booking {booking['refere..."
+process_payment,12,stmt,45 46 47 48 49 50 51 52 53 54 55 56 60,"txn_id, reference = _next_reference(conn)"
+process_payment,13,stmt,57 58 59,except sqlite3.IntegrityError
+process_payment,14,stop,60,exit
+cancel_booking,1,start,163,def cancel_booking(...)
+cancel_booking,2,decision,165 166 167 168 169 170 171,payment_status == 'paid'
+cancel_booking,3,stmt,172 173 174,refund = payments.refund_captured_payment(con...
+cancel_booking,4,decision,175 176 177 178 179 180 181,refund
+cancel_booking,5,stmt,182,"detail += f"", {pricing.format_sar(refund['amo..."
+cancel_booking,6,stmt,183 184,"activity.log(conn, 'booking_cancelled', 'book..."
+cancel_booking,7,stop,184,exit
+refund_captured_payment,1,start,63,def refund_captured_payment(...)
+refund_captured_payment,2,decision,69 70 71 72,payment is None
+refund_captured_payment,3,stmt,73,return None
+refund_captured_payment,4,stmt,74 75 76 77 78 79 80 81 82 83 84 85,"txn_id, reference = _next_reference(conn)"
+refund_captured_payment,5,stop,85,exit

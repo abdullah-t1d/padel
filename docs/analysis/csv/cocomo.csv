@@ -1,0 +1,6 @@
+size_basis,selected,mode,a,b,c,d,kloc,effort_pm,duration_months,staff,cost_sar
+application NCLOC,yes,organic,3.2,1.05,2.5,0.38,2.389,7.99,5.51,1.45,119800.0
+application NCLOC,no,semi-detached,3.0,1.12,2.5,0.35,2.389,7.96,5.17,1.54,119300.0
+application NCLOC,no,embedded,2.8,1.2,2.5,0.32,2.389,7.96,4.86,1.64,119400.0
+sensitivity: python_only,no,organic,3.2,1.05,2.5,0.38,2.086,6.93,5.22,1.33,103900.0
+sensitivity: including_tests,no,organic,3.2,1.05,2.5,0.38,3.601,12.29,6.48,1.89,184300.0

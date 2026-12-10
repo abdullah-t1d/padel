@@ -1,0 +1,98 @@
+[
+  {
+    "file": "gqm_metrics.csv",
+    "rows": 23
+  },
+  {
+    "file": "requirements_traceability.csv",
+    "rows": 23
+  },
+  {
+    "file": "loc_files.csv",
+    "rows": 53
+  },
+  {
+    "file": "loc_summary.csv",
+    "rows": 5
+  },
+  {
+    "file": "function_points_items.csv",
+    "rows": 21
+  },
+  {
+    "file": "function_points_ufc_table.csv",
+    "rows": 5
+  },
+  {
+    "file": "function_points_gsc.csv",
+    "rows": 14
+  },
+  {
+    "file": "function_points_calculation.csv",
+    "rows": 9
+  },
+  {
+    "file": "cocomo.csv",
+    "rows": 5
+  },
+  {
+    "file": "halstead_functions.csv",
+    "rows": 178
+  },
+  {
+    "file": "halstead_modules.csv",
+    "rows": 21
+  },
+  {
+    "file": "halstead_key_functions.csv",
+    "rows": 6
+  },
+  {
+    "file": "halstead_key_tokens.csv",
+    "rows": 287
+  },
+  {
+    "file": "cyclomatic_functions.csv",
+    "rows": 178
+  },
+  {
+    "file": "flowgraph_nodes.csv",
+    "rows": 55
+  },
+  {
+    "file": "flowgraph_edges.csv",
+    "rows": 68
+  },
+  {
+    "file": "flowgraph_basis_paths.csv",
+    "rows": 25
+  },
+  {
+    "file": "test_results.csv",
+    "rows": 133
+  },
+  {
+    "file": "test_summary.csv",
+    "rows": 12
+  },
+  {
+    "file": "coverage_files.csv",
+    "rows": 22
+  },
+  {
+    "file": "maintainability_functions.csv",
+    "rows": 178
+  },
+  {
+    "file": "mutation_results.csv",
+    "rows": 14
+  },
+  {
+    "file": "workload_response_times.csv",
+    "rows": 10
+  },
+  {
+    "file": "workload_reliability.csv",
+    "rows": 14
+  }
+]

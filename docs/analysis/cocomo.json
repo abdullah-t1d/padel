@@ -1,0 +1,82 @@
+{
+  "method": "Basic COCOMO estimate (course Chapter 4; Boehm 1981).\n\n    Effort   E    = a x KLOC^b        person-months\n    Duration TDEV = c x E^d           months\n    Staffing S    = E / TDEV          average persons\n    Cost     C    = E x (cost of one person-month)\n\nConstants from the course table:\n    organic        a = 3.2  b = 1.05  c = 2.5  d = 0.38\n    semi-detached  a = 3.0  b = 1.12  c = 2.5  d = 0.35\n    embedded       a = 2.8  b = 1.20  c = 2.5  d = 0.32\n\nSize input: delivered application code measured as NCLOC (comments and\nblank lines excluded, tests and measurement scripts excluded).\n",
+  "mode_reason": "Small team of two students, a well-understood problem (booking and payment records), no hardware or real-time constraints and no regulated external interfaces: this matches the course description of an organic project.",
+  "cost_per_person_month_sar": 15000,
+  "size_ncloc": 2389,
+  "selected": {
+    "mode": "organic",
+    "a": 3.2,
+    "b": 1.05,
+    "c": 2.5,
+    "d": 0.38,
+    "kloc": 2.389,
+    "effort_pm": 7.99,
+    "duration_months": 5.51,
+    "staff": 1.45,
+    "cost_sar": 119800.0
+  },
+  "all_modes": [
+    {
+      "mode": "organic",
+      "a": 3.2,
+      "b": 1.05,
+      "c": 2.5,
+      "d": 0.38,
+      "kloc": 2.389,
+      "effort_pm": 7.99,
+      "duration_months": 5.51,
+      "staff": 1.45,
+      "cost_sar": 119800.0
+    },
+    {
+      "mode": "semi-detached",
+      "a": 3.0,
+      "b": 1.12,
+      "c": 2.5,
+      "d": 0.35,
+      "kloc": 2.389,
+      "effort_pm": 7.96,
+      "duration_months": 5.17,
+      "staff": 1.54,
+      "cost_sar": 119300.0
+    },
+    {
+      "mode": "embedded",
+      "a": 2.8,
+      "b": 1.2,
+      "c": 2.5,
+      "d": 0.32,
+      "kloc": 2.389,
+      "effort_pm": 7.96,
+      "duration_months": 4.86,
+      "staff": 1.64,
+      "cost_sar": 119400.0
+    }
+  ],
+  "sensitivity": {
+    "python_only": {
+      "mode": "organic",
+      "a": 3.2,
+      "b": 1.05,
+      "c": 2.5,
+      "d": 0.38,
+      "kloc": 2.086,
+      "effort_pm": 6.93,
+      "duration_months": 5.22,
+      "staff": 1.33,
+      "cost_sar": 103900.0
+    },
+    "including_tests": {
+      "mode": "organic",
+      "a": 3.2,
+      "b": 1.05,
+      "c": 2.5,
+      "d": 0.38,
+      "kloc": 3.601,
+      "effort_pm": 12.29,
+      "duration_months": 6.48,
+      "staff": 1.89,
+      "cost_sar": 184300.0
+    }
+  }
+}

@@ -1,0 +1,13 @@
+module,category,passed,failed,errors,skipped
+test_analytics,Dashboard and report accuracy,10,0,0,0
+test_app,Command-line launcher,2,0,0,0
+test_bookings,"Booking creation, overlap, modification and cancellation",26,0,0,0
+test_concurrency,Concurrent booking and payment attempts,7,0,0,0
+test_payments,"Simulated payments, duplicates and refunds",11,0,0,0
+test_persistence,Database persistence and constraints,4,0,0,0
+test_pricing,Price calculation,7,0,0,0
+test_quality_tools,Measurement toolkit verification,17,0,0,0
+test_security,"Settings, security headers, origin check, rate limit, CSV safety",13,0,0,0
+test_validation,"Validation, invalid input and boundary values",20,0,0,0
+test_web,HTTP integration tests and CSV exports,16,0,0,0
+TOTAL,,133,0,0,0

@@ -1,0 +1,78 @@
+{
+  "method": "Mutation check: do the tests detect deliberately injected faults?\n\nEach mutant changes one business rule in a temporary copy of the project.\nThe whole test suite is run against the copy; the mutant is \"killed\" when at\nleast one test fails. Mutation score = killed / total mutants.\nThe original source files are never modified.\n",
+  "mutants": [
+    {
+      "file": "padel_desk/bookings.py",
+      "description": "Conflict check treats back-to-back bookings as overlapping",
+      "status": "killed"
+    },
+    {
+      "file": "padel_desk/bookings.py",
+      "description": "Edit no longer ignores the booking being edited",
+      "status": "killed"
+    },
+    {
+      "file": "padel_desk/bookings.py",
+      "description": "Cancellation does not refund paid bookings",
+      "status": "killed"
+    },
+    {
+      "file": "padel_desk/bookings.py",
+      "description": "Edit refunds when the price is unchanged instead of when it changes",
+      "status": "killed"
+    },
+    {
+      "file": "padel_desk/validation.py",
+      "description": "Yesterday accepted as a booking date",
+      "status": "killed"
+    },
+    {
+      "file": "padel_desk/validation.py",
+      "description": "Five-hour bookings accepted",
+      "status": "killed"
+    },
+    {
+      "file": "padel_desk/validation.py",
+      "description": "Hours that already started today accepted",
+      "status": "killed"
+    },
+    {
+      "file": "padel_desk/pricing.py",
+      "description": "Peak pricing starts one hour late",
+      "status": "killed"
+    },
+    {
+      "file": "padel_desk/payments.py",
+      "description": "Application-level duplicate payment check removed",
+      "status": "killed"
+    },
+    {
+      "file": "padel_desk/payments.py",
+      "description": "Cancelled bookings can be paid",
+      "status": "killed"
+    },
+    {
+      "file": "padel_desk/analytics.py",
+      "description": "Net revenue ignores refunds",
+      "status": "killed"
+    },
+    {
+      "file": "padel_desk/analytics.py",
+      "description": "Cancelled count uses the wrong status",
+      "status": "killed"
+    },
+    {
+      "file": "padel_desk/db.py",
+      "description": "Database overlap trigger disabled (insert)",
+      "status": "killed"
+    },
+    {
+      "file": "padel_desk/db.py",
+      "description": "Write lock taken lazily instead of at transaction start",
+      "status": "killed"
+    }
+  ],
+  "total": 14,
+  "killed": 14,
+  "score": 1.0
+}

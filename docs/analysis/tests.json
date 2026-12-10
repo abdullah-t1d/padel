@@ -1,0 +1,1030 @@
+{
+  "total": 133,
+  "passed": 133,
+  "failed": 0,
+  "errors": 0,
+  "skipped": 0,
+  "duration_seconds": 8.53,
+  "pass_rate": 1.0,
+  "successful": true,
+  "by_module": {
+    "test_analytics": {
+      "category": "Dashboard and report accuracy",
+      "passed": 10,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0
+    },
+    "test_app": {
+      "category": "Command-line launcher",
+      "passed": 2,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0
+    },
+    "test_bookings": {
+      "category": "Booking creation, overlap, modification and cancellation",
+      "passed": 26,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0
+    },
+    "test_concurrency": {
+      "category": "Concurrent booking and payment attempts",
+      "passed": 7,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0
+    },
+    "test_payments": {
+      "category": "Simulated payments, duplicates and refunds",
+      "passed": 11,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0
+    },
+    "test_persistence": {
+      "category": "Database persistence and constraints",
+      "passed": 4,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0
+    },
+    "test_pricing": {
+      "category": "Price calculation",
+      "passed": 7,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0
+    },
+    "test_quality_tools": {
+      "category": "Measurement toolkit verification",
+      "passed": 17,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0
+    },
+    "test_security": {
+      "category": "Settings, security headers, origin check, rate limit, CSV safety",
+      "passed": 13,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0
+    },
+    "test_validation": {
+      "category": "Validation, invalid input and boundary values",
+      "passed": 20,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0
+    },
+    "test_web": {
+      "category": "HTTP integration tests and CSV exports",
+      "passed": 16,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0
+    }
+  },
+  "records": [
+    {
+      "id": "tests.test_analytics.EmptyDatabaseTests.test_empty_database_gives_zeroes",
+      "module": "test_analytics",
+      "outcome": "passed",
+      "seconds": 0.0269,
+      "detail": ""
+    },
+    {
+      "id": "tests.test_analytics.LifecycleStatisticsTests.test_statistics_follow_create_pay_edit_cancel",
+      "module": "test_analytics",
+      "outcome": "passed",
+      "seconds": 0.0289,
+      "detail": ""
+    },
+    {
+      "id": "tests.test_analytics.SeededDataIntegrityTests.test_audit_detects_corrupted_ledger",
+      "module": "test_analytics",
+      "outcome": "passed",
+      "seconds": 0.0224,
+      "detail": ""
+    },
+    {
+      "id": "tests.test_analytics.SeededDataIntegrityTests.test_seeded_demo_data_is_consistent",
+      "module": "test_analytics",
+      "outcome": "passed",
+      "seconds": 0.3309,
+      "detail": ""
+    },
+    {
+      "id": "tests.test_analytics.TrendAndUtilisationTests.test_booking_trend_has_one_point_per_day",
+      "module": "test_analytics",
+      "outcome": "passed",
+      "seconds": 0.0277,
+      "detail": ""
+    },
+    {
+      "id": "tests.test_analytics.TrendAndUtilisationTests.test_counts_distinguish_confirmed_and_cancelled",
+      "module": "test_analytics",
+      "outcome": "passed",
+      "seconds": 0.0276,
+      "detail": ""
+    },
+    {
+      "id": "tests.test_analytics.TrendAndUtilisationTests.test_court_utilisation",
+      "module": "test_analytics",
+      "outcome": "passed",
+      "seconds": 0.0262,
+      "detail": ""
+    },
+    {
+      "id": "tests.test_analytics.TrendAndUtilisationTests.test_date_filtered_summary",
+      "module": "test_analytics",
+      "outcome": "passed",
+      "seconds": 0.0265,
+      "detail": ""
+    },
+    {
+      "id": "tests.test_analytics.TrendAndUtilisationTests.test_popular_courts_and_hourly_demand",
+      "module": "test_analytics",
+      "outcome": "passed",
+      "seconds": 0.0276,
+      "detail": ""
+    },
+    {
+      "id": "tests.test_analytics.TrendAndUtilisationTests.test_revenue_trend_by_transaction_date",
+      "module": "test_analytics",
+      "outcome": "passed",
+      "seconds": 0.0278,
+      "detail": ""
+    },
+    {
+      "id": "tests.test_app.LauncherTests.test_no_seed_option",
+      "module": "test_app",
+      "outcome": "passed",
+      "seconds": 0.0368,
+      "detail": ""
+    },
+    {
+      "id": "tests.test_app.LauncherTests.test_start_seeds_demo_data_and_stops_cleanly",
+      "module": "test_app",
+      "outcome": "passed",
+      "seconds": 0.35,
+      "detail": ""
+    },
+    {
+      "id": "tests.test_bookings.CancelBookingTests.test_cancel_started_booking_rejected",
+      "module": "test_bookings",
+      "outcome": "passed",
+      "seconds": 0.0232,
+      "detail": ""
+    },
+    {
+      "id": "tests.test_bookings.CancelBookingTests.test_cancel_twice_rejected",
+      "module": "test_bookings",
+      "outcome": "passed",
+      "seconds": 0.0237,
+      "detail": ""
+    },
+    {
+      "id": "tests.test_bookings.CancelBookingTests.test_cancel_unknown_booking",
+      "module": "test_bookings",
+      "outcome": "passed",
+      "seconds": 0.023,
+      "detail": ""
+    },
+    {
+      "id": "tests.test_bookings.CancelBookingTests.test_cancel_unpaid_booking",
+      "module": "test_bookings",
+      "outcome": "passed",
+      "seconds": 0.0224,
+      "detail": ""
+    },
+    {
+      "id": "tests.test_bookings.CreateBookingTests.test_court_under_maintenance_rejected",
+      "module": "test_bookings",
+      "outcome": "passed",
+      "seconds": 0.0223,
+      "detail": ""
+    },
+    {
+      "id": "tests.test_bookings.CreateBookingTests.test_invalid_booking_is_not_stored",
+      "module": "test_bookings",
+      "outcome": "passed",
+      "seconds": 0.0473,
+      "detail": ""
+    },
+    {
+      "id": "tests.test_bookings.CreateBookingTests.test_unknown_court_rejected",
+      "module": "test_bookings",
+      "outcome": "passed",
+      "seconds": 0.0206,
+      "detail": ""
+    },
+    {
+      "id": "tests.test_bookings.CreateBookingTests.test_valid_booking_is_stored_confirmed_and_unpaid",
+      "module": "test_bookings",
+      "outcome": "passed",
+      "seconds": 0.0269,
+      "detail": ""
+    },
+    {
+      "id": "tests.test_bookings.EditBookingTests.test_cancelled_booking_cannot_be_edited",
+      "module": "test_bookings",
+      "outcome": "passed",
+      "seconds": 0.0245,
+      "detail": ""
+    },
+    {
+      "id": "tests.test_bookings.EditBookingTests.test_edit_into_another_booking_rejected",
+      "module": "test_bookings",
+      "outcome": "passed",
+      "seconds": 0.0237,
+      "detail": ""
+    },
+    {
+      "id": "tests.test_bookings.EditBookingTests.test_edit_moves_booking_and_recalculates_price",
+      "module": "test_bookings",
+      "outcome": "passed",
+      "seconds": 0.0227,
+      "detail": ""
+    },
+    {
+      "id": "tests.test_bookings.EditBookingTests.test_edit_within_own_slot_is_not_a_conflict",
+      "module": "test_bookings",
+      "outcome": "passed",
+      "seconds": 0.021,
+      "detail": ""
+    },
+    {
+      "id": "tests.test_bookings.EditBookingTests.test_paid_edit_with_new_price_refunds_payment",
+      "module": "test_bookings",
+      "outcome": "passed",
+      "seconds": 0.0277,
+      "detail": ""
+    },
+    {
+      "id": "tests.test_bookings.EditBookingTests.test_paid_edit_with_same_price_keeps_payment",
+      "module": "test_bookings",
+      "outcome": "passed",
+      "seconds": 0.0294,
+      "detail": ""
+    },
+    {
+      "id": "tests.test_bookings.EditBookingTests.test_started_booking_cannot_be_edited",
+      "module": "test_bookings",
+      "outcome": "passed",
+      "seconds": 0.0273,
+      "detail": ""
+    },
+    {
+      "id": "tests.test_bookings.OverlapTests.test_adjacent_bookings_allowed",
+      "module": "test_bookings",
+      "outcome": "passed",
+      "seconds": 0.0267,
+      "detail": ""
+    },
+    {
+      "id": "tests.test_bookings.OverlapTests.test_cancelled_slot_is_released",
+      "module": "test_bookings",
+      "outcome": "passed",
+      "seconds": 0.0305,
+      "detail": ""
+    },
+    {
+      "id": "tests.test_bookings.OverlapTests.test_database_trigger_blocks_overlap_written_directly",
+      "module": "test_bookings",
+      "outcome": "passed",
+      "seconds": 0.0229,
+      "detail": ""
+    },
+    {
+      "id": "tests.test_bookings.OverlapTests.test_exact_overlap_rejected",
+      "module": "test_bookings",
+      "outcome": "passed",
+      "seconds": 0.0248,
+      "detail": ""
+    },
+    {
+      "id": "tests.test_bookings.OverlapTests.test_find_conflicts_excludes_the_booking_itself",
+      "module": "test_bookings",
+      "outcome": "passed",
+      "seconds": 0.0241,
+      "detail": ""
+    },
+    {
+      "id": "tests.test_bookings.OverlapTests.test_partial_overlaps_rejected",
+      "module": "test_bookings",
+      "outcome": "passed",
+      "seconds": 0.0253,
+      "detail": ""
+    },
+    {
+      "id": "tests.test_bookings.OverlapTests.test_same_time_other_court_or_day_allowed",
+      "module": "test_bookings",
+      "outcome": "passed",
+      "seconds": 0.0233,
+      "detail": ""
+    },
+    {
+      "id": "tests.test_bookings.SearchAndAvailabilityTests.test_availability_grid_states",
+      "module": "test_bookings",
+      "outcome": "passed",
+      "seconds": 0.0249,
+      "detail": ""
+    },
+    {
+      "id": "tests.test_bookings.SearchAndAvailabilityTests.test_availability_marks_past_hours_today",
+      "module": "test_bookings",
+      "outcome": "passed",
+      "seconds": 0.0254,
+      "detail": ""
+    },
+    {
+      "id": "tests.test_bookings.SearchAndAvailabilityTests.test_filters",
+      "module": "test_bookings",
+      "outcome": "passed",
+      "seconds": 0.0258,
+      "detail": ""
+    },
+    {
+      "id": "tests.test_bookings.SearchAndAvailabilityTests.test_search_by_name_reference_and_phone",
+      "module": "test_bookings",
+      "outcome": "passed",
+      "seconds": 0.0233,
+      "detail": ""
+    },
+    {
+      "id": "tests.test_concurrency.ConcurrentBookingTests.test_only_one_of_many_simultaneous_bookings_for_a_slot_succeeds",
+      "module": "test_concurrency",
+      "outcome": "passed",
+      "seconds": 0.3768,
+      "detail": ""
+    },
+    {
+      "id": "tests.test_concurrency.ConcurrentBookingTests.test_simultaneous_bookings_for_different_slots_all_succeed",
+      "module": "test_concurrency",
+      "outcome": "passed",
+      "seconds": 0.1722,
+      "detail": ""
+    },
+    {
+      "id": "tests.test_concurrency.ConcurrentPaymentTests.test_only_one_of_many_simultaneous_payments_is_captured",
+      "module": "test_concurrency",
+      "outcome": "passed",
+      "seconds": 0.311,
+      "detail": ""
+    },
+    {
+      "id": "tests.test_concurrency.ConcurrentPaymentTests.test_simultaneous_cancel_requests_refund_once",
+      "module": "test_concurrency",
+      "outcome": "passed",
+      "seconds": 0.1256,
+      "detail": ""
+    },
+    {
+      "id": "tests.test_concurrency.DefenceInDepthTests.test_trigger_converts_missed_overlap_into_conflict_error",
+      "module": "test_concurrency",
+      "outcome": "passed",
+      "seconds": 0.0248,
+      "detail": ""
+    },
+    {
+      "id": "tests.test_concurrency.DefenceInDepthTests.test_trigger_protects_edits_too",
+      "module": "test_concurrency",
+      "outcome": "passed",
+      "seconds": 0.0241,
+      "detail": ""
+    },
+    {
+      "id": "tests.test_concurrency.DefenceInDepthTests.test_unique_index_converts_missed_duplicate_into_payment_error",
+      "module": "test_concurrency",
+      "outcome": "passed",
+      "seconds": 0.0237,
+      "detail": ""
+    },
+    {
+      "id": "tests.test_payments.PaymentTests.test_cancelled_booking_cannot_be_paid",
+      "module": "test_payments",
+      "outcome": "passed",
+      "seconds": 0.0235,
+      "detail": ""
+    },
+    {
+      "id": "tests.test_payments.PaymentTests.test_duplicate_payment_rejected",
+      "module": "test_payments",
+      "outcome": "passed",
+      "seconds": 0.0275,
+      "detail": ""
+    },
+    {
+      "id": "tests.test_payments.PaymentTests.test_get_unknown_transaction",
+      "module": "test_payments",
+      "outcome": "passed",
+      "seconds": 0.0244,
+      "detail": ""
+    },
+    {
+      "id": "tests.test_payments.PaymentTests.test_repeated_submission_with_same_key_is_idempotent",
+      "module": "test_payments",
+      "outcome": "passed",
+      "seconds": 0.0248,
+      "detail": ""
+    },
+    {
+      "id": "tests.test_payments.PaymentTests.test_successful_payment",
+      "module": "test_payments",
+      "outcome": "passed",
+      "seconds": 0.0251,
+      "detail": ""
+    },
+    {
+      "id": "tests.test_payments.PaymentTests.test_unique_index_blocks_second_captured_payment",
+      "module": "test_payments",
+      "outcome": "passed",
+      "seconds": 0.0258,
+      "detail": ""
+    },
+    {
+      "id": "tests.test_payments.PaymentTests.test_unknown_booking_and_method",
+      "module": "test_payments",
+      "outcome": "passed",
+      "seconds": 0.0256,
+      "detail": ""
+    },
+    {
+      "id": "tests.test_payments.RefundTests.test_cancelling_paid_booking_refunds_exact_amount",
+      "module": "test_payments",
+      "outcome": "passed",
+      "seconds": 0.0298,
+      "detail": ""
+    },
+    {
+      "id": "tests.test_payments.RefundTests.test_list_transactions_filters",
+      "module": "test_payments",
+      "outcome": "passed",
+      "seconds": 0.0285,
+      "detail": ""
+    },
+    {
+      "id": "tests.test_payments.RefundTests.test_refund_is_logged",
+      "module": "test_payments",
+      "outcome": "passed",
+      "seconds": 0.0276,
+      "detail": ""
+    },
+    {
+      "id": "tests.test_payments.RefundTests.test_refund_without_captured_payment_returns_none",
+      "module": "test_payments",
+      "outcome": "passed",
+      "seconds": 0.0271,
+      "detail": ""
+    },
+    {
+      "id": "tests.test_persistence.PersistenceTests.test_failed_transaction_is_rolled_back",
+      "module": "test_persistence",
+      "outcome": "passed",
+      "seconds": 0.0229,
+      "detail": ""
+    },
+    {
+      "id": "tests.test_persistence.PersistenceTests.test_in_memory_database_supported",
+      "module": "test_persistence",
+      "outcome": "passed",
+      "seconds": 0.0241,
+      "detail": ""
+    },
+    {
+      "id": "tests.test_persistence.PersistenceTests.test_records_survive_reconnect",
+      "module": "test_persistence",
+      "outcome": "passed",
+      "seconds": 0.0321,
+      "detail": ""
+    },
+    {
+      "id": "tests.test_persistence.PersistenceTests.test_schema_constraints",
+      "module": "test_persistence",
+      "outcome": "passed",
+      "seconds": 0.0241,
+      "detail": ""
+    },
+    {
+      "id": "tests.test_pricing.PricingTests.test_booking_crossing_into_peak",
+      "module": "test_pricing",
+      "outcome": "passed",
+      "seconds": 0.0002,
+      "detail": ""
+    },
+    {
+      "id": "tests.test_pricing.PricingTests.test_format_sar",
+      "module": "test_pricing",
+      "outcome": "passed",
+      "seconds": 0.0001,
+      "detail": ""
+    },
+    {
+      "id": "tests.test_pricing.PricingTests.test_last_hour_of_day",
+      "module": "test_pricing",
+      "outcome": "passed",
+      "seconds": 0.0001,
+      "detail": ""
+    },
+    {
+      "id": "tests.test_pricing.PricingTests.test_off_peak_only",
+      "module": "test_pricing",
+      "outcome": "passed",
+      "seconds": 0.0001,
+      "detail": ""
+    },
+    {
+      "id": "tests.test_pricing.PricingTests.test_out_of_range_input_rejected",
+      "module": "test_pricing",
+      "outcome": "passed",
+      "seconds": 0.0002,
+      "detail": ""
+    },
+    {
+      "id": "tests.test_pricing.PricingTests.test_peak_boundary_hour",
+      "module": "test_pricing",
+      "outcome": "passed",
+      "seconds": 0.0001,
+      "detail": ""
+    },
+    {
+      "id": "tests.test_pricing.PricingTests.test_peak_only",
+      "module": "test_pricing",
+      "outcome": "passed",
+      "seconds": 0.0001,
+      "detail": ""
+    },
+    {
+      "id": "tests.test_quality_tools.FlowgraphTests.test_basis_paths_count_equals_vg",
+      "module": "test_quality_tools",
+      "outcome": "passed",
+      "seconds": 0.0041,
+      "detail": ""
+    },
+    {
+      "id": "tests.test_quality_tools.FlowgraphTests.test_compound_condition_loop_and_try",
+      "module": "test_quality_tools",
+      "outcome": "passed",
+      "seconds": 0.0038,
+      "detail": ""
+    },
+    {
+      "id": "tests.test_quality_tools.FlowgraphTests.test_hidden_decisions_are_reported",
+      "module": "test_quality_tools",
+      "outcome": "passed",
+      "seconds": 0.0014,
+      "detail": ""
+    },
+    {
+      "id": "tests.test_quality_tools.FlowgraphTests.test_sequence_has_complexity_one",
+      "module": "test_quality_tools",
+      "outcome": "passed",
+      "seconds": 0.0012,
+      "detail": ""
+    },
+    {
+      "id": "tests.test_quality_tools.FlowgraphTests.test_while_break_continue",
+      "module": "test_quality_tools",
+      "outcome": "passed",
+      "seconds": 0.0035,
+      "detail": ""
+    },
+    {
+      "id": "tests.test_quality_tools.FunctionPointComplexityTests.test_ifpug_matrices",
+      "module": "test_quality_tools",
+      "outcome": "passed",
+      "seconds": 0.0005,
+      "detail": ""
+    },
+    {
+      "id": "tests.test_quality_tools.HalsteadCountingTests.test_hand_counted_function",
+      "module": "test_quality_tools",
+      "outcome": "passed",
+      "seconds": 0.0014,
+      "detail": ""
+    },
+    {
+      "id": "tests.test_quality_tools.HalsteadCountingTests.test_unary_minus_and_fstring",
+      "module": "test_quality_tools",
+      "outcome": "passed",
+      "seconds": 0.0003,
+      "detail": ""
+    },
+    {
+      "id": "tests.test_quality_tools.LectureExampleTests.test_cocomo_matches_lecture_example",
+      "module": "test_quality_tools",
+      "outcome": "passed",
+      "seconds": 0.0001,
+      "detail": ""
+    },
+    {
+      "id": "tests.test_quality_tools.LectureExampleTests.test_function_points_match_spelling_checker_example",
+      "module": "test_quality_tools",
+      "outcome": "passed",
+      "seconds": 0.0001,
+      "detail": ""
+    },
+    {
+      "id": "tests.test_quality_tools.LectureExampleTests.test_halstead_formulas_match_lecture_example",
+      "module": "test_quality_tools",
+      "outcome": "passed",
+      "seconds": 0.0002,
+      "detail": ""
+    },
+    {
+      "id": "tests.test_quality_tools.LocCounterTests.test_css_and_js_comments",
+      "module": "test_quality_tools",
+      "outcome": "passed",
+      "seconds": 0.0013,
+      "detail": ""
+    },
+    {
+      "id": "tests.test_quality_tools.LocCounterTests.test_python_line_classification",
+      "module": "test_quality_tools",
+      "outcome": "passed",
+      "seconds": 0.0011,
+      "detail": ""
+    },
+    {
+      "id": "tests.test_quality_tools.MeasurementCsvTests.test_csv_rows_match_json",
+      "module": "test_quality_tools",
+      "outcome": "passed",
+      "seconds": 0.1319,
+      "detail": ""
+    },
+    {
+      "id": "tests.test_quality_tools.QualityPageTests.test_flowgraph_images_served",
+      "module": "test_quality_tools",
+      "outcome": "passed",
+      "seconds": 0.0319,
+      "detail": ""
+    },
+    {
+      "id": "tests.test_quality_tools.QualityPageTests.test_quality_page_shows_measured_values",
+      "module": "test_quality_tools",
+      "outcome": "passed",
+      "seconds": 0.0183,
+      "detail": ""
+    },
+    {
+      "id": "tests.test_quality_tools.QualityPageTests.test_unexpected_error_shows_friendly_page",
+      "module": "test_quality_tools",
+      "outcome": "passed",
+      "seconds": 0.0078,
+      "detail": ""
+    },
+    {
+      "id": "tests.test_security.CsvExportSafetyTests.test_formula_like_text_is_neutralised",
+      "module": "test_security",
+      "outcome": "passed",
+      "seconds": 0.0002,
+      "detail": ""
+    },
+    {
+      "id": "tests.test_security.CsvExportSafetyTests.test_ordinary_values_are_unchanged",
+      "module": "test_security",
+      "outcome": "passed",
+      "seconds": 0.0001,
+      "detail": ""
+    },
+    {
+      "id": "tests.test_security.RateLimiterTests.test_sliding_window",
+      "module": "test_security",
+      "outcome": "passed",
+      "seconds": 0.0001,
+      "detail": ""
+    },
+    {
+      "id": "tests.test_security.RateLimiterTests.test_zero_disables_limit",
+      "module": "test_security",
+      "outcome": "passed",
+      "seconds": 0.0011,
+      "detail": ""
+    },
+    {
+      "id": "tests.test_security.ServerProtectionTests.test_cross_site_post_is_rejected",
+      "module": "test_security",
+      "outcome": "passed",
+      "seconds": 0.5264,
+      "detail": ""
+    },
+    {
+      "id": "tests.test_security.ServerProtectionTests.test_get_requests_are_not_rate_limited",
+      "module": "test_security",
+      "outcome": "passed",
+      "seconds": 0.5778,
+      "detail": ""
+    },
+    {
+      "id": "tests.test_security.ServerProtectionTests.test_rate_limit_per_forwarded_client",
+      "module": "test_security",
+      "outcome": "passed",
+      "seconds": 0.5758,
+      "detail": ""
+    },
+    {
+      "id": "tests.test_security.ServerProtectionTests.test_same_origin_post_is_accepted",
+      "module": "test_security",
+      "outcome": "passed",
+      "seconds": 0.5242,
+      "detail": ""
+    },
+    {
+      "id": "tests.test_security.ServerProtectionTests.test_security_headers_on_every_response",
+      "module": "test_security",
+      "outcome": "passed",
+      "seconds": 0.5317,
+      "detail": ""
+    },
+    {
+      "id": "tests.test_security.SettingsTests.test_invalid_numbers_fall_back_to_defaults",
+      "module": "test_security",
+      "outcome": "passed",
+      "seconds": 0.0003,
+      "detail": ""
+    },
+    {
+      "id": "tests.test_security.SettingsTests.test_local_defaults",
+      "module": "test_security",
+      "outcome": "passed",
+      "seconds": 0.0001,
+      "detail": ""
+    },
+    {
+      "id": "tests.test_security.SettingsTests.test_offset_clock_returns_naive_time_close_to_utc_plus_offset",
+      "module": "test_security",
+      "outcome": "passed",
+      "seconds": 0.0001,
+      "detail": ""
+    },
+    {
+      "id": "tests.test_security.SettingsTests.test_railway_style_environment",
+      "module": "test_security",
+      "outcome": "passed",
+      "seconds": 0.0003,
+      "detail": ""
+    },
+    {
+      "id": "tests.test_validation.BoundaryTests.test_closing_time_boundary",
+      "module": "test_validation",
+      "outcome": "passed",
+      "seconds": 0.0004,
+      "detail": ""
+    },
+    {
+      "id": "tests.test_validation.BoundaryTests.test_days_ahead_boundaries",
+      "module": "test_validation",
+      "outcome": "passed",
+      "seconds": 0.0004,
+      "detail": ""
+    },
+    {
+      "id": "tests.test_validation.BoundaryTests.test_duration_boundaries",
+      "module": "test_validation",
+      "outcome": "passed",
+      "seconds": 0.0004,
+      "detail": ""
+    },
+    {
+      "id": "tests.test_validation.BoundaryTests.test_name_length_boundaries",
+      "module": "test_validation",
+      "outcome": "passed",
+      "seconds": 0.0003,
+      "detail": ""
+    },
+    {
+      "id": "tests.test_validation.BoundaryTests.test_notes_length_boundary",
+      "module": "test_validation",
+      "outcome": "passed",
+      "seconds": 0.0001,
+      "detail": ""
+    },
+    {
+      "id": "tests.test_validation.BoundaryTests.test_opening_hour_boundaries",
+      "module": "test_validation",
+      "outcome": "passed",
+      "seconds": 0.0003,
+      "detail": ""
+    },
+    {
+      "id": "tests.test_validation.BoundaryTests.test_same_day_elapsed_hours",
+      "module": "test_validation",
+      "outcome": "passed",
+      "seconds": 0.0002,
+      "detail": ""
+    },
+    {
+      "id": "tests.test_validation.FilterValidationTests.test_date_range_is_ordered_and_bounded",
+      "module": "test_validation",
+      "outcome": "passed",
+      "seconds": 0.0001,
+      "detail": ""
+    },
+    {
+      "id": "tests.test_validation.FilterValidationTests.test_payment_method_must_be_known",
+      "module": "test_validation",
+      "outcome": "passed",
+      "seconds": 0.0001,
+      "detail": ""
+    },
+    {
+      "id": "tests.test_validation.FilterValidationTests.test_unknown_filter_values_are_ignored",
+      "module": "test_validation",
+      "outcome": "passed",
+      "seconds": 0.0001,
+      "detail": ""
+    },
+    {
+      "id": "tests.test_validation.InvalidBookingTests.test_invalid_dates",
+      "module": "test_validation",
+      "outcome": "passed",
+      "seconds": 0.0007,
+      "detail": ""
+    },
+    {
+      "id": "tests.test_validation.InvalidBookingTests.test_invalid_names",
+      "module": "test_validation",
+      "outcome": "passed",
+      "seconds": 0.0005,
+      "detail": ""
+    },
+    {
+      "id": "tests.test_validation.InvalidBookingTests.test_invalid_phones",
+      "module": "test_validation",
+      "outcome": "passed",
+      "seconds": 0.0005,
+      "detail": ""
+    },
+    {
+      "id": "tests.test_validation.InvalidBookingTests.test_missing_fields_are_reported_together",
+      "module": "test_validation",
+      "outcome": "passed",
+      "seconds": 0.0001,
+      "detail": ""
+    },
+    {
+      "id": "tests.test_validation.InvalidBookingTests.test_non_numeric_values_rejected",
+      "module": "test_validation",
+      "outcome": "passed",
+      "seconds": 0.0004,
+      "detail": ""
+    },
+    {
+      "id": "tests.test_validation.InvalidBookingTests.test_notes_too_long",
+      "module": "test_validation",
+      "outcome": "passed",
+      "seconds": 0.0002,
+      "detail": ""
+    },
+    {
+      "id": "tests.test_validation.InvalidBookingTests.test_past_date_rejected",
+      "module": "test_validation",
+      "outcome": "passed",
+      "seconds": 0.0002,
+      "detail": ""
+    },
+    {
+      "id": "tests.test_validation.ValidBookingTests.test_arabic_name_is_accepted",
+      "module": "test_validation",
+      "outcome": "passed",
+      "seconds": 0.0002,
+      "detail": ""
+    },
+    {
+      "id": "tests.test_validation.ValidBookingTests.test_phone_formats_are_normalised",
+      "module": "test_validation",
+      "outcome": "passed",
+      "seconds": 0.0003,
+      "detail": ""
+    },
+    {
+      "id": "tests.test_validation.ValidBookingTests.test_valid_booking_is_cleaned",
+      "module": "test_validation",
+      "outcome": "passed",
+      "seconds": 0.0002,
+      "detail": ""
+    },
+    {
+      "id": "tests.test_web.BookingFlowTests.test_cancelled_booking_edit_redirects",
+      "module": "test_web",
+      "outcome": "passed",
+      "seconds": 0.0432,
+      "detail": ""
+    },
+    {
+      "id": "tests.test_web.BookingFlowTests.test_csv_export",
+      "module": "test_web",
+      "outcome": "passed",
+      "seconds": 0.0175,
+      "detail": ""
+    },
+    {
+      "id": "tests.test_web.BookingFlowTests.test_dashboard_reflects_new_booking",
+      "module": "test_web",
+      "outcome": "passed",
+      "seconds": 0.05,
+      "detail": ""
+    },
+    {
+      "id": "tests.test_web.BookingFlowTests.test_edit_booking_via_form",
+      "module": "test_web",
+      "outcome": "passed",
+      "seconds": 0.0407,
+      "detail": ""
+    },
+    {
+      "id": "tests.test_web.BookingFlowTests.test_export_links_on_pages",
+      "module": "test_web",
+      "outcome": "passed",
+      "seconds": 0.0185,
+      "detail": ""
+    },
+    {
+      "id": "tests.test_web.BookingFlowTests.test_full_booking_payment_cancellation_flow",
+      "module": "test_web",
+      "outcome": "passed",
+      "seconds": 0.0853,
+      "detail": ""
+    },
+    {
+      "id": "tests.test_web.BookingFlowTests.test_invalid_submission_shows_messages_and_keeps_input",
+      "module": "test_web",
+      "outcome": "passed",
+      "seconds": 0.0086,
+      "detail": ""
+    },
+    {
+      "id": "tests.test_web.BookingFlowTests.test_overlapping_submission_returns_conflict",
+      "module": "test_web",
+      "outcome": "passed",
+      "seconds": 0.0178,
+      "detail": ""
+    },
+    {
+      "id": "tests.test_web.BookingFlowTests.test_pay_unknown_booking_is_404",
+      "module": "test_web",
+      "outcome": "passed",
+      "seconds": 0.0215,
+      "detail": ""
+    },
+    {
+      "id": "tests.test_web.BookingFlowTests.test_payment_and_refund_exports",
+      "module": "test_web",
+      "outcome": "passed",
+      "seconds": 0.1064,
+      "detail": ""
+    },
+    {
+      "id": "tests.test_web.BookingFlowTests.test_utilisation_export_lists_every_court",
+      "module": "test_web",
+      "outcome": "passed",
+      "seconds": 0.0173,
+      "detail": ""
+    },
+    {
+      "id": "tests.test_web.PageTests.test_all_pages_render",
+      "module": "test_web",
+      "outcome": "passed",
+      "seconds": 0.2255,
+      "detail": ""
+    },
+    {
+      "id": "tests.test_web.PageTests.test_health_and_quote_api",
+      "module": "test_web",
+      "outcome": "passed",
+      "seconds": 0.0685,
+      "detail": ""
+    },
+    {
+      "id": "tests.test_web.PageTests.test_not_found_and_method_not_allowed",
+      "module": "test_web",
+      "outcome": "passed",
+      "seconds": 0.0557,
+      "detail": ""
+    },
+    {
+      "id": "tests.test_web.PageTests.test_oversized_body_rejected",
+      "module": "test_web",
+      "outcome": "passed",
+      "seconds": 0.0025,
+      "detail": ""
+    },
+    {
+      "id": "tests.test_web.PageTests.test_static_files_and_traversal",
+      "module": "test_web",
+      "outcome": "passed",
+      "seconds": 0.1053,
+      "detail": ""
+    }
+  ],
+  "environment": {
+    "generated_at": "2026-12-10T08:30:35",
+    "python": "3.13.2",
+    "implementation": "CPython",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+    "argv": "quality/run_tests.py"
+  }
+}

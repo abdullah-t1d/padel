@@ -1,0 +1,288 @@
+function,file,kind,token,count
+validate_booking,padel_desk/validation.py,operator,(),27
+validate_booking,padel_desk/validation.py,operator,",",20
+validate_booking,padel_desk/validation.py,operator,.,9
+validate_booking,padel_desk/validation.py,operator,=,8
+validate_booking,padel_desk/validation.py,operator,[],7
+validate_booking,padel_desk/validation.py,operator,get(),7
+validate_booking,padel_desk/validation.py,operator,:,5
+validate_booking,padel_desk/validation.py,operator,if,3
+validate_booking,padel_desk/validation.py,operator,{},2
+validate_booking,padel_desk/validation.py,operator,+,1
+validate_booking,padel_desk/validation.py,operator,ValidationError(),1
+validate_booking,padel_desk/validation.py,operator,clean_booking_date(),1
+validate_booking,padel_desk/validation.py,operator,clean_duration(),1
+validate_booking,padel_desk/validation.py,operator,clean_int(),1
+validate_booking,padel_desk/validation.py,operator,clean_name(),1
+validate_booking,padel_desk/validation.py,operator,clean_notes(),1
+validate_booking,padel_desk/validation.py,operator,clean_phone(),1
+validate_booking,padel_desk/validation.py,operator,clean_start_hour(),1
+validate_booking,padel_desk/validation.py,operator,date(),1
+validate_booking,padel_desk/validation.py,operator,else,1
+validate_booking,padel_desk/validation.py,operator,for,1
+validate_booking,padel_desk/validation.py,operator,in,1
+validate_booking,padel_desk/validation.py,operator,isoformat(),1
+validate_booking,padel_desk/validation.py,operator,not,1
+validate_booking,padel_desk/validation.py,operator,raise,1
+validate_booking,padel_desk/validation.py,operator,return,1
+validate_booking,padel_desk/validation.py,operator,schedule_errors(),1
+validate_booking,padel_desk/validation.py,operand,cleaned,9
+validate_booking,padel_desk/validation.py,operand,form,7
+validate_booking,padel_desk/validation.py,operand,errors,6
+validate_booking,padel_desk/validation.py,operand,"""booking_date""",4
+validate_booking,padel_desk/validation.py,operand,"""duration""",3
+validate_booking,padel_desk/validation.py,operand,"""start_hour""",3
+validate_booking,padel_desk/validation.py,operand,error,3
+validate_booking,padel_desk/validation.py,operand,field,3
+validate_booking,padel_desk/validation.py,operand,"""court_id""",2
+validate_booking,padel_desk/validation.py,operand,"""customer_name""",2
+validate_booking,padel_desk/validation.py,operand,"""notes""",2
+validate_booking,padel_desk/validation.py,operand,"""phone""",2
+validate_booking,padel_desk/validation.py,operand,checks,2
+validate_booking,padel_desk/validation.py,operand,now,2
+validate_booking,padel_desk/validation.py,operand,value,2
+validate_booking,padel_desk/validation.py,operand,"""Court""",1
+validate_booking,padel_desk/validation.py,operand,"""Please correct the highlighted fields.""",1
+validate_booking,padel_desk/validation.py,operand,"""end_hour""",1
+find_conflicts,padel_desk/bookings.py,operator,(),4
+find_conflicts,padel_desk/bookings.py,operator,[],4
+find_conflicts,padel_desk/bookings.py,operator,.,3
+find_conflicts,padel_desk/bookings.py,operator,:,3
+find_conflicts,padel_desk/bookings.py,operator,",",2
+find_conflicts,padel_desk/bookings.py,operator,<,2
+find_conflicts,padel_desk/bookings.py,operator,=,2
+find_conflicts,padel_desk/bookings.py,operator,if,2
+find_conflicts,padel_desk/bookings.py,operator,==,1
+find_conflicts,padel_desk/bookings.py,operator,and,1
+find_conflicts,padel_desk/bookings.py,operator,append(),1
+find_conflicts,padel_desk/bookings.py,operator,continue,1
+find_conflicts,padel_desk/bookings.py,operator,execute(),1
+find_conflicts,padel_desk/bookings.py,operator,fetchall(),1
+find_conflicts,padel_desk/bookings.py,operator,for,1
+find_conflicts,padel_desk/bookings.py,operator,in,1
+find_conflicts,padel_desk/bookings.py,operator,return,1
+find_conflicts,padel_desk/bookings.py,operand,row,5
+find_conflicts,padel_desk/bookings.py,operand,conflicts,3
+find_conflicts,padel_desk/bookings.py,operand,rows,2
+find_conflicts,padel_desk/bookings.py,operand,""" WHERE court_id = ? AND booking_date = ? AND status = 'confirmed'""",1
+find_conflicts,padel_desk/bookings.py,operand,"""SELECT id, reference, start_hour, end_hour FROM bookings""",1
+find_conflicts,padel_desk/bookings.py,operand,"""end_hour""",1
+find_conflicts,padel_desk/bookings.py,operand,"""id""",1
+find_conflicts,padel_desk/bookings.py,operand,"""start_hour""",1
+find_conflicts,padel_desk/bookings.py,operand,booking_date,1
+find_conflicts,padel_desk/bookings.py,operand,conn,1
+find_conflicts,padel_desk/bookings.py,operand,court_id,1
+find_conflicts,padel_desk/bookings.py,operand,end_hour,1
+find_conflicts,padel_desk/bookings.py,operand,exclude_id,1
+find_conflicts,padel_desk/bookings.py,operand,start_hour,1
+create_booking,padel_desk/bookings.py,operator,",",28
+create_booking,padel_desk/bookings.py,operator,[],17
+create_booking,padel_desk/bookings.py,operator,(),15
+create_booking,padel_desk/bookings.py,operator,.,9
+create_booking,padel_desk/bookings.py,operator,=,8
+create_booking,padel_desk/bookings.py,operator,:,4
+create_booking,padel_desk/bookings.py,operator,execute(),2
+create_booking,padel_desk/bookings.py,operator,raise,2
+create_booking,padel_desk/bookings.py,operator,ConflictError(),1
+create_booking,padel_desk/bookings.py,operator,_conflict_error(),1
+create_booking,padel_desk/bookings.py,operator,as,1
+create_booking,padel_desk/bookings.py,operator,calculate_price(),1
+create_booking,padel_desk/bookings.py,operator,current_time(),1
+create_booking,padel_desk/bookings.py,operator,except,1
+create_booking,padel_desk/bookings.py,operator,fetchone(),1
+create_booking,padel_desk/bookings.py,operator,find_conflicts(),1
+create_booking,padel_desk/bookings.py,operator,from,1
+create_booking,padel_desk/bookings.py,operator,get_booking(),1
+create_booking,padel_desk/bookings.py,operator,if,1
+create_booking,padel_desk/bookings.py,operator,log(),1
+create_booking,padel_desk/bookings.py,operator,require_active_court(),1
+create_booking,padel_desk/bookings.py,operator,return,1
+create_booking,padel_desk/bookings.py,operator,timestamp(),1
+create_booking,padel_desk/bookings.py,operator,transaction(),1
+create_booking,padel_desk/bookings.py,operator,try,1
+create_booking,padel_desk/bookings.py,operator,validate_booking(),1
+create_booking,padel_desk/bookings.py,operator,with,1
+create_booking,padel_desk/bookings.py,operand,data,13
+create_booking,padel_desk/bookings.py,operand,conn,7
+create_booking,padel_desk/bookings.py,operand,court,5
+create_booking,padel_desk/bookings.py,operand,now,5
+create_booking,padel_desk/bookings.py,operand,next_id,4
+create_booking,padel_desk/bookings.py,operand,"""start_hour""",3
+create_booking,padel_desk/bookings.py,operand,activity,3
+create_booking,padel_desk/bookings.py,operand,conflicts,3
+create_booking,padel_desk/bookings.py,operand,stamp,3
+create_booking,padel_desk/bookings.py,operand,"""booking_date""",2
+create_booking,padel_desk/bookings.py,operand,"""end_hour""",2
+create_booking,padel_desk/bookings.py,operand,"""id""",2
+create_booking,padel_desk/bookings.py,operand,exc,2
+create_booking,padel_desk/bookings.py,operand,price,2
+create_booking,padel_desk/bookings.py,operand,reference,2
+create_booking,padel_desk/bookings.py,operand,""" VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",1
+create_booking,padel_desk/bookings.py,operand,""" booking_date, start_hour, end_hour, price, notes, created_at, updated_at)""",1
+create_booking,padel_desk/bookings.py,operand,"""Choose another time or court.""",1
+create_booking,padel_desk/bookings.py,operand,"""INSERT INTO bookings (id, reference, court_id, customer_name, phone,""",1
+create_booking,padel_desk/bookings.py,operand,"""SELECT COALESCE(MAX(id), 0) + 1 FROM bookings""",1
+create_booking,padel_desk/bookings.py,operand,"""This time slot was just reserved by another booking. """,1
+create_booking,padel_desk/bookings.py,operand,"""booking""",1
+create_booking,padel_desk/bookings.py,operand,"""booking_created""",1
+create_booking,padel_desk/bookings.py,operand,"""court_id""",1
+create_booking,padel_desk/bookings.py,operand,"""customer_name""",1
+create_booking,padel_desk/bookings.py,operand,"""duration""",1
+create_booking,padel_desk/bookings.py,operand,"""notes""",1
+create_booking,padel_desk/bookings.py,operand,"""offpeak_rate""",1
+create_booking,padel_desk/bookings.py,operand,"""peak_rate""",1
+create_booking,padel_desk/bookings.py,operand,"""phone""",1
+create_booking,padel_desk/bookings.py,operand,0,1
+create_booking,padel_desk/bookings.py,operand,IntegrityError,1
+create_booking,padel_desk/bookings.py,operand,_,1
+create_booking,padel_desk/bookings.py,operand,"f""PD-{next_id:05d}""",1
+create_booking,padel_desk/bookings.py,operand,"f""{data['start_hour']:02d}:00-{data['end_hour']:02d}:00, """,1
+create_booking,padel_desk/bookings.py,operand,"f""{pricing.format_sar(price)}""",1
+create_booking,padel_desk/bookings.py,operand,"f""{reference}: {court['name']} {data['booking_date']} """,1
+create_booking,padel_desk/bookings.py,operand,form,1
+create_booking,padel_desk/bookings.py,operand,pricing,1
+create_booking,padel_desk/bookings.py,operand,sqlite3,1
+create_booking,padel_desk/bookings.py,operand,validation,1
+process_payment,padel_desk/payments.py,operator,(),23
+process_payment,padel_desk/payments.py,operator,",",21
+process_payment,padel_desk/payments.py,operator,.,12
+process_payment,padel_desk/payments.py,operator,:,8
+process_payment,padel_desk/payments.py,operator,=,5
+process_payment,padel_desk/payments.py,operator,if,5
+process_payment,padel_desk/payments.py,operator,[],4
+process_payment,padel_desk/payments.py,operator,execute(),4
+process_payment,padel_desk/payments.py,operator,raise,4
+process_payment,padel_desk/payments.py,operator,PaymentError(),3
+process_payment,padel_desk/payments.py,operator,fetchone(),2
+process_payment,padel_desk/payments.py,operator,get_transaction(),2
+process_payment,padel_desk/payments.py,operator,is,2
+process_payment,padel_desk/payments.py,operator,return,2
+process_payment,padel_desk/payments.py,operator,timestamp(),2
+process_payment,padel_desk/payments.py,operator,!=,1
+process_payment,padel_desk/payments.py,operator,==,1
+process_payment,padel_desk/payments.py,operator,NotFoundError(),1
+process_payment,padel_desk/payments.py,operator,_next_reference(),1
+process_payment,padel_desk/payments.py,operator,as,1
+process_payment,padel_desk/payments.py,operator,clean_payment_method(),1
+process_payment,padel_desk/payments.py,operator,current_time(),1
+process_payment,padel_desk/payments.py,operator,except,1
+process_payment,padel_desk/payments.py,operator,from,1
+process_payment,padel_desk/payments.py,operator,log(),1
+process_payment,padel_desk/payments.py,operator,not,1
+process_payment,padel_desk/payments.py,operator,transaction(),1
+process_payment,padel_desk/payments.py,operator,try,1
+process_payment,padel_desk/payments.py,operator,with,1
+process_payment,padel_desk/payments.py,operand,conn,9
+process_payment,padel_desk/payments.py,operand,booking,5
+process_payment,padel_desk/payments.py,operand,now,5
+process_payment,padel_desk/payments.py,operand,activity,4
+process_payment,padel_desk/payments.py,operand,txn_id,4
+process_payment,padel_desk/payments.py,operand,booking_id,3
+process_payment,padel_desk/payments.py,operand,idempotency_key,3
+process_payment,padel_desk/payments.py,operand,method,3
+process_payment,padel_desk/payments.py,operand,previous,3
+process_payment,padel_desk/payments.py,operand,None,2
+process_payment,padel_desk/payments.py,operand,exc,2
+process_payment,padel_desk/payments.py,operand,reference,2
+process_payment,padel_desk/payments.py,operand,""" VALUES (?, ?, ?, 'payment', ?, ?, 'captured', ?, ?)""",1
+process_payment,padel_desk/payments.py,operand,""" WHERE id = ?""",1
+process_payment,padel_desk/payments.py,operand,""" status, idempotency_key, created_at)""",1
+process_payment,padel_desk/payments.py,operand,"""A cancelled booking cannot be paid.""",1
+process_payment,padel_desk/payments.py,operand,"""Booking not found.""",1
+process_payment,padel_desk/payments.py,operand,"""Duplicate payment was blocked.""",1
+process_payment,padel_desk/payments.py,operand,"""INSERT INTO transactions (id, reference, booking_id, kind, method, amount,""",1
+process_payment,padel_desk/payments.py,operand,"""SELECT * FROM bookings WHERE id = ?""",1
+process_payment,padel_desk/payments.py,operand,"""SELECT * FROM transactions WHERE idempotency_key = ?""",1
+process_payment,padel_desk/payments.py,operand,"""This booking already has a payment. """,1
+process_payment,padel_desk/payments.py,operand,"""UPDATE bookings SET payment_status = 'paid', updated_at = ?""",1
+process_payment,padel_desk/payments.py,operand,"""confirmed""",1
+process_payment,padel_desk/payments.py,operand,"""id""",1
+process_payment,padel_desk/payments.py,operand,"""paid""",1
+process_payment,padel_desk/payments.py,operand,"""payment_captured""",1
+process_payment,padel_desk/payments.py,operand,"""payment_status""",1
+process_payment,padel_desk/payments.py,operand,"""price""",1
+process_payment,padel_desk/payments.py,operand,"""status""",1
+process_payment,padel_desk/payments.py,operand,"""transaction""",1
+process_payment,padel_desk/payments.py,operand,IntegrityError,1
+process_payment,padel_desk/payments.py,operand,"f""Booking {booking['reference']} has already been paid.""",1
+process_payment,padel_desk/payments.py,operand,"f""{booking['reference']} via {config.PAYMENT_METHODS[method]}""",1
+process_payment,padel_desk/payments.py,operand,"f""{reference}: {pricing.format_sar(booking['price'])} for """,1
+process_payment,padel_desk/payments.py,operand,sqlite3,1
+process_payment,padel_desk/payments.py,operand,validation,1
+cancel_booking,padel_desk/bookings.py,operator,",",16
+cancel_booking,padel_desk/bookings.py,operator,(),10
+cancel_booking,padel_desk/bookings.py,operator,=,8
+cancel_booking,padel_desk/bookings.py,operator,.,5
+cancel_booking,padel_desk/bookings.py,operator,:,3
+cancel_booking,padel_desk/bookings.py,operator,get_booking(),2
+cancel_booking,padel_desk/bookings.py,operator,if,2
+cancel_booking,padel_desk/bookings.py,operator,+=,1
+cancel_booking,padel_desk/bookings.py,operator,==,1
+cancel_booking,padel_desk/bookings.py,operator,[],1
+cancel_booking,padel_desk/bookings.py,operator,current_time(),1
+cancel_booking,padel_desk/bookings.py,operator,ensure_modifiable(),1
+cancel_booking,padel_desk/bookings.py,operator,execute(),1
+cancel_booking,padel_desk/bookings.py,operator,log(),1
+cancel_booking,padel_desk/bookings.py,operator,refund_captured_payment(),1
+cancel_booking,padel_desk/bookings.py,operator,return,1
+cancel_booking,padel_desk/bookings.py,operator,timestamp(),1
+cancel_booking,padel_desk/bookings.py,operator,transaction(),1
+cancel_booking,padel_desk/bookings.py,operator,with,1
+cancel_booking,padel_desk/bookings.py,operand,conn,6
+cancel_booking,padel_desk/bookings.py,operand,now,6
+cancel_booking,padel_desk/bookings.py,operand,booking_id,5
+cancel_booking,padel_desk/bookings.py,operand,payment_status,4
+cancel_booking,padel_desk/bookings.py,operand,activity,3
+cancel_booking,padel_desk/bookings.py,operand,booking,3
+cancel_booking,padel_desk/bookings.py,operand,detail,3
+cancel_booking,padel_desk/bookings.py,operand,refund,3
+cancel_booking,padel_desk/bookings.py,operand,stamp,3
+cancel_booking,padel_desk/bookings.py,operand,""" cancelled_at = ?, updated_at = ? WHERE id = ?""",1
+cancel_booking,padel_desk/bookings.py,operand,"""UPDATE bookings SET status = 'cancelled', payment_status = ?,""",1
+cancel_booking,padel_desk/bookings.py,operand,"""booking cancelled""",1
+cancel_booking,padel_desk/bookings.py,operand,"""booking""",1
+cancel_booking,padel_desk/bookings.py,operand,"""booking_cancelled""",1
+cancel_booking,padel_desk/bookings.py,operand,"""cancelled""",1
+cancel_booking,padel_desk/bookings.py,operand,"""paid""",1
+cancel_booking,padel_desk/bookings.py,operand,"""payment_status""",1
+cancel_booking,padel_desk/bookings.py,operand,"""refunded""",1
+cancel_booking,padel_desk/bookings.py,operand,None,1
+cancel_booking,padel_desk/bookings.py,operand,"f"", {pricing.format_sar(refund['amount'])} refunded""",1
+cancel_booking,padel_desk/bookings.py,operand,"f""{booking['reference']}: slot released""",1
+cancel_booking,padel_desk/bookings.py,operand,payments,1
+refund_captured_payment,padel_desk/payments.py,operator,",",18
+refund_captured_payment,padel_desk/payments.py,operator,(),11
+refund_captured_payment,padel_desk/payments.py,operator,.,6
+refund_captured_payment,padel_desk/payments.py,operator,[],4
+refund_captured_payment,padel_desk/payments.py,operator,execute(),3
+refund_captured_payment,padel_desk/payments.py,operator,=,2
+refund_captured_payment,padel_desk/payments.py,operator,return,2
+refund_captured_payment,padel_desk/payments.py,operator,:,1
+refund_captured_payment,padel_desk/payments.py,operator,_next_reference(),1
+refund_captured_payment,padel_desk/payments.py,operator,fetchone(),1
+refund_captured_payment,padel_desk/payments.py,operator,get_transaction(),1
+refund_captured_payment,padel_desk/payments.py,operator,if,1
+refund_captured_payment,padel_desk/payments.py,operator,is,1
+refund_captured_payment,padel_desk/payments.py,operator,log(),1
+refund_captured_payment,padel_desk/payments.py,operator,timestamp(),1
+refund_captured_payment,padel_desk/payments.py,operand,conn,6
+refund_captured_payment,padel_desk/payments.py,operand,payment,6
+refund_captured_payment,padel_desk/payments.py,operand,txn_id,4
+refund_captured_payment,padel_desk/payments.py,operand,"""id""",2
+refund_captured_payment,padel_desk/payments.py,operand,None,2
+refund_captured_payment,padel_desk/payments.py,operand,activity,2
+refund_captured_payment,padel_desk/payments.py,operand,booking_id,2
+refund_captured_payment,padel_desk/payments.py,operand,now,2
+refund_captured_payment,padel_desk/payments.py,operand,reference,2
+refund_captured_payment,padel_desk/payments.py,operand,""" AND status = 'captured'""",1
+refund_captured_payment,padel_desk/payments.py,operand,""" VALUES (?, ?, ?, 'refund', ?, ?, 'completed', ?, ?)""",1
+refund_captured_payment,padel_desk/payments.py,operand,""" status, related_id, created_at)""",1
+refund_captured_payment,padel_desk/payments.py,operand,"""INSERT INTO transactions (id, reference, booking_id, kind, method, amount,""",1
+refund_captured_payment,padel_desk/payments.py,operand,"""SELECT * FROM transactions WHERE booking_id = ? AND kind = 'payment'""",1
+refund_captured_payment,padel_desk/payments.py,operand,"""UPDATE transactions SET status = 'refunded' WHERE id = ?""",1
+refund_captured_payment,padel_desk/payments.py,operand,"""amount""",1
+refund_captured_payment,padel_desk/payments.py,operand,"""method""",1
+refund_captured_payment,padel_desk/payments.py,operand,"""payment_refunded""",1
+refund_captured_payment,padel_desk/payments.py,operand,"""transaction""",1
+refund_captured_payment,padel_desk/payments.py,operand,"f""{payment['reference']} ({reason})""",1
+refund_captured_payment,padel_desk/payments.py,operand,"f""{reference}: {pricing.format_sar(payment['amount'])} refunded for """,1

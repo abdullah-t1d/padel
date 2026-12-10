@@ -1,0 +1,5354 @@
+{
+  "method": "Control-flow graphs and McCabe's cyclomatic complexity (course Chapter 5).\n\nTwo independent methods are used and cross-checked:\n\n1. Flowgraph method. A control-flow graph is generated from the abstract\n   syntax tree of the final source code. Sequential statements are merged\n   into basic blocks; a start node and a stop node are added. Then\n       V(G) = E - N + 2P        (P = 1 connected component per function)\n   and, equivalently, V(G) = (number of binary decisions) + 1.\n\n2. Decision counting. Every decision point in the source is counted:\n   if / elif, for, while, each ``except`` clause, each extra condition in an\n   ``and`` / ``or`` expression, conditional expressions and comprehension\n   ``for`` / ``if`` clauses.  CC = decisions + 1.\n\nModelling rules for the flowgraph\n---------------------------------\n* ``a and b`` / ``a or b`` in an ``if`` or ``while`` condition is split into\n  one predicate node per condition, because Python evaluates them with\n  short-circuiting (a separate branch in the machine code).\n* ``try`` is a predicate node: one edge enters the protected block and one\n  edge per ``except`` clause models the exception path.\n* ``return`` and ``raise`` connect directly to the stop node.\n* ``for`` and ``while`` headers are predicate nodes with a back edge.\n* Branches hidden inside expressions (conditional expressions,\n  comprehensions, ``x or y`` used as a value) are not drawn; they are\n  reported as \"hidden decisions\" so that both methods can be reconciled.\n",
+  "summary": {
+    "functions": 178,
+    "total_cc": 542,
+    "mean_cc": 3.04,
+    "max_cc": 10,
+    "max_cc_function": "bookings_list",
+    "over_10": 0,
+    "share_at_most_10": 1.0,
+    "risk_bands": {
+      "low": 156,
+      "moderate": 22,
+      "high": 0,
+      "very high": 0
+    },
+    "graph_vs_count_mismatches": []
+  },
+  "functions": [
+    {
+      "file": "app.py",
+      "function": "main",
+      "line": 18,
+      "end_line": 45,
+      "nodes": 10,
+      "edges": 13,
+      "components": 1,
+      "predicate_nodes": 4,
+      "binary_decisions": 4,
+      "vg": 5,
+      "decisions": {
+        "if": 2,
+        "loop": 0,
+        "except": 1,
+        "boolean": 1,
+        "hidden": 0,
+        "total": 4
+      },
+      "cc": 5,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/activity.py",
+      "function": "current_time",
+      "line": 6,
+      "end_line": 8,
+      "nodes": 3,
+      "edges": 2,
+      "components": 1,
+      "predicate_nodes": 0,
+      "binary_decisions": 0,
+      "vg": 1,
+      "decisions": {
+        "if": 0,
+        "loop": 0,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 1,
+        "total": 1
+      },
+      "cc": 2,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/activity.py",
+      "function": "timestamp",
+      "line": 11,
+      "end_line": 12,
+      "nodes": 3,
+      "edges": 2,
+      "components": 1,
+      "predicate_nodes": 0,
+      "binary_decisions": 0,
+      "vg": 1,
+      "decisions": {
+        "if": 0,
+        "loop": 0,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 0,
+        "total": 0
+      },
+      "cc": 1,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/activity.py",
+      "function": "log",
+      "line": 15,
+      "end_line": 19,
+      "nodes": 3,
+      "edges": 2,
+      "components": 1,
+      "predicate_nodes": 0,
+      "binary_decisions": 0,
+      "vg": 1,
+      "decisions": {
+        "if": 0,
+        "loop": 0,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 0,
+        "total": 0
+      },
+      "cc": 1,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/activity.py",
+      "function": "recent",
+      "line": 22,
+      "end_line": 24,
+      "nodes": 3,
+      "edges": 2,
+      "components": 1,
+      "predicate_nodes": 0,
+      "binary_decisions": 0,
+      "vg": 1,
+      "decisions": {
+        "if": 0,
+        "loop": 0,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 0,
+        "total": 0
+      },
+      "cc": 1,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/analytics.py",
+      "function": "_range_clause",
+      "line": 20,
+      "end_line": 28,
+      "nodes": 7,
+      "edges": 8,
+      "components": 1,
+      "predicate_nodes": 2,
+      "binary_decisions": 2,
+      "vg": 3,
+      "decisions": {
+        "if": 2,
+        "loop": 0,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 1,
+        "total": 3
+      },
+      "cc": 4,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/analytics.py",
+      "function": "summary",
+      "line": 31,
+      "end_line": 69,
+      "nodes": 3,
+      "edges": 2,
+      "components": 1,
+      "predicate_nodes": 0,
+      "binary_decisions": 0,
+      "vg": 1,
+      "decisions": {
+        "if": 0,
+        "loop": 0,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 8,
+        "total": 8
+      },
+      "cc": 9,
+      "consistent": true,
+      "risk": "moderate"
+    },
+    {
+      "file": "padel_desk/analytics.py",
+      "function": "_days",
+      "line": 72,
+      "end_line": 76,
+      "nodes": 5,
+      "edges": 5,
+      "components": 1,
+      "predicate_nodes": 1,
+      "binary_decisions": 1,
+      "vg": 2,
+      "decisions": {
+        "if": 0,
+        "loop": 1,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 0,
+        "total": 1
+      },
+      "cc": 2,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/analytics.py",
+      "function": "booking_trend",
+      "line": 79,
+      "end_line": 95,
+      "nodes": 6,
+      "edges": 6,
+      "components": 1,
+      "predicate_nodes": 1,
+      "binary_decisions": 1,
+      "vg": 2,
+      "decisions": {
+        "if": 0,
+        "loop": 1,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 4,
+        "total": 5
+      },
+      "cc": 6,
+      "consistent": true,
+      "risk": "moderate"
+    },
+    {
+      "file": "padel_desk/analytics.py",
+      "function": "revenue_trend",
+      "line": 98,
+      "end_line": 114,
+      "nodes": 6,
+      "edges": 6,
+      "components": 1,
+      "predicate_nodes": 1,
+      "binary_decisions": 1,
+      "vg": 2,
+      "decisions": {
+        "if": 0,
+        "loop": 1,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 3,
+        "total": 4
+      },
+      "cc": 5,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/analytics.py",
+      "function": "court_utilization",
+      "line": 117,
+      "end_line": 133,
+      "nodes": 6,
+      "edges": 6,
+      "components": 1,
+      "predicate_nodes": 1,
+      "binary_decisions": 1,
+      "vg": 2,
+      "decisions": {
+        "if": 0,
+        "loop": 1,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 2,
+        "total": 3
+      },
+      "cc": 4,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/analytics.py",
+      "function": "popular_courts",
+      "line": 136,
+      "end_line": 139,
+      "nodes": 3,
+      "edges": 2,
+      "components": 1,
+      "predicate_nodes": 0,
+      "binary_decisions": 0,
+      "vg": 1,
+      "decisions": {
+        "if": 0,
+        "loop": 0,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 2,
+        "total": 2
+      },
+      "cc": 3,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/analytics.py",
+      "function": "hourly_demand",
+      "line": 142,
+      "end_line": 151,
+      "nodes": 7,
+      "edges": 8,
+      "components": 1,
+      "predicate_nodes": 2,
+      "binary_decisions": 2,
+      "vg": 3,
+      "decisions": {
+        "if": 0,
+        "loop": 2,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 2,
+        "total": 4
+      },
+      "cc": 5,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/analytics.py",
+      "function": "integrity_audit",
+      "line": 178,
+      "end_line": 193,
+      "nodes": 3,
+      "edges": 2,
+      "components": 1,
+      "predicate_nodes": 0,
+      "binary_decisions": 0,
+      "vg": 1,
+      "decisions": {
+        "if": 0,
+        "loop": 0,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 2,
+        "total": 2
+      },
+      "cc": 3,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/bookings.py",
+      "function": "list_courts",
+      "line": 16,
+      "end_line": 17,
+      "nodes": 3,
+      "edges": 2,
+      "components": 1,
+      "predicate_nodes": 0,
+      "binary_decisions": 0,
+      "vg": 1,
+      "decisions": {
+        "if": 0,
+        "loop": 0,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 0,
+        "total": 0
+      },
+      "cc": 1,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/bookings.py",
+      "function": "get_court",
+      "line": 20,
+      "end_line": 25,
+      "nodes": 5,
+      "edges": 5,
+      "components": 1,
+      "predicate_nodes": 1,
+      "binary_decisions": 1,
+      "vg": 2,
+      "decisions": {
+        "if": 1,
+        "loop": 0,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 0,
+        "total": 1
+      },
+      "cc": 2,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/bookings.py",
+      "function": "require_active_court",
+      "line": 28,
+      "end_line": 33,
+      "nodes": 5,
+      "edges": 5,
+      "components": 1,
+      "predicate_nodes": 1,
+      "binary_decisions": 1,
+      "vg": 2,
+      "decisions": {
+        "if": 1,
+        "loop": 0,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 0,
+        "total": 1
+      },
+      "cc": 2,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/bookings.py",
+      "function": "get_booking",
+      "line": 36,
+      "end_line": 40,
+      "nodes": 5,
+      "edges": 5,
+      "components": 1,
+      "predicate_nodes": 1,
+      "binary_decisions": 1,
+      "vg": 2,
+      "decisions": {
+        "if": 1,
+        "loop": 0,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 0,
+        "total": 1
+      },
+      "cc": 2,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/bookings.py",
+      "function": "find_conflicts",
+      "line": 43,
+      "end_line": 59,
+      "nodes": 10,
+      "edges": 13,
+      "components": 1,
+      "predicate_nodes": 4,
+      "binary_decisions": 4,
+      "vg": 5,
+      "decisions": {
+        "if": 2,
+        "loop": 1,
+        "except": 0,
+        "boolean": 1,
+        "hidden": 0,
+        "total": 4
+      },
+      "cc": 5,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/bookings.py",
+      "function": "_conflict_error",
+      "line": 62,
+      "end_line": 67,
+      "nodes": 3,
+      "edges": 2,
+      "components": 1,
+      "predicate_nodes": 0,
+      "binary_decisions": 0,
+      "vg": 1,
+      "decisions": {
+        "if": 0,
+        "loop": 0,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 0,
+        "total": 0
+      },
+      "cc": 1,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/bookings.py",
+      "function": "quote",
+      "line": 70,
+      "end_line": 73,
+      "nodes": 3,
+      "edges": 2,
+      "components": 1,
+      "predicate_nodes": 0,
+      "binary_decisions": 0,
+      "vg": 1,
+      "decisions": {
+        "if": 0,
+        "loop": 0,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 0,
+        "total": 0
+      },
+      "cc": 1,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/bookings.py",
+      "function": "create_booking",
+      "line": 76,
+      "end_line": 107,
+      "nodes": 7,
+      "edges": 8,
+      "components": 1,
+      "predicate_nodes": 2,
+      "binary_decisions": 2,
+      "vg": 3,
+      "decisions": {
+        "if": 1,
+        "loop": 0,
+        "except": 1,
+        "boolean": 0,
+        "hidden": 0,
+        "total": 2
+      },
+      "cc": 3,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/bookings.py",
+      "function": "starts_at",
+      "line": 110,
+      "end_line": 111,
+      "nodes": 3,
+      "edges": 2,
+      "components": 1,
+      "predicate_nodes": 0,
+      "binary_decisions": 0,
+      "vg": 1,
+      "decisions": {
+        "if": 0,
+        "loop": 0,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 0,
+        "total": 0
+      },
+      "cc": 1,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/bookings.py",
+      "function": "ensure_modifiable",
+      "line": 114,
+      "end_line": 120,
+      "nodes": 6,
+      "edges": 7,
+      "components": 1,
+      "predicate_nodes": 2,
+      "binary_decisions": 2,
+      "vg": 3,
+      "decisions": {
+        "if": 2,
+        "loop": 0,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 0,
+        "total": 2
+      },
+      "cc": 3,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/bookings.py",
+      "function": "update_booking",
+      "line": 123,
+      "end_line": 160,
+      "nodes": 10,
+      "edges": 13,
+      "components": 1,
+      "predicate_nodes": 4,
+      "binary_decisions": 4,
+      "vg": 5,
+      "decisions": {
+        "if": 2,
+        "loop": 0,
+        "except": 1,
+        "boolean": 1,
+        "hidden": 0,
+        "total": 4
+      },
+      "cc": 5,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/bookings.py",
+      "function": "cancel_booking",
+      "line": 163,
+      "end_line": 184,
+      "nodes": 7,
+      "edges": 8,
+      "components": 1,
+      "predicate_nodes": 2,
+      "binary_decisions": 2,
+      "vg": 3,
+      "decisions": {
+        "if": 2,
+        "loop": 0,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 0,
+        "total": 2
+      },
+      "cc": 3,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/bookings.py",
+      "function": "search_bookings",
+      "line": 187,
+      "end_line": 208,
+      "nodes": 12,
+      "edges": 16,
+      "components": 1,
+      "predicate_nodes": 5,
+      "binary_decisions": 5,
+      "vg": 6,
+      "decisions": {
+        "if": 4,
+        "loop": 1,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 1,
+        "total": 6
+      },
+      "cc": 7,
+      "consistent": true,
+      "risk": "moderate"
+    },
+    {
+      "file": "padel_desk/bookings.py",
+      "function": "slot_state",
+      "line": 211,
+      "end_line": 219,
+      "nodes": 9,
+      "edges": 11,
+      "components": 1,
+      "predicate_nodes": 3,
+      "binary_decisions": 3,
+      "vg": 4,
+      "decisions": {
+        "if": 3,
+        "loop": 0,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 0,
+        "total": 3
+      },
+      "cc": 4,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/bookings.py",
+      "function": "availability",
+      "line": 222,
+      "end_line": 242,
+      "nodes": 11,
+      "edges": 14,
+      "components": 1,
+      "predicate_nodes": 4,
+      "binary_decisions": 4,
+      "vg": 5,
+      "decisions": {
+        "if": 1,
+        "loop": 3,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 3,
+        "total": 7
+      },
+      "cc": 8,
+      "consistent": true,
+      "risk": "moderate"
+    },
+    {
+      "file": "padel_desk/db.py",
+      "function": "connect",
+      "line": 116,
+      "end_line": 125,
+      "nodes": 5,
+      "edges": 5,
+      "components": 1,
+      "predicate_nodes": 1,
+      "binary_decisions": 1,
+      "vg": 2,
+      "decisions": {
+        "if": 1,
+        "loop": 0,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 0,
+        "total": 1
+      },
+      "cc": 2,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/db.py",
+      "function": "init_db",
+      "line": 128,
+      "end_line": 136,
+      "nodes": 4,
+      "edges": 4,
+      "components": 1,
+      "predicate_nodes": 1,
+      "binary_decisions": 1,
+      "vg": 2,
+      "decisions": {
+        "if": 1,
+        "loop": 0,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 0,
+        "total": 1
+      },
+      "cc": 2,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/db.py",
+      "function": "transaction",
+      "line": 140,
+      "end_line": 152,
+      "nodes": 5,
+      "edges": 5,
+      "components": 1,
+      "predicate_nodes": 1,
+      "binary_decisions": 1,
+      "vg": 2,
+      "decisions": {
+        "if": 0,
+        "loop": 0,
+        "except": 1,
+        "boolean": 0,
+        "hidden": 0,
+        "total": 1
+      },
+      "cc": 2,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/errors.py",
+      "function": "__init__",
+      "line": 7,
+      "end_line": 10,
+      "nodes": 3,
+      "edges": 2,
+      "components": 1,
+      "predicate_nodes": 0,
+      "binary_decisions": 0,
+      "vg": 1,
+      "decisions": {
+        "if": 0,
+        "loop": 0,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 1,
+        "total": 1
+      },
+      "cc": 2,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/payments.py",
+      "function": "_next_reference",
+      "line": 14,
+      "end_line": 16,
+      "nodes": 3,
+      "edges": 2,
+      "components": 1,
+      "predicate_nodes": 0,
+      "binary_decisions": 0,
+      "vg": 1,
+      "decisions": {
+        "if": 0,
+        "loop": 0,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 0,
+        "total": 0
+      },
+      "cc": 1,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/payments.py",
+      "function": "process_payment",
+      "line": 19,
+      "end_line": 60,
+      "nodes": 14,
+      "edges": 19,
+      "components": 1,
+      "predicate_nodes": 6,
+      "binary_decisions": 6,
+      "vg": 7,
+      "decisions": {
+        "if": 5,
+        "loop": 0,
+        "except": 1,
+        "boolean": 0,
+        "hidden": 0,
+        "total": 6
+      },
+      "cc": 7,
+      "consistent": true,
+      "risk": "moderate"
+    },
+    {
+      "file": "padel_desk/payments.py",
+      "function": "refund_captured_payment",
+      "line": 63,
+      "end_line": 85,
+      "nodes": 5,
+      "edges": 5,
+      "components": 1,
+      "predicate_nodes": 1,
+      "binary_decisions": 1,
+      "vg": 2,
+      "decisions": {
+        "if": 1,
+        "loop": 0,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 0,
+        "total": 1
+      },
+      "cc": 2,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/payments.py",
+      "function": "get_transaction",
+      "line": 88,
+      "end_line": 95,
+      "nodes": 5,
+      "edges": 5,
+      "components": 1,
+      "predicate_nodes": 1,
+      "binary_decisions": 1,
+      "vg": 2,
+      "decisions": {
+        "if": 1,
+        "loop": 0,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 0,
+        "total": 1
+      },
+      "cc": 2,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/payments.py",
+      "function": "list_transactions",
+      "line": 98,
+      "end_line": 113,
+      "nodes": 9,
+      "edges": 11,
+      "components": 1,
+      "predicate_nodes": 3,
+      "binary_decisions": 3,
+      "vg": 4,
+      "decisions": {
+        "if": 3,
+        "loop": 0,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 1,
+        "total": 4
+      },
+      "cc": 5,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/pricing.py",
+      "function": "is_peak",
+      "line": 10,
+      "end_line": 11,
+      "nodes": 3,
+      "edges": 2,
+      "components": 1,
+      "predicate_nodes": 0,
+      "binary_decisions": 0,
+      "vg": 1,
+      "decisions": {
+        "if": 0,
+        "loop": 0,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 0,
+        "total": 0
+      },
+      "cc": 1,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/pricing.py",
+      "function": "calculate_price",
+      "line": 14,
+      "end_line": 25,
+      "nodes": 12,
+      "edges": 16,
+      "components": 1,
+      "predicate_nodes": 5,
+      "binary_decisions": 5,
+      "vg": 6,
+      "decisions": {
+        "if": 2,
+        "loop": 1,
+        "except": 0,
+        "boolean": 2,
+        "hidden": 2,
+        "total": 7
+      },
+      "cc": 8,
+      "consistent": true,
+      "risk": "moderate"
+    },
+    {
+      "file": "padel_desk/pricing.py",
+      "function": "format_sar",
+      "line": 28,
+      "end_line": 30,
+      "nodes": 3,
+      "edges": 2,
+      "components": 1,
+      "predicate_nodes": 0,
+      "binary_decisions": 0,
+      "vg": 1,
+      "decisions": {
+        "if": 0,
+        "loop": 0,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 0,
+        "total": 0
+      },
+      "cc": 1,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/seed.py",
+      "function": "seed_demo_data",
+      "line": 21,
+      "end_line": 36,
+      "nodes": 10,
+      "edges": 12,
+      "components": 1,
+      "predicate_nodes": 3,
+      "binary_decisions": 3,
+      "vg": 4,
+      "decisions": {
+        "if": 1,
+        "loop": 2,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 1,
+        "total": 4
+      },
+      "cc": 5,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/seed.py",
+      "function": "_seed_one",
+      "line": 39,
+      "end_line": 63,
+      "nodes": 12,
+      "edges": 16,
+      "components": 1,
+      "predicate_nodes": 5,
+      "binary_decisions": 5,
+      "vg": 6,
+      "decisions": {
+        "if": 2,
+        "loop": 0,
+        "except": 2,
+        "boolean": 1,
+        "hidden": 1,
+        "total": 6
+      },
+      "cc": 7,
+      "consistent": true,
+      "risk": "moderate"
+    },
+    {
+      "file": "padel_desk/settings.py",
+      "function": "env_bool",
+      "line": 22,
+      "end_line": 24,
+      "nodes": 3,
+      "edges": 2,
+      "components": 1,
+      "predicate_nodes": 0,
+      "binary_decisions": 0,
+      "vg": 1,
+      "decisions": {
+        "if": 0,
+        "loop": 0,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 1,
+        "total": 1
+      },
+      "cc": 2,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/settings.py",
+      "function": "env_int",
+      "line": 27,
+      "end_line": 29,
+      "nodes": 3,
+      "edges": 2,
+      "components": 1,
+      "predicate_nodes": 0,
+      "binary_decisions": 0,
+      "vg": 1,
+      "decisions": {
+        "if": 0,
+        "loop": 0,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 1,
+        "total": 1
+      },
+      "cc": 2,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/settings.py",
+      "function": "make_clock",
+      "line": 32,
+      "end_line": 37,
+      "nodes": 5,
+      "edges": 5,
+      "components": 1,
+      "predicate_nodes": 1,
+      "binary_decisions": 1,
+      "vg": 2,
+      "decisions": {
+        "if": 1,
+        "loop": 0,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 0,
+        "total": 1
+      },
+      "cc": 2,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/settings.py",
+      "function": "load",
+      "line": 55,
+      "end_line": 67,
+      "nodes": 3,
+      "edges": 2,
+      "components": 1,
+      "predicate_nodes": 0,
+      "binary_decisions": 0,
+      "vg": 1,
+      "decisions": {
+        "if": 0,
+        "loop": 0,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 6,
+        "total": 6
+      },
+      "cc": 7,
+      "consistent": true,
+      "risk": "moderate"
+    },
+    {
+      "file": "padel_desk/settings.py",
+      "function": "clock",
+      "line": 51,
+      "end_line": 52,
+      "nodes": 3,
+      "edges": 2,
+      "components": 1,
+      "predicate_nodes": 0,
+      "binary_decisions": 0,
+      "vg": 1,
+      "decisions": {
+        "if": 0,
+        "loop": 0,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 0,
+        "total": 0
+      },
+      "cc": 1,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/validation.py",
+      "function": "_text",
+      "line": 19,
+      "end_line": 21,
+      "nodes": 3,
+      "edges": 2,
+      "components": 1,
+      "predicate_nodes": 0,
+      "binary_decisions": 0,
+      "vg": 1,
+      "decisions": {
+        "if": 0,
+        "loop": 0,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 1,
+        "total": 1
+      },
+      "cc": 2,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/validation.py",
+      "function": "clean_int",
+      "line": 24,
+      "end_line": 29,
+      "nodes": 5,
+      "edges": 5,
+      "components": 1,
+      "predicate_nodes": 1,
+      "binary_decisions": 1,
+      "vg": 2,
+      "decisions": {
+        "if": 1,
+        "loop": 0,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 0,
+        "total": 1
+      },
+      "cc": 2,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/validation.py",
+      "function": "clean_name",
+      "line": 32,
+      "end_line": 40,
+      "nodes": 9,
+      "edges": 11,
+      "components": 1,
+      "predicate_nodes": 3,
+      "binary_decisions": 3,
+      "vg": 4,
+      "decisions": {
+        "if": 3,
+        "loop": 0,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 0,
+        "total": 3
+      },
+      "cc": 4,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/validation.py",
+      "function": "clean_phone",
+      "line": 43,
+      "end_line": 47,
+      "nodes": 5,
+      "edges": 5,
+      "components": 1,
+      "predicate_nodes": 1,
+      "binary_decisions": 1,
+      "vg": 2,
+      "decisions": {
+        "if": 1,
+        "loop": 0,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 0,
+        "total": 1
+      },
+      "cc": 2,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/validation.py",
+      "function": "clean_notes",
+      "line": 50,
+      "end_line": 54,
+      "nodes": 5,
+      "edges": 5,
+      "components": 1,
+      "predicate_nodes": 1,
+      "binary_decisions": 1,
+      "vg": 2,
+      "decisions": {
+        "if": 1,
+        "loop": 0,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 0,
+        "total": 1
+      },
+      "cc": 2,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/validation.py",
+      "function": "parse_date",
+      "line": 57,
+      "end_line": 65,
+      "nodes": 7,
+      "edges": 8,
+      "components": 1,
+      "predicate_nodes": 2,
+      "binary_decisions": 2,
+      "vg": 3,
+      "decisions": {
+        "if": 1,
+        "loop": 0,
+        "except": 1,
+        "boolean": 0,
+        "hidden": 0,
+        "total": 2
+      },
+      "cc": 3,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/validation.py",
+      "function": "clean_booking_date",
+      "line": 68,
+      "end_line": 76,
+      "nodes": 9,
+      "edges": 11,
+      "components": 1,
+      "predicate_nodes": 3,
+      "binary_decisions": 3,
+      "vg": 4,
+      "decisions": {
+        "if": 3,
+        "loop": 0,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 0,
+        "total": 3
+      },
+      "cc": 4,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/validation.py",
+      "function": "clean_start_hour",
+      "line": 79,
+      "end_line": 86,
+      "nodes": 8,
+      "edges": 10,
+      "components": 1,
+      "predicate_nodes": 3,
+      "binary_decisions": 3,
+      "vg": 4,
+      "decisions": {
+        "if": 2,
+        "loop": 0,
+        "except": 0,
+        "boolean": 1,
+        "hidden": 0,
+        "total": 3
+      },
+      "cc": 4,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/validation.py",
+      "function": "clean_duration",
+      "line": 89,
+      "end_line": 95,
+      "nodes": 8,
+      "edges": 10,
+      "components": 1,
+      "predicate_nodes": 3,
+      "binary_decisions": 3,
+      "vg": 4,
+      "decisions": {
+        "if": 2,
+        "loop": 0,
+        "except": 0,
+        "boolean": 1,
+        "hidden": 0,
+        "total": 3
+      },
+      "cc": 4,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/validation.py",
+      "function": "schedule_errors",
+      "line": 98,
+      "end_line": 106,
+      "nodes": 7,
+      "edges": 8,
+      "components": 1,
+      "predicate_nodes": 2,
+      "binary_decisions": 2,
+      "vg": 3,
+      "decisions": {
+        "if": 2,
+        "loop": 0,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 0,
+        "total": 2
+      },
+      "cc": 3,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/validation.py",
+      "function": "validate_booking",
+      "line": 109,
+      "end_line": 138,
+      "nodes": 12,
+      "edges": 15,
+      "components": 1,
+      "predicate_nodes": 4,
+      "binary_decisions": 4,
+      "vg": 5,
+      "decisions": {
+        "if": 3,
+        "loop": 1,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 0,
+        "total": 4
+      },
+      "cc": 5,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/validation.py",
+      "function": "clean_payment_method",
+      "line": 141,
+      "end_line": 146,
+      "nodes": 5,
+      "edges": 5,
+      "components": 1,
+      "predicate_nodes": 1,
+      "binary_decisions": 1,
+      "vg": 2,
+      "decisions": {
+        "if": 1,
+        "loop": 0,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 0,
+        "total": 1
+      },
+      "cc": 2,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/validation.py",
+      "function": "clean_filters",
+      "line": 149,
+      "end_line": 161,
+      "nodes": 6,
+      "edges": 6,
+      "components": 1,
+      "predicate_nodes": 1,
+      "binary_decisions": 1,
+      "vg": 2,
+      "decisions": {
+        "if": 0,
+        "loop": 1,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 4,
+        "total": 5
+      },
+      "cc": 6,
+      "consistent": true,
+      "risk": "moderate"
+    },
+    {
+      "file": "padel_desk/validation.py",
+      "function": "clean_date_range",
+      "line": 164,
+      "end_line": 172,
+      "nodes": 7,
+      "edges": 8,
+      "components": 1,
+      "predicate_nodes": 2,
+      "binary_decisions": 2,
+      "vg": 3,
+      "decisions": {
+        "if": 2,
+        "loop": 0,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 2,
+        "total": 4
+      },
+      "cc": 5,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/web/charts.py",
+      "function": "_nice_max",
+      "line": 15,
+      "end_line": 23,
+      "nodes": 9,
+      "edges": 11,
+      "components": 1,
+      "predicate_nodes": 3,
+      "binary_decisions": 3,
+      "vg": 4,
+      "decisions": {
+        "if": 2,
+        "loop": 1,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 0,
+        "total": 3
+      },
+      "cc": 4,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/web/charts.py",
+      "function": "_divisions",
+      "line": 26,
+      "end_line": 31,
+      "nodes": 6,
+      "edges": 7,
+      "components": 1,
+      "predicate_nodes": 2,
+      "binary_decisions": 2,
+      "vg": 3,
+      "decisions": {
+        "if": 1,
+        "loop": 1,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 0,
+        "total": 2
+      },
+      "cc": 3,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/web/charts.py",
+      "function": "_data_table",
+      "line": 34,
+      "end_line": 40,
+      "nodes": 3,
+      "edges": 2,
+      "components": 1,
+      "predicate_nodes": 0,
+      "binary_decisions": 0,
+      "vg": 1,
+      "decisions": {
+        "if": 0,
+        "loop": 0,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 3,
+        "total": 3
+      },
+      "cc": 4,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/web/charts.py",
+      "function": "_grid",
+      "line": 43,
+      "end_line": 53,
+      "nodes": 6,
+      "edges": 6,
+      "components": 1,
+      "predicate_nodes": 1,
+      "binary_decisions": 1,
+      "vg": 2,
+      "decisions": {
+        "if": 0,
+        "loop": 1,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 0,
+        "total": 1
+      },
+      "cc": 2,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/web/charts.py",
+      "function": "_bar",
+      "line": 56,
+      "end_line": 65,
+      "nodes": 3,
+      "edges": 2,
+      "components": 1,
+      "predicate_nodes": 0,
+      "binary_decisions": 0,
+      "vg": 1,
+      "decisions": {
+        "if": 0,
+        "loop": 0,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 0,
+        "total": 0
+      },
+      "cc": 1,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/web/charts.py",
+      "function": "_legend",
+      "line": 68,
+      "end_line": 73,
+      "nodes": 5,
+      "edges": 5,
+      "components": 1,
+      "predicate_nodes": 1,
+      "binary_decisions": 1,
+      "vg": 2,
+      "decisions": {
+        "if": 1,
+        "loop": 0,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 1,
+        "total": 2
+      },
+      "cc": 3,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/web/charts.py",
+      "function": "bar_chart",
+      "line": 76,
+      "end_line": 105,
+      "nodes": 12,
+      "edges": 15,
+      "components": 1,
+      "predicate_nodes": 4,
+      "binary_decisions": 4,
+      "vg": 5,
+      "decisions": {
+        "if": 2,
+        "loop": 2,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 4,
+        "total": 8
+      },
+      "cc": 9,
+      "consistent": true,
+      "risk": "moderate"
+    },
+    {
+      "file": "padel_desk/web/charts.py",
+      "function": "hbar_list",
+      "line": 108,
+      "end_line": 121,
+      "nodes": 8,
+      "edges": 9,
+      "components": 1,
+      "predicate_nodes": 2,
+      "binary_decisions": 2,
+      "vg": 3,
+      "decisions": {
+        "if": 1,
+        "loop": 1,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 4,
+        "total": 6
+      },
+      "cc": 7,
+      "consistent": true,
+      "risk": "moderate"
+    },
+    {
+      "file": "padel_desk/web/exports.py",
+      "function": "safe_cell",
+      "line": 24,
+      "end_line": 31,
+      "nodes": 6,
+      "edges": 7,
+      "components": 1,
+      "predicate_nodes": 2,
+      "binary_decisions": 2,
+      "vg": 3,
+      "decisions": {
+        "if": 1,
+        "loop": 0,
+        "except": 0,
+        "boolean": 1,
+        "hidden": 0,
+        "total": 2
+      },
+      "cc": 3,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/web/exports.py",
+      "function": "to_csv",
+      "line": 34,
+      "end_line": 40,
+      "nodes": 6,
+      "edges": 6,
+      "components": 1,
+      "predicate_nodes": 1,
+      "binary_decisions": 1,
+      "vg": 2,
+      "decisions": {
+        "if": 0,
+        "loop": 1,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 2,
+        "total": 3
+      },
+      "cc": 4,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/web/exports.py",
+      "function": "bookings_csv",
+      "line": 43,
+      "end_line": 53,
+      "nodes": 3,
+      "edges": 2,
+      "components": 1,
+      "predicate_nodes": 0,
+      "binary_decisions": 0,
+      "vg": 1,
+      "decisions": {
+        "if": 0,
+        "loop": 0,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 0,
+        "total": 0
+      },
+      "cc": 1,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/web/exports.py",
+      "function": "transactions_csv",
+      "line": 56,
+      "end_line": 67,
+      "nodes": 3,
+      "edges": 2,
+      "components": 1,
+      "predicate_nodes": 0,
+      "binary_decisions": 0,
+      "vg": 1,
+      "decisions": {
+        "if": 0,
+        "loop": 0,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 5,
+        "total": 5
+      },
+      "cc": 6,
+      "consistent": true,
+      "risk": "moderate"
+    },
+    {
+      "file": "padel_desk/web/exports.py",
+      "function": "utilisation_csv",
+      "line": 70,
+      "end_line": 74,
+      "nodes": 3,
+      "edges": 2,
+      "components": 1,
+      "predicate_nodes": 0,
+      "binary_decisions": 0,
+      "vg": 1,
+      "decisions": {
+        "if": 0,
+        "loop": 0,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 1,
+        "total": 1
+      },
+      "cc": 2,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/web/layout.py",
+      "function": "esc",
+      "line": 31,
+      "end_line": 32,
+      "nodes": 3,
+      "edges": 2,
+      "components": 1,
+      "predicate_nodes": 0,
+      "binary_decisions": 0,
+      "vg": 1,
+      "decisions": {
+        "if": 0,
+        "loop": 0,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 1,
+        "total": 1
+      },
+      "cc": 2,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/web/layout.py",
+      "function": "sar",
+      "line": 35,
+      "end_line": 36,
+      "nodes": 3,
+      "edges": 2,
+      "components": 1,
+      "predicate_nodes": 0,
+      "binary_decisions": 0,
+      "vg": 1,
+      "decisions": {
+        "if": 0,
+        "loop": 0,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 1,
+        "total": 1
+      },
+      "cc": 2,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/web/layout.py",
+      "function": "hour_label",
+      "line": 39,
+      "end_line": 40,
+      "nodes": 3,
+      "edges": 2,
+      "components": 1,
+      "predicate_nodes": 0,
+      "binary_decisions": 0,
+      "vg": 1,
+      "decisions": {
+        "if": 0,
+        "loop": 0,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 0,
+        "total": 0
+      },
+      "cc": 1,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/web/layout.py",
+      "function": "icon",
+      "line": 43,
+      "end_line": 45,
+      "nodes": 3,
+      "edges": 2,
+      "components": 1,
+      "predicate_nodes": 0,
+      "binary_decisions": 0,
+      "vg": 1,
+      "decisions": {
+        "if": 0,
+        "loop": 0,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 0,
+        "total": 0
+      },
+      "cc": 1,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/web/layout.py",
+      "function": "page",
+      "line": 48,
+      "end_line": 80,
+      "nodes": 3,
+      "edges": 2,
+      "components": 1,
+      "predicate_nodes": 0,
+      "binary_decisions": 0,
+      "vg": 1,
+      "decisions": {
+        "if": 0,
+        "loop": 0,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 4,
+        "total": 4
+      },
+      "cc": 5,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/web/layout.py",
+      "function": "notice_html",
+      "line": 83,
+      "end_line": 88,
+      "nodes": 5,
+      "edges": 5,
+      "components": 1,
+      "predicate_nodes": 1,
+      "binary_decisions": 1,
+      "vg": 2,
+      "decisions": {
+        "if": 1,
+        "loop": 0,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 1,
+        "total": 2
+      },
+      "cc": 3,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/web/layout.py",
+      "function": "badge",
+      "line": 106,
+      "end_line": 108,
+      "nodes": 3,
+      "edges": 2,
+      "components": 1,
+      "predicate_nodes": 0,
+      "binary_decisions": 0,
+      "vg": 1,
+      "decisions": {
+        "if": 0,
+        "loop": 0,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 0,
+        "total": 0
+      },
+      "cc": 1,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/web/layout.py",
+      "function": "kpi",
+      "line": 111,
+      "end_line": 114,
+      "nodes": 3,
+      "edges": 2,
+      "components": 1,
+      "predicate_nodes": 0,
+      "binary_decisions": 0,
+      "vg": 1,
+      "decisions": {
+        "if": 0,
+        "loop": 0,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 1,
+        "total": 1
+      },
+      "cc": 2,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/web/layout.py",
+      "function": "card",
+      "line": 117,
+      "end_line": 119,
+      "nodes": 3,
+      "edges": 2,
+      "components": 1,
+      "predicate_nodes": 0,
+      "binary_decisions": 0,
+      "vg": 1,
+      "decisions": {
+        "if": 0,
+        "loop": 0,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 1,
+        "total": 1
+      },
+      "cc": 2,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/web/layout.py",
+      "function": "empty_state",
+      "line": 122,
+      "end_line": 125,
+      "nodes": 3,
+      "edges": 2,
+      "components": 1,
+      "predicate_nodes": 0,
+      "binary_decisions": 0,
+      "vg": 1,
+      "decisions": {
+        "if": 0,
+        "loop": 0,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 1,
+        "total": 1
+      },
+      "cc": 2,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/web/layout.py",
+      "function": "table",
+      "line": 128,
+      "end_line": 135,
+      "nodes": 5,
+      "edges": 5,
+      "components": 1,
+      "predicate_nodes": 1,
+      "binary_decisions": 1,
+      "vg": 2,
+      "decisions": {
+        "if": 1,
+        "loop": 0,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 3,
+        "total": 4
+      },
+      "cc": 5,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/web/layout.py",
+      "function": "field_error",
+      "line": 138,
+      "end_line": 140,
+      "nodes": 3,
+      "edges": 2,
+      "components": 1,
+      "predicate_nodes": 0,
+      "binary_decisions": 0,
+      "vg": 1,
+      "decisions": {
+        "if": 0,
+        "loop": 0,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 1,
+        "total": 1
+      },
+      "cc": 2,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/web/layout.py",
+      "function": "described_by",
+      "line": 143,
+      "end_line": 144,
+      "nodes": 3,
+      "edges": 2,
+      "components": 1,
+      "predicate_nodes": 0,
+      "binary_decisions": 0,
+      "vg": 1,
+      "decisions": {
+        "if": 0,
+        "loop": 0,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 1,
+        "total": 1
+      },
+      "cc": 2,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/web/layout.py",
+      "function": "options",
+      "line": 147,
+      "end_line": 150,
+      "nodes": 3,
+      "edges": 2,
+      "components": 1,
+      "predicate_nodes": 0,
+      "binary_decisions": 0,
+      "vg": 1,
+      "decisions": {
+        "if": 0,
+        "loop": 0,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 2,
+        "total": 2
+      },
+      "cc": 3,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/web/layout.py",
+      "function": "hour_choices",
+      "line": 153,
+      "end_line": 154,
+      "nodes": 3,
+      "edges": 2,
+      "components": 1,
+      "predicate_nodes": 0,
+      "binary_decisions": 0,
+      "vg": 1,
+      "decisions": {
+        "if": 0,
+        "loop": 0,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 1,
+        "total": 1
+      },
+      "cc": 2,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/web/layout.py",
+      "function": "duration_choices",
+      "line": 157,
+      "end_line": 159,
+      "nodes": 3,
+      "edges": 2,
+      "components": 1,
+      "predicate_nodes": 0,
+      "binary_decisions": 0,
+      "vg": 1,
+      "decisions": {
+        "if": 0,
+        "loop": 0,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 2,
+        "total": 2
+      },
+      "cc": 3,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/web/pages.py",
+      "function": "time_range",
+      "line": 20,
+      "end_line": 21,
+      "nodes": 3,
+      "edges": 2,
+      "components": 1,
+      "predicate_nodes": 0,
+      "binary_decisions": 0,
+      "vg": 1,
+      "decisions": {
+        "if": 0,
+        "loop": 0,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 0,
+        "total": 0
+      },
+      "cc": 1,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/web/pages.py",
+      "function": "booking_link",
+      "line": 24,
+      "end_line": 25,
+      "nodes": 3,
+      "edges": 2,
+      "components": 1,
+      "predicate_nodes": 0,
+      "binary_decisions": 0,
+      "vg": 1,
+      "decisions": {
+        "if": 0,
+        "loop": 0,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 0,
+        "total": 0
+      },
+      "cc": 1,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/web/pages.py",
+      "function": "activity_list",
+      "line": 28,
+      "end_line": 36,
+      "nodes": 5,
+      "edges": 5,
+      "components": 1,
+      "predicate_nodes": 1,
+      "binary_decisions": 1,
+      "vg": 2,
+      "decisions": {
+        "if": 1,
+        "loop": 0,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 1,
+        "total": 2
+      },
+      "cc": 3,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/web/pages.py",
+      "function": "transactions_table",
+      "line": 39,
+      "end_line": 46,
+      "nodes": 3,
+      "edges": 2,
+      "components": 1,
+      "predicate_nodes": 0,
+      "binary_decisions": 0,
+      "vg": 1,
+      "decisions": {
+        "if": 0,
+        "loop": 0,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 2,
+        "total": 2
+      },
+      "cc": 3,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/web/pages.py",
+      "function": "_dashboard_kpis",
+      "line": 51,
+      "end_line": 73,
+      "nodes": 3,
+      "edges": 2,
+      "components": 1,
+      "predicate_nodes": 0,
+      "binary_decisions": 0,
+      "vg": 1,
+      "decisions": {
+        "if": 0,
+        "loop": 0,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 1,
+        "total": 1
+      },
+      "cc": 2,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/web/pages.py",
+      "function": "_dashboard_charts",
+      "line": 76,
+      "end_line": 87,
+      "nodes": 3,
+      "edges": 2,
+      "components": 1,
+      "predicate_nodes": 0,
+      "binary_decisions": 0,
+      "vg": 1,
+      "decisions": {
+        "if": 0,
+        "loop": 0,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 5,
+        "total": 5
+      },
+      "cc": 6,
+      "consistent": true,
+      "risk": "moderate"
+    },
+    {
+      "file": "padel_desk/web/pages.py",
+      "function": "court_label",
+      "line": 90,
+      "end_line": 91,
+      "nodes": 3,
+      "edges": 2,
+      "components": 1,
+      "predicate_nodes": 0,
+      "binary_decisions": 0,
+      "vg": 1,
+      "decisions": {
+        "if": 0,
+        "loop": 0,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 1,
+        "total": 1
+      },
+      "cc": 2,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/web/pages.py",
+      "function": "_dashboard_tables",
+      "line": 94,
+      "end_line": 107,
+      "nodes": 3,
+      "edges": 2,
+      "components": 1,
+      "predicate_nodes": 0,
+      "binary_decisions": 0,
+      "vg": 1,
+      "decisions": {
+        "if": 0,
+        "loop": 0,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 3,
+        "total": 3
+      },
+      "cc": 4,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/web/pages.py",
+      "function": "dashboard",
+      "line": 110,
+      "end_line": 134,
+      "nodes": 3,
+      "edges": 2,
+      "components": 1,
+      "predicate_nodes": 0,
+      "binary_decisions": 0,
+      "vg": 1,
+      "decisions": {
+        "if": 0,
+        "loop": 0,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 0,
+        "total": 0
+      },
+      "cc": 1,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/web/pages.py",
+      "function": "courts_page",
+      "line": 139,
+      "end_line": 190,
+      "nodes": 11,
+      "edges": 13,
+      "components": 1,
+      "predicate_nodes": 3,
+      "binary_decisions": 3,
+      "vg": 4,
+      "decisions": {
+        "if": 1,
+        "loop": 2,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 3,
+        "total": 6
+      },
+      "cc": 7,
+      "consistent": true,
+      "risk": "moderate"
+    },
+    {
+      "file": "padel_desk/web/pages.py",
+      "function": "_court_options",
+      "line": 195,
+      "end_line": 197,
+      "nodes": 3,
+      "edges": 2,
+      "components": 1,
+      "predicate_nodes": 0,
+      "binary_decisions": 0,
+      "vg": 1,
+      "decisions": {
+        "if": 0,
+        "loop": 0,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 1,
+        "total": 1
+      },
+      "cc": 2,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/web/pages.py",
+      "function": "_paid_edit_warning",
+      "line": 200,
+      "end_line": 205,
+      "nodes": 6,
+      "edges": 7,
+      "components": 1,
+      "predicate_nodes": 2,
+      "binary_decisions": 2,
+      "vg": 3,
+      "decisions": {
+        "if": 1,
+        "loop": 0,
+        "except": 0,
+        "boolean": 1,
+        "hidden": 0,
+        "total": 2
+      },
+      "cc": 3,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/web/pages.py",
+      "function": "_form_labels",
+      "line": 208,
+      "end_line": 215,
+      "nodes": 5,
+      "edges": 5,
+      "components": 1,
+      "predicate_nodes": 1,
+      "binary_decisions": 1,
+      "vg": 2,
+      "decisions": {
+        "if": 1,
+        "loop": 0,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 0,
+        "total": 1
+      },
+      "cc": 2,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/web/pages.py",
+      "function": "_pricing_card",
+      "line": 218,
+      "end_line": 229,
+      "nodes": 3,
+      "edges": 2,
+      "components": 1,
+      "predicate_nodes": 0,
+      "binary_decisions": 0,
+      "vg": 1,
+      "decisions": {
+        "if": 0,
+        "loop": 0,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 1,
+        "total": 1
+      },
+      "cc": 2,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/web/pages.py",
+      "function": "booking_form",
+      "line": 232,
+      "end_line": 287,
+      "nodes": 3,
+      "edges": 2,
+      "components": 1,
+      "predicate_nodes": 0,
+      "binary_decisions": 0,
+      "vg": 1,
+      "decisions": {
+        "if": 0,
+        "loop": 0,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 2,
+        "total": 2
+      },
+      "cc": 3,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/web/pages.py",
+      "function": "bookings_list",
+      "line": 292,
+      "end_line": 320,
+      "nodes": 3,
+      "edges": 2,
+      "components": 1,
+      "predicate_nodes": 0,
+      "binary_decisions": 0,
+      "vg": 1,
+      "decisions": {
+        "if": 0,
+        "loop": 0,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 9,
+        "total": 9
+      },
+      "cc": 10,
+      "consistent": true,
+      "risk": "moderate"
+    },
+    {
+      "file": "padel_desk/web/pages.py",
+      "function": "_booking_facts",
+      "line": 325,
+      "end_line": 344,
+      "nodes": 3,
+      "edges": 2,
+      "components": 1,
+      "predicate_nodes": 0,
+      "binary_decisions": 0,
+      "vg": 1,
+      "decisions": {
+        "if": 0,
+        "loop": 0,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 2,
+        "total": 2
+      },
+      "cc": 3,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/web/pages.py",
+      "function": "_payment_card",
+      "line": 350,
+      "end_line": 361,
+      "nodes": 3,
+      "edges": 2,
+      "components": 1,
+      "predicate_nodes": 0,
+      "binary_decisions": 0,
+      "vg": 1,
+      "decisions": {
+        "if": 0,
+        "loop": 0,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 2,
+        "total": 2
+      },
+      "cc": 3,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/web/pages.py",
+      "function": "_modify_card",
+      "line": 364,
+      "end_line": 372,
+      "nodes": 5,
+      "edges": 5,
+      "components": 1,
+      "predicate_nodes": 1,
+      "binary_decisions": 1,
+      "vg": 2,
+      "decisions": {
+        "if": 1,
+        "loop": 0,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 0,
+        "total": 1
+      },
+      "cc": 2,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/web/pages.py",
+      "function": "_booking_actions",
+      "line": 375,
+      "end_line": 386,
+      "nodes": 10,
+      "edges": 12,
+      "components": 1,
+      "predicate_nodes": 3,
+      "binary_decisions": 3,
+      "vg": 4,
+      "decisions": {
+        "if": 3,
+        "loop": 0,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 0,
+        "total": 3
+      },
+      "cc": 4,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/web/pages.py",
+      "function": "booking_detail",
+      "line": 389,
+      "end_line": 398,
+      "nodes": 3,
+      "edges": 2,
+      "components": 1,
+      "predicate_nodes": 0,
+      "binary_decisions": 0,
+      "vg": 1,
+      "decisions": {
+        "if": 0,
+        "loop": 0,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 0,
+        "total": 0
+      },
+      "cc": 1,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/web/pages.py",
+      "function": "payments_page",
+      "line": 403,
+      "end_line": 432,
+      "nodes": 3,
+      "edges": 2,
+      "components": 1,
+      "predicate_nodes": 0,
+      "binary_decisions": 0,
+      "vg": 1,
+      "decisions": {
+        "if": 0,
+        "loop": 0,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 3,
+        "total": 3
+      },
+      "cc": 4,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/web/quality_page.py",
+      "function": "kind_tag",
+      "line": 19,
+      "end_line": 20,
+      "nodes": 3,
+      "edges": 2,
+      "components": 1,
+      "predicate_nodes": 0,
+      "binary_decisions": 0,
+      "vg": 1,
+      "decisions": {
+        "if": 0,
+        "loop": 0,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 0,
+        "total": 0
+      },
+      "cc": 1,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/web/quality_page.py",
+      "function": "met_badge",
+      "line": 27,
+      "end_line": 28,
+      "nodes": 3,
+      "edges": 2,
+      "components": 1,
+      "predicate_nodes": 0,
+      "binary_decisions": 0,
+      "vg": 1,
+      "decisions": {
+        "if": 0,
+        "loop": 0,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 0,
+        "total": 0
+      },
+      "cc": 1,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/web/quality_page.py",
+      "function": "load",
+      "line": 31,
+      "end_line": 38,
+      "nodes": 8,
+      "edges": 9,
+      "components": 1,
+      "predicate_nodes": 2,
+      "binary_decisions": 2,
+      "vg": 3,
+      "decisions": {
+        "if": 1,
+        "loop": 1,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 0,
+        "total": 2
+      },
+      "cc": 3,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/web/quality_page.py",
+      "function": "_headline",
+      "line": 41,
+      "end_line": 52,
+      "nodes": 3,
+      "edges": 2,
+      "components": 1,
+      "predicate_nodes": 0,
+      "binary_decisions": 0,
+      "vg": 1,
+      "decisions": {
+        "if": 0,
+        "loop": 0,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 0,
+        "total": 0
+      },
+      "cc": 1,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/web/quality_page.py",
+      "function": "_gqm_section",
+      "line": 55,
+      "end_line": 71,
+      "nodes": 10,
+      "edges": 12,
+      "components": 1,
+      "predicate_nodes": 3,
+      "binary_decisions": 3,
+      "vg": 4,
+      "decisions": {
+        "if": 0,
+        "loop": 3,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 0,
+        "total": 3
+      },
+      "cc": 4,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/web/quality_page.py",
+      "function": "_loc_section",
+      "line": 74,
+      "end_line": 85,
+      "nodes": 6,
+      "edges": 6,
+      "components": 1,
+      "predicate_nodes": 1,
+      "binary_decisions": 1,
+      "vg": 2,
+      "decisions": {
+        "if": 0,
+        "loop": 1,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 1,
+        "total": 2
+      },
+      "cc": 3,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/web/quality_page.py",
+      "function": "_fp_section",
+      "line": 88,
+      "end_line": 104,
+      "nodes": 3,
+      "edges": 2,
+      "components": 1,
+      "predicate_nodes": 0,
+      "binary_decisions": 0,
+      "vg": 1,
+      "decisions": {
+        "if": 0,
+        "loop": 0,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 3,
+        "total": 3
+      },
+      "cc": 4,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/web/quality_page.py",
+      "function": "_cocomo_section",
+      "line": 107,
+      "end_line": 116,
+      "nodes": 3,
+      "edges": 2,
+      "components": 1,
+      "predicate_nodes": 0,
+      "binary_decisions": 0,
+      "vg": 1,
+      "decisions": {
+        "if": 0,
+        "loop": 0,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 1,
+        "total": 1
+      },
+      "cc": 2,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/web/quality_page.py",
+      "function": "_halstead_section",
+      "line": 119,
+      "end_line": 125,
+      "nodes": 3,
+      "edges": 2,
+      "components": 1,
+      "predicate_nodes": 0,
+      "binary_decisions": 0,
+      "vg": 1,
+      "decisions": {
+        "if": 0,
+        "loop": 0,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 1,
+        "total": 1
+      },
+      "cc": 2,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/web/quality_page.py",
+      "function": "_cc_section",
+      "line": 128,
+      "end_line": 143,
+      "nodes": 3,
+      "edges": 2,
+      "components": 1,
+      "predicate_nodes": 0,
+      "binary_decisions": 0,
+      "vg": 1,
+      "decisions": {
+        "if": 0,
+        "loop": 0,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 3,
+        "total": 3
+      },
+      "cc": 4,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/web/quality_page.py",
+      "function": "_tests_section",
+      "line": 146,
+      "end_line": 157,
+      "nodes": 3,
+      "edges": 2,
+      "components": 1,
+      "predicate_nodes": 0,
+      "binary_decisions": 0,
+      "vg": 1,
+      "decisions": {
+        "if": 0,
+        "loop": 0,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 2,
+        "total": 2
+      },
+      "cc": 3,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/web/quality_page.py",
+      "function": "_runtime_section",
+      "line": 160,
+      "end_line": 170,
+      "nodes": 3,
+      "edges": 2,
+      "components": 1,
+      "predicate_nodes": 0,
+      "binary_decisions": 0,
+      "vg": 1,
+      "decisions": {
+        "if": 0,
+        "loop": 0,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 2,
+        "total": 2
+      },
+      "cc": 3,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/web/quality_page.py",
+      "function": "render",
+      "line": 173,
+      "end_line": 202,
+      "nodes": 5,
+      "edges": 5,
+      "components": 1,
+      "predicate_nodes": 1,
+      "binary_decisions": 1,
+      "vg": 2,
+      "decisions": {
+        "if": 1,
+        "loop": 0,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 3,
+        "total": 4
+      },
+      "cc": 5,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/web/reports.py",
+      "function": "_period_kpis",
+      "line": 10,
+      "end_line": 20,
+      "nodes": 3,
+      "edges": 2,
+      "components": 1,
+      "predicate_nodes": 0,
+      "binary_decisions": 0,
+      "vg": 1,
+      "decisions": {
+        "if": 0,
+        "loop": 0,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 0,
+        "total": 0
+      },
+      "cc": 1,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/web/reports.py",
+      "function": "_trend_charts",
+      "line": 23,
+      "end_line": 36,
+      "nodes": 3,
+      "edges": 2,
+      "components": 1,
+      "predicate_nodes": 0,
+      "binary_decisions": 0,
+      "vg": 1,
+      "decisions": {
+        "if": 0,
+        "loop": 0,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 6,
+        "total": 6
+      },
+      "cc": 7,
+      "consistent": true,
+      "risk": "moderate"
+    },
+    {
+      "file": "padel_desk/web/reports.py",
+      "function": "_utilisation_section",
+      "line": 39,
+      "end_line": 48,
+      "nodes": 3,
+      "edges": 2,
+      "components": 1,
+      "predicate_nodes": 0,
+      "binary_decisions": 0,
+      "vg": 1,
+      "decisions": {
+        "if": 0,
+        "loop": 0,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 3,
+        "total": 3
+      },
+      "cc": 4,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/web/reports.py",
+      "function": "_demand_chart",
+      "line": 51,
+      "end_line": 55,
+      "nodes": 3,
+      "edges": 2,
+      "components": 1,
+      "predicate_nodes": 0,
+      "binary_decisions": 0,
+      "vg": 1,
+      "decisions": {
+        "if": 0,
+        "loop": 0,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 2,
+        "total": 2
+      },
+      "cc": 3,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/web/reports.py",
+      "function": "_audit_table",
+      "line": 62,
+      "end_line": 66,
+      "nodes": 3,
+      "edges": 2,
+      "components": 1,
+      "predicate_nodes": 0,
+      "binary_decisions": 0,
+      "vg": 1,
+      "decisions": {
+        "if": 0,
+        "loop": 0,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 2,
+        "total": 2
+      },
+      "cc": 3,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/web/reports.py",
+      "function": "reports_page",
+      "line": 69,
+      "end_line": 103,
+      "nodes": 3,
+      "edges": 2,
+      "components": 1,
+      "predicate_nodes": 0,
+      "binary_decisions": 0,
+      "vg": 1,
+      "decisions": {
+        "if": 0,
+        "loop": 0,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 0,
+        "total": 0
+      },
+      "cc": 1,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/web/server.py",
+      "function": "redirect",
+      "line": 40,
+      "end_line": 44,
+      "nodes": 5,
+      "edges": 5,
+      "components": 1,
+      "predicate_nodes": 1,
+      "binary_decisions": 1,
+      "vg": 2,
+      "decisions": {
+        "if": 1,
+        "loop": 0,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 1,
+        "total": 2
+      },
+      "cc": 3,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/web/server.py",
+      "function": "notice_from",
+      "line": 47,
+      "end_line": 51,
+      "nodes": 6,
+      "edges": 7,
+      "components": 1,
+      "predicate_nodes": 2,
+      "binary_decisions": 2,
+      "vg": 3,
+      "decisions": {
+        "if": 1,
+        "loop": 1,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 0,
+        "total": 2
+      },
+      "cc": 3,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/web/server.py",
+      "function": "first_values",
+      "line": 54,
+      "end_line": 55,
+      "nodes": 3,
+      "edges": 2,
+      "components": 1,
+      "predicate_nodes": 0,
+      "binary_decisions": 0,
+      "vg": 1,
+      "decisions": {
+        "if": 0,
+        "loop": 0,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 1,
+        "total": 1
+      },
+      "cc": 2,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/web/server.py",
+      "function": "csv_response",
+      "line": 270,
+      "end_line": 272,
+      "nodes": 3,
+      "edges": 2,
+      "components": 1,
+      "predicate_nodes": 0,
+      "binary_decisions": 0,
+      "vg": 1,
+      "decisions": {
+        "if": 0,
+        "loop": 0,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 0,
+        "total": 0
+      },
+      "cc": 1,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/web/server.py",
+      "function": "json_response",
+      "line": 275,
+      "end_line": 276,
+      "nodes": 3,
+      "edges": 2,
+      "components": 1,
+      "predicate_nodes": 0,
+      "binary_decisions": 0,
+      "vg": 1,
+      "decisions": {
+        "if": 0,
+        "loop": 0,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 0,
+        "total": 0
+      },
+      "cc": 1,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/web/server.py",
+      "function": "not_found",
+      "line": 279,
+      "end_line": 281,
+      "nodes": 3,
+      "edges": 2,
+      "components": 1,
+      "predicate_nodes": 0,
+      "binary_decisions": 0,
+      "vg": 1,
+      "decisions": {
+        "if": 0,
+        "loop": 0,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 0,
+        "total": 0
+      },
+      "cc": 1,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/web/server.py",
+      "function": "server_error",
+      "line": 284,
+      "end_line": 287,
+      "nodes": 3,
+      "edges": 2,
+      "components": 1,
+      "predicate_nodes": 0,
+      "binary_decisions": 0,
+      "vg": 1,
+      "decisions": {
+        "if": 0,
+        "loop": 0,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 0,
+        "total": 0
+      },
+      "cc": 1,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/web/server.py",
+      "function": "static_file",
+      "line": 290,
+      "end_line": 298,
+      "nodes": 9,
+      "edges": 12,
+      "components": 1,
+      "predicate_nodes": 4,
+      "binary_decisions": 4,
+      "vg": 5,
+      "decisions": {
+        "if": 2,
+        "loop": 0,
+        "except": 0,
+        "boolean": 2,
+        "hidden": 1,
+        "total": 5
+      },
+      "cc": 6,
+      "consistent": true,
+      "risk": "moderate"
+    },
+    {
+      "file": "padel_desk/web/server.py",
+      "function": "forbidden",
+      "line": 335,
+      "end_line": 337,
+      "nodes": 3,
+      "edges": 2,
+      "components": 1,
+      "predicate_nodes": 0,
+      "binary_decisions": 0,
+      "vg": 1,
+      "decisions": {
+        "if": 0,
+        "loop": 0,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 0,
+        "total": 0
+      },
+      "cc": 1,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/web/server.py",
+      "function": "make_server",
+      "line": 440,
+      "end_line": 449,
+      "nodes": 3,
+      "edges": 2,
+      "components": 1,
+      "predicate_nodes": 0,
+      "binary_decisions": 0,
+      "vg": 1,
+      "decisions": {
+        "if": 0,
+        "loop": 0,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 0,
+        "total": 0
+      },
+      "cc": 1,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/web/server.py",
+      "function": "__init__",
+      "line": 33,
+      "end_line": 37,
+      "nodes": 3,
+      "edges": 2,
+      "components": 1,
+      "predicate_nodes": 0,
+      "binary_decisions": 0,
+      "vg": 1,
+      "decisions": {
+        "if": 0,
+        "loop": 0,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 2,
+        "total": 2
+      },
+      "cc": 3,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/web/server.py",
+      "function": "__init__",
+      "line": 61,
+      "end_line": 84,
+      "nodes": 3,
+      "edges": 2,
+      "components": 1,
+      "predicate_nodes": 0,
+      "binary_decisions": 0,
+      "vg": 1,
+      "decisions": {
+        "if": 0,
+        "loop": 0,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 0,
+        "total": 0
+      },
+      "cc": 1,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/web/server.py",
+      "function": "handle",
+      "line": 86,
+      "end_line": 97,
+      "nodes": 9,
+      "edges": 12,
+      "components": 1,
+      "predicate_nodes": 4,
+      "binary_decisions": 4,
+      "vg": 5,
+      "decisions": {
+        "if": 2,
+        "loop": 1,
+        "except": 0,
+        "boolean": 1,
+        "hidden": 1,
+        "total": 5
+      },
+      "cc": 6,
+      "consistent": true,
+      "risk": "moderate"
+    },
+    {
+      "file": "padel_desk/web/server.py",
+      "function": "dashboard",
+      "line": 100,
+      "end_line": 105,
+      "nodes": 3,
+      "edges": 2,
+      "components": 1,
+      "predicate_nodes": 0,
+      "binary_decisions": 0,
+      "vg": 1,
+      "decisions": {
+        "if": 0,
+        "loop": 0,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 0,
+        "total": 0
+      },
+      "cc": 1,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/web/server.py",
+      "function": "courts",
+      "line": 107,
+      "end_line": 111,
+      "nodes": 3,
+      "edges": 2,
+      "components": 1,
+      "predicate_nodes": 0,
+      "binary_decisions": 0,
+      "vg": 1,
+      "decisions": {
+        "if": 0,
+        "loop": 0,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 1,
+        "total": 1
+      },
+      "cc": 2,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/web/server.py",
+      "function": "new_booking",
+      "line": 113,
+      "end_line": 119,
+      "nodes": 3,
+      "edges": 2,
+      "components": 1,
+      "predicate_nodes": 0,
+      "binary_decisions": 0,
+      "vg": 1,
+      "decisions": {
+        "if": 0,
+        "loop": 0,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 0,
+        "total": 0
+      },
+      "cc": 1,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/web/server.py",
+      "function": "create_booking",
+      "line": 121,
+      "end_line": 127,
+      "nodes": 5,
+      "edges": 5,
+      "components": 1,
+      "predicate_nodes": 1,
+      "binary_decisions": 1,
+      "vg": 2,
+      "decisions": {
+        "if": 0,
+        "loop": 0,
+        "except": 1,
+        "boolean": 0,
+        "hidden": 0,
+        "total": 1
+      },
+      "cc": 2,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/web/server.py",
+      "function": "_form_error",
+      "line": 129,
+      "end_line": 133,
+      "nodes": 3,
+      "edges": 2,
+      "components": 1,
+      "predicate_nodes": 0,
+      "binary_decisions": 0,
+      "vg": 1,
+      "decisions": {
+        "if": 0,
+        "loop": 0,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 1,
+        "total": 1
+      },
+      "cc": 2,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/web/server.py",
+      "function": "bookings_list",
+      "line": 135,
+      "end_line": 139,
+      "nodes": 3,
+      "edges": 2,
+      "components": 1,
+      "predicate_nodes": 0,
+      "binary_decisions": 0,
+      "vg": 1,
+      "decisions": {
+        "if": 0,
+        "loop": 0,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 0,
+        "total": 0
+      },
+      "cc": 1,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/web/server.py",
+      "function": "booking_detail",
+      "line": 141,
+      "end_line": 157,
+      "nodes": 3,
+      "edges": 2,
+      "components": 1,
+      "predicate_nodes": 0,
+      "binary_decisions": 0,
+      "vg": 1,
+      "decisions": {
+        "if": 0,
+        "loop": 0,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 1,
+        "total": 1
+      },
+      "cc": 2,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/web/server.py",
+      "function": "edit_booking",
+      "line": 159,
+      "end_line": 167,
+      "nodes": 5,
+      "edges": 5,
+      "components": 1,
+      "predicate_nodes": 1,
+      "binary_decisions": 1,
+      "vg": 2,
+      "decisions": {
+        "if": 1,
+        "loop": 0,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 0,
+        "total": 1
+      },
+      "cc": 2,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/web/server.py",
+      "function": "update_booking",
+      "line": 169,
+      "end_line": 179,
+      "nodes": 8,
+      "edges": 10,
+      "components": 1,
+      "predicate_nodes": 3,
+      "binary_decisions": 3,
+      "vg": 4,
+      "decisions": {
+        "if": 1,
+        "loop": 0,
+        "except": 1,
+        "boolean": 1,
+        "hidden": 0,
+        "total": 3
+      },
+      "cc": 4,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/web/server.py",
+      "function": "cancel_booking",
+      "line": 181,
+      "end_line": 191,
+      "nodes": 8,
+      "edges": 10,
+      "components": 1,
+      "predicate_nodes": 2,
+      "binary_decisions": 3,
+      "vg": 4,
+      "decisions": {
+        "if": 1,
+        "loop": 0,
+        "except": 2,
+        "boolean": 0,
+        "hidden": 0,
+        "total": 3
+      },
+      "cc": 4,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/web/server.py",
+      "function": "pay_booking",
+      "line": 193,
+      "end_line": 202,
+      "nodes": 6,
+      "edges": 7,
+      "components": 1,
+      "predicate_nodes": 1,
+      "binary_decisions": 2,
+      "vg": 3,
+      "decisions": {
+        "if": 0,
+        "loop": 0,
+        "except": 2,
+        "boolean": 0,
+        "hidden": 1,
+        "total": 3
+      },
+      "cc": 4,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/web/server.py",
+      "function": "payments",
+      "line": 204,
+      "end_line": 212,
+      "nodes": 3,
+      "edges": 2,
+      "components": 1,
+      "predicate_nodes": 0,
+      "binary_decisions": 0,
+      "vg": 1,
+      "decisions": {
+        "if": 0,
+        "loop": 0,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 4,
+        "total": 4
+      },
+      "cc": 5,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/web/server.py",
+      "function": "_report_range",
+      "line": 214,
+      "end_line": 217,
+      "nodes": 3,
+      "edges": 2,
+      "components": 1,
+      "predicate_nodes": 0,
+      "binary_decisions": 0,
+      "vg": 1,
+      "decisions": {
+        "if": 0,
+        "loop": 0,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 0,
+        "total": 0
+      },
+      "cc": 1,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/web/server.py",
+      "function": "reports",
+      "line": 219,
+      "end_line": 221,
+      "nodes": 3,
+      "edges": 2,
+      "components": 1,
+      "predicate_nodes": 0,
+      "binary_decisions": 0,
+      "vg": 1,
+      "decisions": {
+        "if": 0,
+        "loop": 0,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 0,
+        "total": 0
+      },
+      "cc": 1,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/web/server.py",
+      "function": "export_bookings",
+      "line": 223,
+      "end_line": 225,
+      "nodes": 3,
+      "edges": 2,
+      "components": 1,
+      "predicate_nodes": 0,
+      "binary_decisions": 0,
+      "vg": 1,
+      "decisions": {
+        "if": 0,
+        "loop": 0,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 0,
+        "total": 0
+      },
+      "cc": 1,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/web/server.py",
+      "function": "export_utilisation",
+      "line": 227,
+      "end_line": 230,
+      "nodes": 3,
+      "edges": 2,
+      "components": 1,
+      "predicate_nodes": 0,
+      "binary_decisions": 0,
+      "vg": 1,
+      "decisions": {
+        "if": 0,
+        "loop": 0,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 0,
+        "total": 0
+      },
+      "cc": 1,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/web/server.py",
+      "function": "export_transactions",
+      "line": 232,
+      "end_line": 242,
+      "nodes": 7,
+      "edges": 9,
+      "components": 1,
+      "predicate_nodes": 3,
+      "binary_decisions": 3,
+      "vg": 4,
+      "decisions": {
+        "if": 1,
+        "loop": 0,
+        "except": 0,
+        "boolean": 2,
+        "hidden": 3,
+        "total": 6
+      },
+      "cc": 7,
+      "consistent": true,
+      "risk": "moderate"
+    },
+    {
+      "file": "padel_desk/web/server.py",
+      "function": "quality",
+      "line": 244,
+      "end_line": 245,
+      "nodes": 3,
+      "edges": 2,
+      "components": 1,
+      "predicate_nodes": 0,
+      "binary_decisions": 0,
+      "vg": 1,
+      "decisions": {
+        "if": 0,
+        "loop": 0,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 0,
+        "total": 0
+      },
+      "cc": 1,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/web/server.py",
+      "function": "flowgraph_image",
+      "line": 247,
+      "end_line": 251,
+      "nodes": 5,
+      "edges": 5,
+      "components": 1,
+      "predicate_nodes": 1,
+      "binary_decisions": 1,
+      "vg": 2,
+      "decisions": {
+        "if": 1,
+        "loop": 0,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 0,
+        "total": 1
+      },
+      "cc": 2,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/web/server.py",
+      "function": "api_quote",
+      "line": 253,
+      "end_line": 263,
+      "nodes": 9,
+      "edges": 12,
+      "components": 1,
+      "predicate_nodes": 4,
+      "binary_decisions": 4,
+      "vg": 5,
+      "decisions": {
+        "if": 1,
+        "loop": 0,
+        "except": 1,
+        "boolean": 2,
+        "hidden": 2,
+        "total": 6
+      },
+      "cc": 7,
+      "consistent": true,
+      "risk": "moderate"
+    },
+    {
+      "file": "padel_desk/web/server.py",
+      "function": "health",
+      "line": 265,
+      "end_line": 267,
+      "nodes": 3,
+      "edges": 2,
+      "components": 1,
+      "predicate_nodes": 0,
+      "binary_decisions": 0,
+      "vg": 1,
+      "decisions": {
+        "if": 0,
+        "loop": 0,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 0,
+        "total": 0
+      },
+      "cc": 1,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/web/server.py",
+      "function": "__init__",
+      "line": 315,
+      "end_line": 318,
+      "nodes": 3,
+      "edges": 2,
+      "components": 1,
+      "predicate_nodes": 0,
+      "binary_decisions": 0,
+      "vg": 1,
+      "decisions": {
+        "if": 0,
+        "loop": 0,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 0,
+        "total": 0
+      },
+      "cc": 1,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/web/server.py",
+      "function": "allow",
+      "line": 320,
+      "end_line": 332,
+      "nodes": 9,
+      "edges": 11,
+      "components": 1,
+      "predicate_nodes": 3,
+      "binary_decisions": 3,
+      "vg": 4,
+      "decisions": {
+        "if": 3,
+        "loop": 0,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 3,
+        "total": 6
+      },
+      "cc": 7,
+      "consistent": true,
+      "risk": "moderate"
+    },
+    {
+      "file": "padel_desk/web/server.py",
+      "function": "do_GET",
+      "line": 346,
+      "end_line": 347,
+      "nodes": 3,
+      "edges": 2,
+      "components": 1,
+      "predicate_nodes": 0,
+      "binary_decisions": 0,
+      "vg": 1,
+      "decisions": {
+        "if": 0,
+        "loop": 0,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 0,
+        "total": 0
+      },
+      "cc": 1,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/web/server.py",
+      "function": "do_POST",
+      "line": 349,
+      "end_line": 350,
+      "nodes": 3,
+      "edges": 2,
+      "components": 1,
+      "predicate_nodes": 0,
+      "binary_decisions": 0,
+      "vg": 1,
+      "decisions": {
+        "if": 0,
+        "loop": 0,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 0,
+        "total": 0
+      },
+      "cc": 1,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/web/server.py",
+      "function": "client_address_key",
+      "line": 352,
+      "end_line": 356,
+      "nodes": 6,
+      "edges": 7,
+      "components": 1,
+      "predicate_nodes": 2,
+      "binary_decisions": 2,
+      "vg": 3,
+      "decisions": {
+        "if": 1,
+        "loop": 0,
+        "except": 0,
+        "boolean": 1,
+        "hidden": 0,
+        "total": 2
+      },
+      "cc": 3,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/web/server.py",
+      "function": "cross_site",
+      "line": 358,
+      "end_line": 363,
+      "nodes": 6,
+      "edges": 7,
+      "components": 1,
+      "predicate_nodes": 2,
+      "binary_decisions": 2,
+      "vg": 3,
+      "decisions": {
+        "if": 1,
+        "loop": 0,
+        "except": 0,
+        "boolean": 1,
+        "hidden": 0,
+        "total": 2
+      },
+      "cc": 3,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/web/server.py",
+      "function": "_guard_post",
+      "line": 365,
+      "end_line": 371,
+      "nodes": 7,
+      "edges": 8,
+      "components": 1,
+      "predicate_nodes": 2,
+      "binary_decisions": 2,
+      "vg": 3,
+      "decisions": {
+        "if": 2,
+        "loop": 0,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 0,
+        "total": 2
+      },
+      "cc": 3,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/web/server.py",
+      "function": "_dispatch",
+      "line": 373,
+      "end_line": 393,
+      "nodes": 13,
+      "edges": 18,
+      "components": 1,
+      "predicate_nodes": 4,
+      "binary_decisions": 6,
+      "vg": 7,
+      "decisions": {
+        "if": 2,
+        "loop": 0,
+        "except": 3,
+        "boolean": 1,
+        "hidden": 3,
+        "total": 9
+      },
+      "cc": 10,
+      "consistent": true,
+      "risk": "moderate"
+    },
+    {
+      "file": "padel_desk/web/server.py",
+      "function": "_discard_body",
+      "line": 395,
+      "end_line": 411,
+      "nodes": 10,
+      "edges": 12,
+      "components": 1,
+      "predicate_nodes": 3,
+      "binary_decisions": 3,
+      "vg": 4,
+      "decisions": {
+        "if": 1,
+        "loop": 1,
+        "except": 1,
+        "boolean": 0,
+        "hidden": 1,
+        "total": 4
+      },
+      "cc": 5,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/web/server.py",
+      "function": "_read_form",
+      "line": 413,
+      "end_line": 419,
+      "nodes": 5,
+      "edges": 5,
+      "components": 1,
+      "predicate_nodes": 1,
+      "binary_decisions": 1,
+      "vg": 2,
+      "decisions": {
+        "if": 1,
+        "loop": 0,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 1,
+        "total": 2
+      },
+      "cc": 3,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/web/server.py",
+      "function": "_send",
+      "line": 421,
+      "end_line": 427,
+      "nodes": 6,
+      "edges": 6,
+      "components": 1,
+      "predicate_nodes": 1,
+      "binary_decisions": 1,
+      "vg": 2,
+      "decisions": {
+        "if": 0,
+        "loop": 1,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 0,
+        "total": 1
+      },
+      "cc": 2,
+      "consistent": true,
+      "risk": "low"
+    },
+    {
+      "file": "padel_desk/web/server.py",
+      "function": "log_message",
+      "line": 429,
+      "end_line": 431,
+      "nodes": 4,
+      "edges": 4,
+      "components": 1,
+      "predicate_nodes": 1,
+      "binary_decisions": 1,
+      "vg": 2,
+      "decisions": {
+        "if": 1,
+        "loop": 0,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 0,
+        "total": 1
+      },
+      "cc": 2,
+      "consistent": true,
+      "risk": "low"
+    }
+  ],
+  "key_functions": [
+    {
+      "file": "padel_desk/validation.py",
+      "function": "validate_booking",
+      "line": 109,
+      "end_line": 138,
+      "nodes": 12,
+      "edges": 15,
+      "components": 1,
+      "predicate_nodes": 4,
+      "binary_decisions": 4,
+      "vg": 5,
+      "decisions": {
+        "if": 3,
+        "loop": 1,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 0,
+        "total": 4
+      },
+      "cc": 5,
+      "consistent": true,
+      "graph": {
+        "nodes": {
+          "1": {
+            "kind": "start",
+            "lines": [
+              109
+            ],
+            "label": "def validate_booking(...)"
+          },
+          "12": {
+            "kind": "stop",
+            "lines": [
+              138
+            ],
+            "label": "exit"
+          },
+          "2": {
+            "kind": "stmt",
+            "lines": [
+              116,
+              117,
+              118,
+              119,
+              120,
+              121,
+              122,
+              123,
+              124,
+              125,
+              126
+            ],
+            "label": "errors = {}"
+          },
+          "3": {
+            "kind": "decision",
+            "lines": [
+              127
+            ],
+            "label": "for (field, (value, error)) in checks"
+          },
+          "4": {
+            "kind": "decision",
+            "lines": [
+              128
+            ],
+            "label": "error"
+          },
+          "5": {
+            "kind": "stmt",
+            "lines": [
+              129
+            ],
+            "label": "errors[field] = error"
+          },
+          "6": {
+            "kind": "stmt",
+            "lines": [
+              131
+            ],
+            "label": "cleaned[field] = value"
+          },
+          "7": {
+            "kind": "decision",
+            "lines": [
+              132
+            ],
+            "label": "not errors"
+          },
+          "8": {
+            "kind": "stmt",
+            "lines": [
+              133
+            ],
+            "label": "errors = schedule_errors(cleaned, now)"
+          },
+          "9": {
+            "kind": "decision",
+            "lines": [
+              134
+            ],
+            "label": "errors"
+          },
+          "10": {
+            "kind": "stmt",
+            "lines": [
+              135
+            ],
+            "label": "raise ValidationError('Please correct the hig..."
+          },
+          "11": {
+            "kind": "stmt",
+            "lines": [
+              136,
+              137,
+              138
+            ],
+            "label": "cleaned['end_hour'] = cleaned['start_hour'] +..."
+          }
+        },
+        "edges": [
+          [
+            1,
+            2,
+            ""
+          ],
+          [
+            2,
+            3,
+            ""
+          ],
+          [
+            3,
+            4,
+            "T"
+          ],
+          [
+            3,
+            7,
+            "F"
+          ],
+          [
+            4,
+            5,
+            "T"
+          ],
+          [
+            4,
+            6,
+            "F"
+          ],
+          [
+            5,
+            3,
+            ""
+          ],
+          [
+            6,
+            3,
+            ""
+          ],
+          [
+            7,
+            8,
+            "T"
+          ],
+          [
+            7,
+            9,
+            "F"
+          ],
+          [
+            8,
+            9,
+            ""
+          ],
+          [
+            9,
+            10,
+            "T"
+          ],
+          [
+            9,
+            11,
+            "F"
+          ],
+          [
+            10,
+            12,
+            ""
+          ],
+          [
+            11,
+            12,
+            ""
+          ]
+        ]
+      },
+      "title": "Booking validation",
+      "paths": [
+        [
+          1,
+          2,
+          3,
+          7,
+          9,
+          10,
+          12
+        ],
+        [
+          1,
+          2,
+          3,
+          7,
+          9,
+          11,
+          12
+        ],
+        [
+          1,
+          2,
+          3,
+          7,
+          8,
+          9,
+          10,
+          12
+        ],
+        [
+          1,
+          2,
+          3,
+          4,
+          5,
+          3,
+          7,
+          9,
+          10,
+          12
+        ],
+        [
+          1,
+          2,
+          3,
+          4,
+          6,
+          3,
+          7,
+          9,
+          10,
+          12
+        ]
+      ],
+      "paths_enumerated": 12,
+      "mermaid": "flowchart TD\n    N1((\"1: L109\"))\n    N12((\"12: L138\"))\n    N2[\"2: L116-126\"]\n    N3{\"3: L127\"}\n    N4{\"4: L128\"}\n    N5[\"5: L129\"]\n    N6[\"6: L131\"]\n    N7{\"7: L132\"}\n    N8[\"8: L133\"]\n    N9{\"9: L134\"}\n    N10[\"10: L135\"]\n    N11[\"11: L136-138\"]\n    N1 --> N2\n    N2 --> N3\n    N3 -->|T| N4\n    N3 -->|F| N7\n    N4 -->|T| N5\n    N4 -->|F| N6\n    N5 --> N3\n    N6 --> N3\n    N7 -->|T| N8\n    N7 -->|F| N9\n    N8 --> N9\n    N9 -->|T| N10\n    N9 -->|F| N11\n    N10 --> N12\n    N11 --> N12",
+      "image": "docs/analysis/flowgraphs/validate_booking.png"
+    },
+    {
+      "file": "padel_desk/bookings.py",
+      "function": "find_conflicts",
+      "line": 43,
+      "end_line": 59,
+      "nodes": 10,
+      "edges": 13,
+      "components": 1,
+      "predicate_nodes": 4,
+      "binary_decisions": 4,
+      "vg": 5,
+      "decisions": {
+        "if": 2,
+        "loop": 1,
+        "except": 0,
+        "boolean": 1,
+        "hidden": 0,
+        "total": 4
+      },
+      "cc": 5,
+      "consistent": true,
+      "graph": {
+        "nodes": {
+          "1": {
+            "kind": "start",
+            "lines": [
+              43
+            ],
+            "label": "def find_conflicts(...)"
+          },
+          "10": {
+            "kind": "stop",
+            "lines": [
+              59
+            ],
+            "label": "exit"
+          },
+          "2": {
+            "kind": "stmt",
+            "lines": [
+              49,
+              50,
+              51,
+              52,
+              53
+            ],
+            "label": "rows = conn.execute(\"SELECT id, reference, st..."
+          },
+          "3": {
+            "kind": "decision",
+            "lines": [
+              54
+            ],
+            "label": "for row in rows"
+          },
+          "4": {
+            "kind": "decision",
+            "lines": [
+              55
+            ],
+            "label": "row['id'] == exclude_id"
+          },
+          "5": {
+            "kind": "stmt",
+            "lines": [
+              56
+            ],
+            "label": "continue"
+          },
+          "6": {
+            "kind": "decision",
+            "lines": [
+              57
+            ],
+            "label": "row['start_hour'] < end_hour"
+          },
+          "7": {
+            "kind": "decision",
+            "lines": [
+              57
+            ],
+            "label": "start_hour < row['end_hour']"
+          },
+          "8": {
+            "kind": "stmt",
+            "lines": [
+              58
+            ],
+            "label": "conflicts.append(row)"
+          },
+          "9": {
+            "kind": "stmt",
+            "lines": [
+              59
+            ],
+            "label": "return conflicts"
+          }
+        },
+        "edges": [
+          [
+            1,
+            2,
+            ""
+          ],
+          [
+            2,
+            3,
+            ""
+          ],
+          [
+            3,
+            4,
+            "T"
+          ],
+          [
+            3,
+            9,
+            "F"
+          ],
+          [
+            4,
+            5,
+            "T"
+          ],
+          [
+            4,
+            6,
+            "F"
+          ],
+          [
+            5,
+            3,
+            ""
+          ],
+          [
+            6,
+            3,
+            "F"
+          ],
+          [
+            6,
+            7,
+            "T"
+          ],
+          [
+            7,
+            3,
+            "F"
+          ],
+          [
+            7,
+            8,
+            "T"
+          ],
+          [
+            8,
+            3,
+            ""
+          ],
+          [
+            9,
+            10,
+            ""
+          ]
+        ]
+      },
+      "title": "Booking conflict detection",
+      "paths": [
+        [
+          1,
+          2,
+          3,
+          9,
+          10
+        ],
+        [
+          1,
+          2,
+          3,
+          4,
+          5,
+          3,
+          9,
+          10
+        ],
+        [
+          1,
+          2,
+          3,
+          4,
+          6,
+          3,
+          9,
+          10
+        ],
+        [
+          1,
+          2,
+          3,
+          4,
+          6,
+          7,
+          3,
+          9,
+          10
+        ],
+        [
+          1,
+          2,
+          3,
+          4,
+          6,
+          7,
+          8,
+          3,
+          9,
+          10
+        ]
+      ],
+      "paths_enumerated": 5,
+      "mermaid": "flowchart TD\n    N1((\"1: L43\"))\n    N10((\"10: L59\"))\n    N2[\"2: L49-53\"]\n    N3{\"3: L54\"}\n    N4{\"4: L55\"}\n    N5[\"5: L56\"]\n    N6{\"6: L57\"}\n    N7{\"7: L57\"}\n    N8[\"8: L58\"]\n    N9[\"9: L59\"]\n    N1 --> N2\n    N2 --> N3\n    N3 -->|T| N4\n    N3 -->|F| N9\n    N4 -->|T| N5\n    N4 -->|F| N6\n    N5 --> N3\n    N6 -->|F| N3\n    N6 -->|T| N7\n    N7 -->|F| N3\n    N7 -->|T| N8\n    N8 --> N3\n    N9 --> N10",
+      "image": "docs/analysis/flowgraphs/find_conflicts.png"
+    },
+    {
+      "file": "padel_desk/bookings.py",
+      "function": "create_booking",
+      "line": 76,
+      "end_line": 107,
+      "nodes": 7,
+      "edges": 8,
+      "components": 1,
+      "predicate_nodes": 2,
+      "binary_decisions": 2,
+      "vg": 3,
+      "decisions": {
+        "if": 1,
+        "loop": 0,
+        "except": 1,
+        "boolean": 0,
+        "hidden": 0,
+        "total": 2
+      },
+      "cc": 3,
+      "consistent": true,
+      "graph": {
+        "nodes": {
+          "1": {
+            "kind": "start",
+            "lines": [
+              76
+            ],
+            "label": "def create_booking(...)"
+          },
+          "7": {
+            "kind": "stop",
+            "lines": [
+              107
+            ],
+            "label": "exit"
+          },
+          "2": {
+            "kind": "decision",
+            "lines": [
+              78,
+              79,
+              80,
+              81,
+              82,
+              83,
+              84
+            ],
+            "label": "try"
+          },
+          "3": {
+            "kind": "decision",
+            "lines": [
+              85,
+              86,
+              87,
+              88
+            ],
+            "label": "conflicts"
+          },
+          "4": {
+            "kind": "stmt",
+            "lines": [
+              89
+            ],
+            "label": "raise _conflict_error(conflicts)"
+          },
+          "5": {
+            "kind": "stmt",
+            "lines": [
+              90,
+              91,
+              92,
+              93,
+              94,
+              95,
+              96,
+              97,
+              98,
+              99,
+              100,
+              101,
+              102,
+              107
+            ],
+            "label": "next_id = conn.execute('SELECT COALESCE(MAX(i..."
+          },
+          "6": {
+            "kind": "stmt",
+            "lines": [
+              103,
+              105,
+              106
+            ],
+            "label": "except sqlite3.IntegrityError"
+          }
+        },
+        "edges": [
+          [
+            1,
+            2,
+            ""
+          ],
+          [
+            2,
+            3,
+            ""
+          ],
+          [
+            2,
+            6,
+            "exception"
+          ],
+          [
+            3,
+            4,
+            "T"
+          ],
+          [
+            3,
+            5,
+            "F"
+          ],
+          [
+            4,
+            7,
+            ""
+          ],
+          [
+            5,
+            7,
+            ""
+          ],
+          [
+            6,
+            7,
+            ""
+          ]
+        ]
+      },
+      "title": "Booking creation",
+      "paths": [
+        [
+          1,
+          2,
+          6,
+          7
+        ],
+        [
+          1,
+          2,
+          3,
+          4,
+          7
+        ],
+        [
+          1,
+          2,
+          3,
+          5,
+          7
+        ]
+      ],
+      "paths_enumerated": 3,
+      "mermaid": "flowchart TD\n    N1((\"1: L76\"))\n    N7((\"7: L107\"))\n    N2{\"2: L78-84\"}\n    N3{\"3: L85-88\"}\n    N4[\"4: L89\"]\n    N5[\"5: L90-107\"]\n    N6[\"6: L103-106\"]\n    N1 --> N2\n    N2 --> N3\n    N2 -->|exception| N6\n    N3 -->|T| N4\n    N3 -->|F| N5\n    N4 --> N7\n    N5 --> N7\n    N6 --> N7",
+      "image": "docs/analysis/flowgraphs/create_booking.png"
+    },
+    {
+      "file": "padel_desk/payments.py",
+      "function": "process_payment",
+      "line": 19,
+      "end_line": 60,
+      "nodes": 14,
+      "edges": 19,
+      "components": 1,
+      "predicate_nodes": 6,
+      "binary_decisions": 6,
+      "vg": 7,
+      "decisions": {
+        "if": 5,
+        "loop": 0,
+        "except": 1,
+        "boolean": 0,
+        "hidden": 0,
+        "total": 6
+      },
+      "cc": 7,
+      "consistent": true,
+      "graph": {
+        "nodes": {
+          "1": {
+            "kind": "start",
+            "lines": [
+              19
+            ],
+            "label": "def process_payment(...)"
+          },
+          "14": {
+            "kind": "stop",
+            "lines": [
+              60
+            ],
+            "label": "exit"
+          },
+          "2": {
+            "kind": "decision",
+            "lines": [
+              27,
+              28,
+              29
+            ],
+            "label": "try"
+          },
+          "3": {
+            "kind": "decision",
+            "lines": [
+              30,
+              31
+            ],
+            "label": "idempotency_key"
+          },
+          "4": {
+            "kind": "decision",
+            "lines": [
+              32,
+              33,
+              34,
+              35
+            ],
+            "label": "previous is not None"
+          },
+          "5": {
+            "kind": "stmt",
+            "lines": [
+              36
+            ],
+            "label": "return get_transaction(conn, previous['id'])"
+          },
+          "6": {
+            "kind": "decision",
+            "lines": [
+              37,
+              38,
+              39
+            ],
+            "label": "booking is None"
+          },
+          "7": {
+            "kind": "stmt",
+            "lines": [
+              40
+            ],
+            "label": "raise NotFoundError('Booking not found.')"
+          },
+          "8": {
+            "kind": "decision",
+            "lines": [
+              41
+            ],
+            "label": "booking['status'] != 'confirmed'"
+          },
+          "9": {
+            "kind": "stmt",
+            "lines": [
+              42
+            ],
+            "label": "raise PaymentError('A cancelled booking canno..."
+          },
+          "10": {
+            "kind": "decision",
+            "lines": [
+              43
+            ],
+            "label": "booking['payment_status'] == 'paid'"
+          },
+          "11": {
+            "kind": "stmt",
+            "lines": [
+              44
+            ],
+            "label": "raise PaymentError(f\"Booking {booking['refere..."
+          },
+          "12": {
+            "kind": "stmt",
+            "lines": [
+              45,
+              46,
+              47,
+              48,
+              49,
+              50,
+              51,
+              52,
+              53,
+              54,
+              55,
+              56,
+              60
+            ],
+            "label": "txn_id, reference = _next_reference(conn)"
+          },
+          "13": {
+            "kind": "stmt",
+            "lines": [
+              57,
+              58,
+              59
+            ],
+            "label": "except sqlite3.IntegrityError"
+          }
+        },
+        "edges": [
+          [
+            1,
+            2,
+            ""
+          ],
+          [
+            2,
+            3,
+            ""
+          ],
+          [
+            2,
+            13,
+            "exception"
+          ],
+          [
+            3,
+            4,
+            "T"
+          ],
+          [
+            3,
+            6,
+            "F"
+          ],
+          [
+            4,
+            5,
+            "T"
+          ],
+          [
+            4,
+            6,
+            "F"
+          ],
+          [
+            5,
+            14,
+            ""
+          ],
+          [
+            6,
+            7,
+            "T"
+          ],
+          [
+            6,
+            8,
+            "F"
+          ],
+          [
+            7,
+            14,
+            ""
+          ],
+          [
+            8,
+            9,
+            "T"
+          ],
+          [
+            8,
+            10,
+            "F"
+          ],
+          [
+            9,
+            14,
+            ""
+          ],
+          [
+            10,
+            11,
+            "T"
+          ],
+          [
+            10,
+            12,
+            "F"
+          ],
+          [
+            11,
+            14,
+            ""
+          ],
+          [
+            12,
+            14,
+            ""
+          ],
+          [
+            13,
+            14,
+            ""
+          ]
+        ]
+      },
+      "title": "Payment processing",
+      "paths": [
+        [
+          1,
+          2,
+          13,
+          14
+        ],
+        [
+          1,
+          2,
+          3,
+          4,
+          5,
+          14
+        ],
+        [
+          1,
+          2,
+          3,
+          6,
+          7,
+          14
+        ],
+        [
+          1,
+          2,
+          3,
+          4,
+          6,
+          7,
+          14
+        ],
+        [
+          1,
+          2,
+          3,
+          6,
+          8,
+          9,
+          14
+        ],
+        [
+          1,
+          2,
+          3,
+          6,
+          8,
+          10,
+          11,
+          14
+        ],
+        [
+          1,
+          2,
+          3,
+          6,
+          8,
+          10,
+          12,
+          14
+        ]
+      ],
+      "paths_enumerated": 10,
+      "mermaid": "flowchart TD\n    N1((\"1: L19\"))\n    N14((\"14: L60\"))\n    N2{\"2: L27-29\"}\n    N3{\"3: L30-31\"}\n    N4{\"4: L32-35\"}\n    N5[\"5: L36\"]\n    N6{\"6: L37-39\"}\n    N7[\"7: L40\"]\n    N8{\"8: L41\"}\n    N9[\"9: L42\"]\n    N10{\"10: L43\"}\n    N11[\"11: L44\"]\n    N12[\"12: L45-60\"]\n    N13[\"13: L57-59\"]\n    N1 --> N2\n    N2 --> N3\n    N2 -->|exception| N13\n    N3 -->|T| N4\n    N3 -->|F| N6\n    N4 -->|T| N5\n    N4 -->|F| N6\n    N5 --> N14\n    N6 -->|T| N7\n    N6 -->|F| N8\n    N7 --> N14\n    N8 -->|T| N9\n    N8 -->|F| N10\n    N9 --> N14\n    N10 -->|T| N11\n    N10 -->|F| N12\n    N11 --> N14\n    N12 --> N14\n    N13 --> N14",
+      "image": "docs/analysis/flowgraphs/process_payment.png"
+    },
+    {
+      "file": "padel_desk/bookings.py",
+      "function": "cancel_booking",
+      "line": 163,
+      "end_line": 184,
+      "nodes": 7,
+      "edges": 8,
+      "components": 1,
+      "predicate_nodes": 2,
+      "binary_decisions": 2,
+      "vg": 3,
+      "decisions": {
+        "if": 2,
+        "loop": 0,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 0,
+        "total": 2
+      },
+      "cc": 3,
+      "consistent": true,
+      "graph": {
+        "nodes": {
+          "1": {
+            "kind": "start",
+            "lines": [
+              163
+            ],
+            "label": "def cancel_booking(...)"
+          },
+          "7": {
+            "kind": "stop",
+            "lines": [
+              184
+            ],
+            "label": "exit"
+          },
+          "2": {
+            "kind": "decision",
+            "lines": [
+              165,
+              166,
+              167,
+              168,
+              169,
+              170,
+              171
+            ],
+            "label": "payment_status == 'paid'"
+          },
+          "3": {
+            "kind": "stmt",
+            "lines": [
+              172,
+              173,
+              174
+            ],
+            "label": "refund = payments.refund_captured_payment(con..."
+          },
+          "4": {
+            "kind": "decision",
+            "lines": [
+              175,
+              176,
+              177,
+              178,
+              179,
+              180,
+              181
+            ],
+            "label": "refund"
+          },
+          "5": {
+            "kind": "stmt",
+            "lines": [
+              182
+            ],
+            "label": "detail += f\", {pricing.format_sar(refund['amo..."
+          },
+          "6": {
+            "kind": "stmt",
+            "lines": [
+              183,
+              184
+            ],
+            "label": "activity.log(conn, 'booking_cancelled', 'book..."
+          }
+        },
+        "edges": [
+          [
+            1,
+            2,
+            ""
+          ],
+          [
+            2,
+            3,
+            "T"
+          ],
+          [
+            2,
+            4,
+            "F"
+          ],
+          [
+            3,
+            4,
+            ""
+          ],
+          [
+            4,
+            5,
+            "T"
+          ],
+          [
+            4,
+            6,
+            "F"
+          ],
+          [
+            5,
+            6,
+            ""
+          ],
+          [
+            6,
+            7,
+            ""
+          ]
+        ]
+      },
+      "title": "Cancellation and refund",
+      "paths": [
+        [
+          1,
+          2,
+          4,
+          6,
+          7
+        ],
+        [
+          1,
+          2,
+          3,
+          4,
+          6,
+          7
+        ],
+        [
+          1,
+          2,
+          4,
+          5,
+          6,
+          7
+        ]
+      ],
+      "paths_enumerated": 4,
+      "mermaid": "flowchart TD\n    N1((\"1: L163\"))\n    N7((\"7: L184\"))\n    N2{\"2: L165-171\"}\n    N3[\"3: L172-174\"]\n    N4{\"4: L175-181\"}\n    N5[\"5: L182\"]\n    N6[\"6: L183-184\"]\n    N1 --> N2\n    N2 -->|T| N3\n    N2 -->|F| N4\n    N3 --> N4\n    N4 -->|T| N5\n    N4 -->|F| N6\n    N5 --> N6\n    N6 --> N7",
+      "image": "docs/analysis/flowgraphs/cancel_booking.png"
+    },
+    {
+      "file": "padel_desk/payments.py",
+      "function": "refund_captured_payment",
+      "line": 63,
+      "end_line": 85,
+      "nodes": 5,
+      "edges": 5,
+      "components": 1,
+      "predicate_nodes": 1,
+      "binary_decisions": 1,
+      "vg": 2,
+      "decisions": {
+        "if": 1,
+        "loop": 0,
+        "except": 0,
+        "boolean": 0,
+        "hidden": 0,
+        "total": 1
+      },
+      "cc": 2,
+      "consistent": true,
+      "graph": {
+        "nodes": {
+          "1": {
+            "kind": "start",
+            "lines": [
+              63
+            ],
+            "label": "def refund_captured_payment(...)"
+          },
+          "5": {
+            "kind": "stop",
+            "lines": [
+              85
+            ],
+            "label": "exit"
+          },
+          "2": {
+            "kind": "decision",
+            "lines": [
+              69,
+              70,
+              71,
+              72
+            ],
+            "label": "payment is None"
+          },
+          "3": {
+            "kind": "stmt",
+            "lines": [
+              73
+            ],
+            "label": "return None"
+          },
+          "4": {
+            "kind": "stmt",
+            "lines": [
+              74,
+              75,
+              76,
+              77,
+              78,
+              79,
+              80,
+              81,
+              82,
+              83,
+              84,
+              85
+            ],
+            "label": "txn_id, reference = _next_reference(conn)"
+          }
+        },
+        "edges": [
+          [
+            1,
+            2,
+            ""
+          ],
+          [
+            2,
+            3,
+            "T"
+          ],
+          [
+            2,
+            4,
+            "F"
+          ],
+          [
+            3,
+            5,
+            ""
+          ],
+          [
+            4,
+            5,
+            ""
+          ]
+        ]
+      },
+      "title": "Refund processing",
+      "paths": [
+        [
+          1,
+          2,
+          3,
+          5
+        ],
+        [
+          1,
+          2,
+          4,
+          5
+        ]
+      ],
+      "paths_enumerated": 2,
+      "mermaid": "flowchart TD\n    N1((\"1: L63\"))\n    N5((\"5: L85\"))\n    N2{\"2: L69-72\"}\n    N3[\"3: L73\"]\n    N4[\"4: L74-85\"]\n    N1 --> N2\n    N2 -->|T| N3\n    N2 -->|F| N4\n    N3 --> N5\n    N4 --> N5",
+      "image": "docs/analysis/flowgraphs/refund_captured_payment.png"
+    }
+  ]
+}

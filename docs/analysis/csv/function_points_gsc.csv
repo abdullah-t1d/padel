@@ -1,0 +1,15 @@
+id,characteristic,rating,justification
+F1,Reliable backup and recovery,2,Atomic SQLite transactions with rollback and WAL journalling; no backup feature.
+F2,Data communications,3,Browser-server application communicating over HTTP.
+F3,Distributed functions,0,All processing happens in one local server process.
+F4,Performance,2,Response-time targets are defined (GQM G4) but not critical.
+F5,Heavily used configuration,1,Runs on an ordinary laptop; no special hardware constraints.
+F6,Online data entry,5,"All bookings, edits, payments and cancellations are entered online."
+F7,Operational ease,3,"Live price preview, prefilled forms from the availability grid, clear messages."
+F8,Online update,4,Internal files are updated online with protection against concurrent updates.
+F9,Complex interface,2,"Several pages with filters and charts, but standard web forms."
+F10,Complex processing,3,"Peak pricing, overlap detection, refunds and ledger reconciliation."
+F11,Reusability,1,Service modules are separated from the web layer but not designed as a library.
+F12,Installation ease,2,"One command, no third-party runtime dependencies, database created automatically."
+F13,Multiple sites,0,Single installation at one club.
+F14,Facilitate change,3,Business rules centralised in config.py; automated tests protect changes.

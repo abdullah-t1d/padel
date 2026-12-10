@@ -1,0 +1,164 @@
+Padel Desk automated test log - 2026-12-10T08:30:35
+Python 3.13.2 on Windows-11-10.0.26300-SP0
+
+PASSED     0.027s  tests.test_analytics.EmptyDatabaseTests.test_empty_database_gives_zeroes
+PASSED     0.029s  tests.test_analytics.LifecycleStatisticsTests.test_statistics_follow_create_pay_edit_cancel
+PASSED     0.022s  tests.test_analytics.SeededDataIntegrityTests.test_audit_detects_corrupted_ledger
+PASSED     0.331s  tests.test_analytics.SeededDataIntegrityTests.test_seeded_demo_data_is_consistent
+PASSED     0.028s  tests.test_analytics.TrendAndUtilisationTests.test_booking_trend_has_one_point_per_day
+PASSED     0.028s  tests.test_analytics.TrendAndUtilisationTests.test_counts_distinguish_confirmed_and_cancelled
+PASSED     0.026s  tests.test_analytics.TrendAndUtilisationTests.test_court_utilisation
+PASSED     0.026s  tests.test_analytics.TrendAndUtilisationTests.test_date_filtered_summary
+PASSED     0.028s  tests.test_analytics.TrendAndUtilisationTests.test_popular_courts_and_hourly_demand
+PASSED     0.028s  tests.test_analytics.TrendAndUtilisationTests.test_revenue_trend_by_transaction_date
+PASSED     0.037s  tests.test_app.LauncherTests.test_no_seed_option
+PASSED     0.350s  tests.test_app.LauncherTests.test_start_seeds_demo_data_and_stops_cleanly
+PASSED     0.023s  tests.test_bookings.CancelBookingTests.test_cancel_started_booking_rejected
+PASSED     0.024s  tests.test_bookings.CancelBookingTests.test_cancel_twice_rejected
+PASSED     0.023s  tests.test_bookings.CancelBookingTests.test_cancel_unknown_booking
+PASSED     0.022s  tests.test_bookings.CancelBookingTests.test_cancel_unpaid_booking
+PASSED     0.022s  tests.test_bookings.CreateBookingTests.test_court_under_maintenance_rejected
+PASSED     0.047s  tests.test_bookings.CreateBookingTests.test_invalid_booking_is_not_stored
+PASSED     0.021s  tests.test_bookings.CreateBookingTests.test_unknown_court_rejected
+PASSED     0.027s  tests.test_bookings.CreateBookingTests.test_valid_booking_is_stored_confirmed_and_unpaid
+PASSED     0.025s  tests.test_bookings.EditBookingTests.test_cancelled_booking_cannot_be_edited
+PASSED     0.024s  tests.test_bookings.EditBookingTests.test_edit_into_another_booking_rejected
+PASSED     0.023s  tests.test_bookings.EditBookingTests.test_edit_moves_booking_and_recalculates_price
+PASSED     0.021s  tests.test_bookings.EditBookingTests.test_edit_within_own_slot_is_not_a_conflict
+PASSED     0.028s  tests.test_bookings.EditBookingTests.test_paid_edit_with_new_price_refunds_payment
+PASSED     0.029s  tests.test_bookings.EditBookingTests.test_paid_edit_with_same_price_keeps_payment
+PASSED     0.027s  tests.test_bookings.EditBookingTests.test_started_booking_cannot_be_edited
+PASSED     0.027s  tests.test_bookings.OverlapTests.test_adjacent_bookings_allowed
+PASSED     0.030s  tests.test_bookings.OverlapTests.test_cancelled_slot_is_released
+PASSED     0.023s  tests.test_bookings.OverlapTests.test_database_trigger_blocks_overlap_written_directly
+PASSED     0.025s  tests.test_bookings.OverlapTests.test_exact_overlap_rejected
+PASSED     0.024s  tests.test_bookings.OverlapTests.test_find_conflicts_excludes_the_booking_itself
+PASSED     0.025s  tests.test_bookings.OverlapTests.test_partial_overlaps_rejected
+PASSED     0.023s  tests.test_bookings.OverlapTests.test_same_time_other_court_or_day_allowed
+PASSED     0.025s  tests.test_bookings.SearchAndAvailabilityTests.test_availability_grid_states
+PASSED     0.025s  tests.test_bookings.SearchAndAvailabilityTests.test_availability_marks_past_hours_today
+PASSED     0.026s  tests.test_bookings.SearchAndAvailabilityTests.test_filters
+PASSED     0.023s  tests.test_bookings.SearchAndAvailabilityTests.test_search_by_name_reference_and_phone
+PASSED     0.377s  tests.test_concurrency.ConcurrentBookingTests.test_only_one_of_many_simultaneous_bookings_for_a_slot_succeeds
+PASSED     0.172s  tests.test_concurrency.ConcurrentBookingTests.test_simultaneous_bookings_for_different_slots_all_succeed
+PASSED     0.311s  tests.test_concurrency.ConcurrentPaymentTests.test_only_one_of_many_simultaneous_payments_is_captured
+PASSED     0.126s  tests.test_concurrency.ConcurrentPaymentTests.test_simultaneous_cancel_requests_refund_once
+PASSED     0.025s  tests.test_concurrency.DefenceInDepthTests.test_trigger_converts_missed_overlap_into_conflict_error
+PASSED     0.024s  tests.test_concurrency.DefenceInDepthTests.test_trigger_protects_edits_too
+PASSED     0.024s  tests.test_concurrency.DefenceInDepthTests.test_unique_index_converts_missed_duplicate_into_payment_error
+PASSED     0.024s  tests.test_payments.PaymentTests.test_cancelled_booking_cannot_be_paid
+PASSED     0.028s  tests.test_payments.PaymentTests.test_duplicate_payment_rejected
+PASSED     0.024s  tests.test_payments.PaymentTests.test_get_unknown_transaction
+PASSED     0.025s  tests.test_payments.PaymentTests.test_repeated_submission_with_same_key_is_idempotent
+PASSED     0.025s  tests.test_payments.PaymentTests.test_successful_payment
+PASSED     0.026s  tests.test_payments.PaymentTests.test_unique_index_blocks_second_captured_payment
+PASSED     0.026s  tests.test_payments.PaymentTests.test_unknown_booking_and_method
+PASSED     0.030s  tests.test_payments.RefundTests.test_cancelling_paid_booking_refunds_exact_amount
+PASSED     0.029s  tests.test_payments.RefundTests.test_list_transactions_filters
+PASSED     0.028s  tests.test_payments.RefundTests.test_refund_is_logged
+PASSED     0.027s  tests.test_payments.RefundTests.test_refund_without_captured_payment_returns_none
+PASSED     0.023s  tests.test_persistence.PersistenceTests.test_failed_transaction_is_rolled_back
+PASSED     0.024s  tests.test_persistence.PersistenceTests.test_in_memory_database_supported
+PASSED     0.032s  tests.test_persistence.PersistenceTests.test_records_survive_reconnect
+PASSED     0.024s  tests.test_persistence.PersistenceTests.test_schema_constraints
+PASSED     0.000s  tests.test_pricing.PricingTests.test_booking_crossing_into_peak
+PASSED     0.000s  tests.test_pricing.PricingTests.test_format_sar
+PASSED     0.000s  tests.test_pricing.PricingTests.test_last_hour_of_day
+PASSED     0.000s  tests.test_pricing.PricingTests.test_off_peak_only
+PASSED     0.000s  tests.test_pricing.PricingTests.test_out_of_range_input_rejected
+PASSED     0.000s  tests.test_pricing.PricingTests.test_peak_boundary_hour
+PASSED     0.000s  tests.test_pricing.PricingTests.test_peak_only
+PASSED     0.004s  tests.test_quality_tools.FlowgraphTests.test_basis_paths_count_equals_vg
+PASSED     0.004s  tests.test_quality_tools.FlowgraphTests.test_compound_condition_loop_and_try
+PASSED     0.001s  tests.test_quality_tools.FlowgraphTests.test_hidden_decisions_are_reported
+PASSED     0.001s  tests.test_quality_tools.FlowgraphTests.test_sequence_has_complexity_one
+PASSED     0.004s  tests.test_quality_tools.FlowgraphTests.test_while_break_continue
+PASSED     0.001s  tests.test_quality_tools.FunctionPointComplexityTests.test_ifpug_matrices
+PASSED     0.001s  tests.test_quality_tools.HalsteadCountingTests.test_hand_counted_function
+PASSED     0.000s  tests.test_quality_tools.HalsteadCountingTests.test_unary_minus_and_fstring
+PASSED     0.000s  tests.test_quality_tools.LectureExampleTests.test_cocomo_matches_lecture_example
+PASSED     0.000s  tests.test_quality_tools.LectureExampleTests.test_function_points_match_spelling_checker_example
+PASSED     0.000s  tests.test_quality_tools.LectureExampleTests.test_halstead_formulas_match_lecture_example
+PASSED     0.001s  tests.test_quality_tools.LocCounterTests.test_css_and_js_comments
+PASSED     0.001s  tests.test_quality_tools.LocCounterTests.test_python_line_classification
+PASSED     0.132s  tests.test_quality_tools.MeasurementCsvTests.test_csv_rows_match_json
+PASSED     0.032s  tests.test_quality_tools.QualityPageTests.test_flowgraph_images_served
+PASSED     0.018s  tests.test_quality_tools.QualityPageTests.test_quality_page_shows_measured_values
+PASSED     0.008s  tests.test_quality_tools.QualityPageTests.test_unexpected_error_shows_friendly_page
+PASSED     0.000s  tests.test_security.CsvExportSafetyTests.test_formula_like_text_is_neutralised
+PASSED     0.000s  tests.test_security.CsvExportSafetyTests.test_ordinary_values_are_unchanged
+PASSED     0.000s  tests.test_security.RateLimiterTests.test_sliding_window
+PASSED     0.001s  tests.test_security.RateLimiterTests.test_zero_disables_limit
+PASSED     0.526s  tests.test_security.ServerProtectionTests.test_cross_site_post_is_rejected
+PASSED     0.578s  tests.test_security.ServerProtectionTests.test_get_requests_are_not_rate_limited
+PASSED     0.576s  tests.test_security.ServerProtectionTests.test_rate_limit_per_forwarded_client
+PASSED     0.524s  tests.test_security.ServerProtectionTests.test_same_origin_post_is_accepted
+PASSED     0.532s  tests.test_security.ServerProtectionTests.test_security_headers_on_every_response
+PASSED     0.000s  tests.test_security.SettingsTests.test_invalid_numbers_fall_back_to_defaults
+PASSED     0.000s  tests.test_security.SettingsTests.test_local_defaults
+PASSED     0.000s  tests.test_security.SettingsTests.test_offset_clock_returns_naive_time_close_to_utc_plus_offset
+PASSED     0.000s  tests.test_security.SettingsTests.test_railway_style_environment
+PASSED     0.000s  tests.test_validation.BoundaryTests.test_closing_time_boundary
+PASSED     0.000s  tests.test_validation.BoundaryTests.test_days_ahead_boundaries
+PASSED     0.000s  tests.test_validation.BoundaryTests.test_duration_boundaries
+PASSED     0.000s  tests.test_validation.BoundaryTests.test_name_length_boundaries
+PASSED     0.000s  tests.test_validation.BoundaryTests.test_notes_length_boundary
+PASSED     0.000s  tests.test_validation.BoundaryTests.test_opening_hour_boundaries
+PASSED     0.000s  tests.test_validation.BoundaryTests.test_same_day_elapsed_hours
+PASSED     0.000s  tests.test_validation.FilterValidationTests.test_date_range_is_ordered_and_bounded
+PASSED     0.000s  tests.test_validation.FilterValidationTests.test_payment_method_must_be_known
+PASSED     0.000s  tests.test_validation.FilterValidationTests.test_unknown_filter_values_are_ignored
+PASSED     0.001s  tests.test_validation.InvalidBookingTests.test_invalid_dates
+PASSED     0.001s  tests.test_validation.InvalidBookingTests.test_invalid_names
+PASSED     0.001s  tests.test_validation.InvalidBookingTests.test_invalid_phones
+PASSED     0.000s  tests.test_validation.InvalidBookingTests.test_missing_fields_are_reported_together
+PASSED     0.000s  tests.test_validation.InvalidBookingTests.test_non_numeric_values_rejected
+PASSED     0.000s  tests.test_validation.InvalidBookingTests.test_notes_too_long
+PASSED     0.000s  tests.test_validation.InvalidBookingTests.test_past_date_rejected
+PASSED     0.000s  tests.test_validation.ValidBookingTests.test_arabic_name_is_accepted
+PASSED     0.000s  tests.test_validation.ValidBookingTests.test_phone_formats_are_normalised
+PASSED     0.000s  tests.test_validation.ValidBookingTests.test_valid_booking_is_cleaned
+PASSED     0.043s  tests.test_web.BookingFlowTests.test_cancelled_booking_edit_redirects
+PASSED     0.018s  tests.test_web.BookingFlowTests.test_csv_export
+PASSED     0.050s  tests.test_web.BookingFlowTests.test_dashboard_reflects_new_booking
+PASSED     0.041s  tests.test_web.BookingFlowTests.test_edit_booking_via_form
+PASSED     0.018s  tests.test_web.BookingFlowTests.test_export_links_on_pages
+PASSED     0.085s  tests.test_web.BookingFlowTests.test_full_booking_payment_cancellation_flow
+PASSED     0.009s  tests.test_web.BookingFlowTests.test_invalid_submission_shows_messages_and_keeps_input
+PASSED     0.018s  tests.test_web.BookingFlowTests.test_overlapping_submission_returns_conflict
+PASSED     0.021s  tests.test_web.BookingFlowTests.test_pay_unknown_booking_is_404
+PASSED     0.106s  tests.test_web.BookingFlowTests.test_payment_and_refund_exports
+PASSED     0.017s  tests.test_web.BookingFlowTests.test_utilisation_export_lists_every_court
+PASSED     0.226s  tests.test_web.PageTests.test_all_pages_render
+PASSED     0.069s  tests.test_web.PageTests.test_health_and_quote_api
+PASSED     0.056s  tests.test_web.PageTests.test_not_found_and_method_not_allowed
+PASSED     0.003s  tests.test_web.PageTests.test_oversized_body_rejected
+PASSED     0.105s  tests.test_web.PageTests.test_static_files_and_traversal
+
+Ran 133 tests in 8.53s: 133 passed, 0 failed, 0 errors, 0 skipped.
+
+Name                             Stmts   Miss Branch BrPart  Cover   Missing
+----------------------------------------------------------------------------
+app.py                              30      1      6      2    92%   37->39, 49
+padel_desk\__init__.py               1      0      0      0   100%
+padel_desk\activity.py               9      0      0      0   100%
+padel_desk\analytics.py             78      0     16      0   100%
+padel_desk\bookings.py             142      0     50      0   100%
+padel_desk\config.py                14      0      0      0   100%
+padel_desk\db.py                    27      0      4      0   100%
+padel_desk\errors.py                 9      0      0      0   100%
+padel_desk\payments.py              57      0     20      0   100%
+padel_desk\pricing.py               16      0      6      0   100%
+padel_desk\seed.py                  38      2     10      0    96%   61-62
+padel_desk\settings.py              33      0      2      0   100%
+padel_desk\validation.py           113      0     48      0   100%
+padel_desk\web\__init__.py           0      0      0      0   100%
+padel_desk\web\charts.py            70      4     26      5    91%   21->20, 23, 30, 83, 111
+padel_desk\web\exports.py           28      0      4      0   100%
+padel_desk\web\layout.py            52      0      4      0   100%
+padel_desk\web\pages.py            128      4     20      5    94%   203, 367, 377, 379->381, 384
+padel_desk\web\quality_page.py      71      3     14      2    94%   36, 176-177
+padel_desk\web\reports.py           33      0      0      0   100%
+padel_desk\web\server.py           294      7     56      7    96%   41->44, 177, 238, 295->297, 331, 404-405, 409, 431
+----------------------------------------------------------------------------
+TOTAL                             1243     21    286     21    97%

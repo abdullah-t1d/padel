@@ -1,0 +1,15 @@
+file,mutant,status
+padel_desk/bookings.py,Conflict check treats back-to-back bookings as overlapping,killed
+padel_desk/bookings.py,Edit no longer ignores the booking being edited,killed
+padel_desk/bookings.py,Cancellation does not refund paid bookings,killed
+padel_desk/bookings.py,Edit refunds when the price is unchanged instead of when it changes,killed
+padel_desk/validation.py,Yesterday accepted as a booking date,killed
+padel_desk/validation.py,Five-hour bookings accepted,killed
+padel_desk/validation.py,Hours that already started today accepted,killed
+padel_desk/pricing.py,Peak pricing starts one hour late,killed
+padel_desk/payments.py,Application-level duplicate payment check removed,killed
+padel_desk/payments.py,Cancelled bookings can be paid,killed
+padel_desk/analytics.py,Net revenue ignores refunds,killed
+padel_desk/analytics.py,Cancelled count uses the wrong status,killed
+padel_desk/db.py,Database overlap trigger disabled (insert),killed
+padel_desk/db.py,Write lock taken lazily instead of at transaction start,killed

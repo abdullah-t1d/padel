@@ -1,0 +1,10 @@
+quantity,formula,value
+UFC,sum of count x weight over the 15 varieties,116
+sum(Fi),sum of the 14 GSC ratings (0-5),31
+TCF,0.65 + 0.01 x 31,0.96
+FP,116 x 0.96,111.36
+sensitivity: ifpug_weights_ufc,alternative assumption (see function_points.json),119
+sensitivity: ifpug_weights_fp,alternative assumption (see function_points.json),114.24
+sensitivity: courts_excluded_ufc,alternative assumption (see function_points.json),111
+sensitivity: courts_excluded_fp,alternative assumption (see function_points.json),106.56
+sensitivity: all_average_ufc,alternative assumption (see function_points.json),111

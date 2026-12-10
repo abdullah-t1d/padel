@@ -1,0 +1,6 @@
+scope,files,physical,blank,cloc,ncloc,loc,comment_density,inline_comments,es,functions,classes,bytes,characters
+application_python,21,2714,413,215,2086,2301,0.0934,4,967,178,,124464,122857
+application_frontend,2,347,24,20,303,323,0.0619,0,0,13,,18959,18668
+tests,13,1535,278,45,1212,1257,0.0358,22,788,175,,72094,71212
+measurement_toolkit,17,2671,316,247,2108,2355,0.1049,17,1289,114,,123680,122579
+application_total (python + frontend),23,3061,437,235,2389,2624,0.0896,4,967,191,,143423,141525

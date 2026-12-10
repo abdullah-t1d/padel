@@ -1,0 +1,475 @@
+{
+  "method": "Function Point analysis (course Chapter 4; Albrecht 1979).\n\nSteps (as in the lecture)\n-------------------------\n1. Identify items of each type (EI, EO, EQ, internal files, external files).\n2. Rate each item simple / average / complex.\n3. Assign the weight from the course table.\n4. UFC = sum of (count x weight) over the 15 varieties.\n5. TCF = 0.65 + 0.01 x sum(F1..F14), each Fi rated 0..5.\n6. FP  = UFC x TCF.\n\nThe classification itself (step 1) is manual and stored in fp_model.json.\nStep 2 is derived reproducibly from the DET/FTR/RET counts using the IFPUG\n4.3 complexity matrices, so that the \"subjective\" rating is documented.\n",
+  "boundary": "The Padel Desk web application (browser user interface, server and its SQLite database). The measurement toolkit in quality/ is a separate application outside the boundary.",
+  "excluded": [
+    "Demonstration data seeding: an installation utility, not a user function.",
+    "Health check endpoint (/health): technical function with no user-recognisable data.",
+    "Static files (CSS, JavaScript, icon): presentation, not functionality.",
+    "Automatic refunds: part of the Cancel booking and Edit booking elementary processes, not separate inputs.",
+    "Error and confirmation messages: counted as DETs of the process that produces them, not as separate outputs."
+  ],
+  "items": [
+    {
+      "id": "EI1",
+      "type": "EI",
+      "name": "Create booking",
+      "dets": 9,
+      "ftrs": 3,
+      "dets_list": "court, date, start time, duration, customer name, mobile, notes, confirm action, validation/confirmation message",
+      "ftrs_list": "Bookings, Courts, Activity log",
+      "requirement": "FR3, FR4, FR5, FR6",
+      "complexity": "complex",
+      "weight": 6
+    },
+    {
+      "id": "EI2",
+      "type": "EI",
+      "name": "Edit booking",
+      "dets": 10,
+      "ftrs": 4,
+      "dets_list": "booking reference + the nine DETs of Create booking",
+      "ftrs_list": "Bookings, Courts, Payment ledger, Activity log",
+      "requirement": "FR7",
+      "complexity": "complex",
+      "weight": 6
+    },
+    {
+      "id": "EI3",
+      "type": "EI",
+      "name": "Cancel booking (with automatic refund)",
+      "dets": 3,
+      "ftrs": 3,
+      "dets_list": "booking reference, cancel action, result message",
+      "ftrs_list": "Bookings, Payment ledger, Activity log",
+      "requirement": "FR9, FR12, FR13",
+      "complexity": "average",
+      "weight": 4
+    },
+    {
+      "id": "EI4",
+      "type": "EI",
+      "name": "Record simulated payment",
+      "dets": 4,
+      "ftrs": 3,
+      "dets_list": "booking reference, payment method, pay action, result message",
+      "ftrs_list": "Bookings, Payment ledger, Activity log",
+      "requirement": "FR10, FR11",
+      "complexity": "average",
+      "weight": 4
+    },
+    {
+      "id": "EO1",
+      "type": "EO",
+      "name": "Dashboard (derived KPIs, trends, utilisation)",
+      "dets": 34,
+      "ftrs": 4,
+      "dets_list": "12 KPI values, trend day/count, revenue day/collected/refunded, utilisation court/%, popular court/surface/bookings/hours/value, upcoming booking columns, activity items, transaction columns",
+      "ftrs_list": "Bookings, Courts, Payment ledger, Activity log",
+      "requirement": "FR15, FR16",
+      "complexity": "complex",
+      "weight": 7
+    },
+    {
+      "id": "EO2",
+      "type": "EO",
+      "name": "Reports and analytics for a period",
+      "dets": 32,
+      "ftrs": 4,
+      "dets_list": "date range, 8 period KPIs, booking and revenue trends, utilisation table (8 columns), hourly demand, audit checks, activity log",
+      "ftrs_list": "Bookings, Courts, Payment ledger, Activity log",
+      "requirement": "FR17, FR18",
+      "complexity": "complex",
+      "weight": 7
+    },
+    {
+      "id": "EO3",
+      "type": "EO",
+      "name": "Bookings CSV export",
+      "dets": 16,
+      "ftrs": 2,
+      "dets_list": "date from, date to, 14 exported columns (reference, court, surface, date, start, end, hours, customer, phone, price, status, payment status, created, updated)",
+      "ftrs_list": "Bookings, Courts",
+      "requirement": "FR19",
+      "complexity": "average",
+      "weight": 5
+    },
+    {
+      "id": "EO4",
+      "type": "EO",
+      "name": "Court availability grid",
+      "dets": 10,
+      "ftrs": 2,
+      "dets_list": "date, court name, surface, off-peak rate, peak rate, court status, hour, slot state, booking reference, free hours (derived)",
+      "ftrs_list": "Courts, Bookings",
+      "requirement": "FR1, FR2",
+      "complexity": "average",
+      "weight": 5
+    },
+    {
+      "id": "EO5",
+      "type": "EO",
+      "name": "Price quote (calculated price)",
+      "dets": 7,
+      "ftrs": 1,
+      "dets_list": "court, start time, duration, total, hour, hourly rate, peak flag",
+      "ftrs_list": "Courts",
+      "requirement": "FR5",
+      "complexity": "simple",
+      "weight": 4
+    },
+    {
+      "id": "EO6",
+      "type": "EO",
+      "name": "Payments page with totals and reconciliation",
+      "dets": 18,
+      "ftrs": 2,
+      "dets_list": "type/from/to filters, 4 totals, reconciliation result, 8 transaction columns, transaction count",
+      "ftrs_list": "Payment ledger, Bookings",
+      "requirement": "FR14, FR18",
+      "complexity": "average",
+      "weight": 5
+    },
+    {
+      "id": "EO7",
+      "type": "EO",
+      "name": "Booking details with price breakdown",
+      "dets": 21,
+      "ftrs": 4,
+      "dets_list": "10 booking fields, breakdown hour/rate type/price/total, transaction list, history list, available actions",
+      "ftrs_list": "Bookings, Courts, Payment ledger, Activity log",
+      "requirement": "FR5, FR8",
+      "complexity": "complex",
+      "weight": 7
+    },
+    {
+      "id": "EO8",
+      "type": "EO",
+      "name": "Payments and refunds CSV export",
+      "dets": 13,
+      "ftrs": 2,
+      "dets_list": "type filter (all / payments / refunds), date from, date to, 10 exported columns including the derived signed ledger effect and the reversed payment reference",
+      "ftrs_list": "Payment ledger, Bookings",
+      "requirement": "FR19",
+      "note": "The refunds-only and payments-only downloads use the same processing logic with a filter value, so they are counted once (IFPUG uniqueness rule).",
+      "complexity": "average",
+      "weight": 5
+    },
+    {
+      "id": "EO9",
+      "type": "EO",
+      "name": "Court utilisation CSV export",
+      "dets": 12,
+      "ftrs": 2,
+      "dets_list": "date from, date to, court, surface, status, bookings, booked hours, capacity, utilisation % (derived), booked value, period start, period end",
+      "ftrs_list": "Courts, Bookings",
+      "requirement": "FR19",
+      "complexity": "average",
+      "weight": 5
+    },
+    {
+      "id": "EQ1",
+      "type": "EQ",
+      "name": "Search and filter bookings",
+      "dets": 15,
+      "ftrs": 2,
+      "dets_list": "search text, status, payment, court, date from, date to + 9 result columns",
+      "ftrs_list": "Bookings, Courts",
+      "requirement": "FR8",
+      "complexity": "average",
+      "weight": 4
+    },
+    {
+      "id": "EQ2",
+      "type": "EQ",
+      "name": "View activity log",
+      "dets": 3,
+      "ftrs": 1,
+      "dets_list": "time, action, details",
+      "ftrs_list": "Activity log",
+      "requirement": "FR20",
+      "complexity": "simple",
+      "weight": 3
+    },
+    {
+      "id": "EQ3",
+      "type": "EQ",
+      "name": "View software quality metrics",
+      "dets": 30,
+      "ftrs": 1,
+      "dets_list": "GQM goals/questions/metrics/targets/results, LOC, FP, COCOMO, Halstead, CC, test and coverage figures",
+      "ftrs_list": "Measurement results (external file)",
+      "requirement": "FR22",
+      "complexity": "average",
+      "weight": 4
+    },
+    {
+      "id": "ILF1",
+      "type": "ILF",
+      "name": "Bookings",
+      "dets": 15,
+      "rets": 1,
+      "dets_list": "id, reference, court, customer name, phone, date, start, end, price, status, payment status, notes, created, updated, cancelled",
+      "requirement": "FR3-FR9",
+      "note": "Maintained by EI1, EI2, EI3, EI4.",
+      "complexity": "simple",
+      "weight": 5
+    },
+    {
+      "id": "ILF2",
+      "type": "ILF",
+      "name": "Payment ledger (transactions)",
+      "dets": 10,
+      "rets": 1,
+      "dets_list": "id, reference, booking, kind, method, amount, status, idempotency key, related payment, created",
+      "requirement": "FR10-FR14",
+      "note": "Maintained by EI2, EI3, EI4.",
+      "complexity": "simple",
+      "weight": 5
+    },
+    {
+      "id": "ILF3",
+      "type": "ILF",
+      "name": "Activity log",
+      "dets": 6,
+      "rets": 1,
+      "dets_list": "id, time, action, entity, entity id, details",
+      "requirement": "FR20",
+      "note": "Written by every EI.",
+      "complexity": "simple",
+      "weight": 5
+    },
+    {
+      "id": "ILF4",
+      "type": "ILF",
+      "name": "Courts",
+      "dets": 6,
+      "rets": 1,
+      "dets_list": "id, name, surface, off-peak rate, peak rate, status",
+      "requirement": "FR1",
+      "note": "A logical master file inside the boundary (course definition of an internal file). It is created at installation and has no maintenance screen; under strict IFPUG rules it could be excluded. See the sensitivity analysis.",
+      "complexity": "simple",
+      "weight": 5
+    },
+    {
+      "id": "EIF1",
+      "type": "EIF",
+      "name": "Software measurement results",
+      "dets": 30,
+      "rets": 8,
+      "dets_list": "LOC, Halstead, cyclomatic, FP, COCOMO, test, coverage and GQM values",
+      "requirement": "FR22",
+      "note": "Produced and maintained by the separate measurement toolkit (quality/run_all.py) and only read by the application.",
+      "complexity": "complex",
+      "weight": 15
+    }
+  ],
+  "summary_table": [
+    {
+      "type": "EI",
+      "name": "External inputs",
+      "simple": {
+        "count": 0,
+        "weight": 3,
+        "points": 0
+      },
+      "average": {
+        "count": 2,
+        "weight": 4,
+        "points": 8
+      },
+      "complex": {
+        "count": 2,
+        "weight": 6,
+        "points": 12
+      },
+      "total": 20
+    },
+    {
+      "type": "EO",
+      "name": "External outputs",
+      "simple": {
+        "count": 1,
+        "weight": 4,
+        "points": 4
+      },
+      "average": {
+        "count": 5,
+        "weight": 5,
+        "points": 25
+      },
+      "complex": {
+        "count": 3,
+        "weight": 7,
+        "points": 21
+      },
+      "total": 50
+    },
+    {
+      "type": "EQ",
+      "name": "External inquiries",
+      "simple": {
+        "count": 1,
+        "weight": 3,
+        "points": 3
+      },
+      "average": {
+        "count": 2,
+        "weight": 4,
+        "points": 8
+      },
+      "complex": {
+        "count": 0,
+        "weight": 6,
+        "points": 0
+      },
+      "total": 11
+    },
+    {
+      "type": "ILF",
+      "name": "Internal logical files",
+      "simple": {
+        "count": 4,
+        "weight": 5,
+        "points": 20
+      },
+      "average": {
+        "count": 0,
+        "weight": 7,
+        "points": 0
+      },
+      "complex": {
+        "count": 0,
+        "weight": 10,
+        "points": 0
+      },
+      "total": 20
+    },
+    {
+      "type": "EIF",
+      "name": "External interface files",
+      "simple": {
+        "count": 0,
+        "weight": 7,
+        "points": 0
+      },
+      "average": {
+        "count": 0,
+        "weight": 10,
+        "points": 0
+      },
+      "complex": {
+        "count": 1,
+        "weight": 15,
+        "points": 15
+      },
+      "total": 15
+    }
+  ],
+  "ufc": 116,
+  "gsc": [
+    {
+      "id": "F1",
+      "name": "Reliable backup and recovery",
+      "rating": 2,
+      "reason": "Atomic SQLite transactions with rollback and WAL journalling; no backup feature."
+    },
+    {
+      "id": "F2",
+      "name": "Data communications",
+      "rating": 3,
+      "reason": "Browser-server application communicating over HTTP."
+    },
+    {
+      "id": "F3",
+      "name": "Distributed functions",
+      "rating": 0,
+      "reason": "All processing happens in one local server process."
+    },
+    {
+      "id": "F4",
+      "name": "Performance",
+      "rating": 2,
+      "reason": "Response-time targets are defined (GQM G4) but not critical."
+    },
+    {
+      "id": "F5",
+      "name": "Heavily used configuration",
+      "rating": 1,
+      "reason": "Runs on an ordinary laptop; no special hardware constraints."
+    },
+    {
+      "id": "F6",
+      "name": "Online data entry",
+      "rating": 5,
+      "reason": "All bookings, edits, payments and cancellations are entered online."
+    },
+    {
+      "id": "F7",
+      "name": "Operational ease",
+      "rating": 3,
+      "reason": "Live price preview, prefilled forms from the availability grid, clear messages."
+    },
+    {
+      "id": "F8",
+      "name": "Online update",
+      "rating": 4,
+      "reason": "Internal files are updated online with protection against concurrent updates."
+    },
+    {
+      "id": "F9",
+      "name": "Complex interface",
+      "rating": 2,
+      "reason": "Several pages with filters and charts, but standard web forms."
+    },
+    {
+      "id": "F10",
+      "name": "Complex processing",
+      "rating": 3,
+      "reason": "Peak pricing, overlap detection, refunds and ledger reconciliation."
+    },
+    {
+      "id": "F11",
+      "name": "Reusability",
+      "rating": 1,
+      "reason": "Service modules are separated from the web layer but not designed as a library."
+    },
+    {
+      "id": "F12",
+      "name": "Installation ease",
+      "rating": 2,
+      "reason": "One command, no third-party runtime dependencies, database created automatically."
+    },
+    {
+      "id": "F13",
+      "name": "Multiple sites",
+      "rating": 0,
+      "reason": "Single installation at one club."
+    },
+    {
+      "id": "F14",
+      "name": "Facilitate change",
+      "rating": 3,
+      "reason": "Business rules centralised in config.py; automated tests protect changes."
+    }
+  ],
+  "gsc_sum": 31,
+  "tcf": 0.96,
+  "fp": 111.36,
+  "fp_rounded": 111,
+  "counts": {
+    "EI": 4,
+    "EO": 9,
+    "EQ": 3,
+    "EIF": 1,
+    "ILF": 4
+  },
+  "sensitivity": {
+    "ifpug_weights_ufc": 119,
+    "ifpug_weights_fp": 114.24,
+    "courts_excluded_ufc": 111,
+    "courts_excluded_fp": 106.56,
+    "all_average_ufc": 111
+  },
+  "ncloc_per_fp": 21.5,
+  "python_ncloc_per_fp": 18.7
+}

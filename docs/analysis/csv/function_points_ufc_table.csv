@@ -1,0 +1,6 @@
+type,name,simple_count,simple_weight,simple_points,average_count,average_weight,average_points,complex_count,complex_weight,complex_points,total_points
+EI,External inputs,0,3,0,2,4,8,2,6,12,20
+EO,External outputs,1,4,4,5,5,25,3,7,21,50
+EQ,External inquiries,1,3,3,2,4,8,0,6,0,11
+ILF,Internal logical files,4,5,20,0,7,0,0,10,0,20
+EIF,External interface files,0,7,0,0,10,0,1,15,15,15

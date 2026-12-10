@@ -1,0 +1,9 @@
+reference,type,booking_reference,customer,method,amount_sar,ledger_effect_sar,status,related_transaction,created_at
+TX-000016,refund,PD-00015,Hala Alzahrani,Bank transfer (simulated),240,-240,completed,TX-000015,2026-11-17 17:30:00
+TX-000037,refund,PD-00035,Sara Alsulami,Cash at front desk,150,-150,completed,TX-000036,2026-11-23 20:30:00
+TX-000048,refund,PD-00045,Dana Alshehri,Bank transfer (simulated),240,-240,completed,TX-000047,2026-11-28 10:30:00
+TX-000052,refund,PD-00048,Dana Alamri,Card terminal (simulated),90,-90,completed,TX-000051,2026-11-27 11:30:00
+TX-000075,refund,PD-00070,Noura Alotaibi,Cash at front desk,300,-300,completed,TX-000074,2026-12-04 23:30:00
+TX-000087,refund,PD-00081,Reem Alsulami,Bank transfer (simulated),180,-180,completed,TX-000086,2026-12-06 23:30:00
+TX-000089,refund,PD-00082,Majed Alharbi,Card terminal (simulated),300,-300,completed,TX-000088,2026-12-07 14:30:00
+TX-000126,refund,PD-00133,Demo Customer,Card terminal (simulated),220,-220,completed,TX-000125,2026-12-10 08:33:00

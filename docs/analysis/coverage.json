@@ -1,0 +1,233 @@
+{
+  "tool": "coverage.py 7.18.0",
+  "percent_combined": 97.25,
+  "statement_percent": 98.31,
+  "branch_percent": 92.66,
+  "totals": {
+    "statements": 1243,
+    "covered_statements": 1222,
+    "missing": 21,
+    "branches": 286,
+    "covered_branches": 265,
+    "partial_branches": 21
+  },
+  "files": [
+    {
+      "file": "app.py",
+      "statements": 30,
+      "missing": 1,
+      "branches": 6,
+      "partial_branches": 2,
+      "percent": 91.67,
+      "missing_lines": [
+        49
+      ]
+    },
+    {
+      "file": "padel_desk/__init__.py",
+      "statements": 1,
+      "missing": 0,
+      "branches": 0,
+      "partial_branches": 0,
+      "percent": 100.0,
+      "missing_lines": []
+    },
+    {
+      "file": "padel_desk/activity.py",
+      "statements": 9,
+      "missing": 0,
+      "branches": 0,
+      "partial_branches": 0,
+      "percent": 100.0,
+      "missing_lines": []
+    },
+    {
+      "file": "padel_desk/analytics.py",
+      "statements": 78,
+      "missing": 0,
+      "branches": 16,
+      "partial_branches": 0,
+      "percent": 100.0,
+      "missing_lines": []
+    },
+    {
+      "file": "padel_desk/bookings.py",
+      "statements": 142,
+      "missing": 0,
+      "branches": 50,
+      "partial_branches": 0,
+      "percent": 100.0,
+      "missing_lines": []
+    },
+    {
+      "file": "padel_desk/config.py",
+      "statements": 14,
+      "missing": 0,
+      "branches": 0,
+      "partial_branches": 0,
+      "percent": 100.0,
+      "missing_lines": []
+    },
+    {
+      "file": "padel_desk/db.py",
+      "statements": 27,
+      "missing": 0,
+      "branches": 4,
+      "partial_branches": 0,
+      "percent": 100.0,
+      "missing_lines": []
+    },
+    {
+      "file": "padel_desk/errors.py",
+      "statements": 9,
+      "missing": 0,
+      "branches": 0,
+      "partial_branches": 0,
+      "percent": 100.0,
+      "missing_lines": []
+    },
+    {
+      "file": "padel_desk/payments.py",
+      "statements": 57,
+      "missing": 0,
+      "branches": 20,
+      "partial_branches": 0,
+      "percent": 100.0,
+      "missing_lines": []
+    },
+    {
+      "file": "padel_desk/pricing.py",
+      "statements": 16,
+      "missing": 0,
+      "branches": 6,
+      "partial_branches": 0,
+      "percent": 100.0,
+      "missing_lines": []
+    },
+    {
+      "file": "padel_desk/seed.py",
+      "statements": 38,
+      "missing": 2,
+      "branches": 10,
+      "partial_branches": 0,
+      "percent": 95.83,
+      "missing_lines": [
+        61,
+        62
+      ]
+    },
+    {
+      "file": "padel_desk/settings.py",
+      "statements": 33,
+      "missing": 0,
+      "branches": 2,
+      "partial_branches": 0,
+      "percent": 100.0,
+      "missing_lines": []
+    },
+    {
+      "file": "padel_desk/validation.py",
+      "statements": 113,
+      "missing": 0,
+      "branches": 48,
+      "partial_branches": 0,
+      "percent": 100.0,
+      "missing_lines": []
+    },
+    {
+      "file": "padel_desk/web/__init__.py",
+      "statements": 0,
+      "missing": 0,
+      "branches": 0,
+      "partial_branches": 0,
+      "percent": 100.0,
+      "missing_lines": []
+    },
+    {
+      "file": "padel_desk/web/charts.py",
+      "statements": 70,
+      "missing": 4,
+      "branches": 26,
+      "partial_branches": 5,
+      "percent": 90.62,
+      "missing_lines": [
+        23,
+        30,
+        83,
+        111
+      ]
+    },
+    {
+      "file": "padel_desk/web/exports.py",
+      "statements": 28,
+      "missing": 0,
+      "branches": 4,
+      "partial_branches": 0,
+      "percent": 100.0,
+      "missing_lines": []
+    },
+    {
+      "file": "padel_desk/web/layout.py",
+      "statements": 52,
+      "missing": 0,
+      "branches": 4,
+      "partial_branches": 0,
+      "percent": 100.0,
+      "missing_lines": []
+    },
+    {
+      "file": "padel_desk/web/pages.py",
+      "statements": 128,
+      "missing": 4,
+      "branches": 20,
+      "partial_branches": 5,
+      "percent": 93.92,
+      "missing_lines": [
+        203,
+        367,
+        377,
+        384
+      ]
+    },
+    {
+      "file": "padel_desk/web/quality_page.py",
+      "statements": 71,
+      "missing": 3,
+      "branches": 14,
+      "partial_branches": 2,
+      "percent": 94.12,
+      "missing_lines": [
+        36,
+        176,
+        177
+      ]
+    },
+    {
+      "file": "padel_desk/web/reports.py",
+      "statements": 33,
+      "missing": 0,
+      "branches": 0,
+      "partial_branches": 0,
+      "percent": 100.0,
+      "missing_lines": []
+    },
+    {
+      "file": "padel_desk/web/server.py",
+      "statements": 294,
+      "missing": 7,
+      "branches": 56,
+      "partial_branches": 7,
+      "percent": 96.0,
+      "missing_lines": [
+        177,
+        238,
+        331,
+        404,
+        405,
+        409,
+        431
+      ]
+    }
+  ],
+  "text_report": "Name                             Stmts   Miss Branch BrPart  Cover   Missing\n----------------------------------------------------------------------------\napp.py                              30      1      6      2    92%   37->39, 49\npadel_desk\\__init__.py               1      0      0      0   100%\npadel_desk\\activity.py               9      0      0      0   100%\npadel_desk\\analytics.py             78      0     16      0   100%\npadel_desk\\bookings.py             142      0     50      0   100%\npadel_desk\\config.py                14      0      0      0   100%\npadel_desk\\db.py                    27      0      4      0   100%\npadel_desk\\errors.py                 9      0      0      0   100%\npadel_desk\\payments.py              57      0     20      0   100%\npadel_desk\\pricing.py               16      0      6      0   100%\npadel_desk\\seed.py                  38      2     10      0    96%   61-62\npadel_desk\\settings.py              33      0      2      0   100%\npadel_desk\\validation.py           113      0     48      0   100%\npadel_desk\\web\\__init__.py           0      0      0      0   100%\npadel_desk\\web\\charts.py            70      4     26      5    91%   21->20, 23, 30, 83, 111\npadel_desk\\web\\exports.py           28      0      4      0   100%\npadel_desk\\web\\layout.py            52      0      4      0   100%\npadel_desk\\web\\pages.py            128      4     20      5    94%   203, 367, 377, 379->381, 384\npadel_desk\\web\\quality_page.py      71      3     14      2    94%   36, 176-177\npadel_desk\\web\\reports.py           33      0      0      0   100%\npadel_desk\\web\\server.py           294      7     56      7    96%   41->44, 177, 238, 295->297, 331, 404-405, 409, 431\n----------------------------------------------------------------------------\nTOTAL                             1243     21    286     21    97%\n"
+}

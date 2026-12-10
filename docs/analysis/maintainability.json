@@ -1,0 +1,1962 @@
+{
+  "method": "Maintainability Index (course Chapter 6).\n\n    MI = 171 - 5.2 x ln(V) - 0.23 x CC - 16.2 x ln(LOC)\n\nV is the Halstead volume, CC the cyclomatic complexity and LOC the number\nof code lines (NCLOC) of the function. Course interpretation:\n85-100 highly maintainable, 65-85 moderately maintainable, below 65 low.\nValues above 100 are possible for very small functions and are reported\nunchanged. Functions with V = 0 (fewer than two distinct tokens) are skipped\nbecause ln(0) is undefined.\n",
+  "functions": [
+    {
+      "file": "app.py",
+      "function": "main",
+      "line": 18,
+      "V": 1324.56,
+      "CC": 5,
+      "NCLOC": 27,
+      "MI": 79.08,
+      "band": "moderate"
+    },
+    {
+      "file": "padel_desk/activity.py",
+      "function": "current_time",
+      "line": 6,
+      "V": 41.51,
+      "CC": 2,
+      "NCLOC": 2,
+      "MI": 139.94,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/activity.py",
+      "function": "timestamp",
+      "line": 11,
+      "V": 22.46,
+      "CC": 1,
+      "NCLOC": 2,
+      "MI": 143.36,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/activity.py",
+      "function": "log",
+      "line": 15,
+      "V": 70.31,
+      "CC": 1,
+      "NCLOC": 5,
+      "MI": 122.58,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/activity.py",
+      "function": "recent",
+      "line": 22,
+      "V": 41.21,
+      "CC": 1,
+      "NCLOC": 3,
+      "MI": 133.64,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/analytics.py",
+      "function": "_range_clause",
+      "line": 20,
+      "V": 207.45,
+      "CC": 4,
+      "NCLOC": 9,
+      "MI": 106.74,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/analytics.py",
+      "function": "summary",
+      "line": 31,
+      "V": 1081.21,
+      "CC": 9,
+      "NCLOC": 34,
+      "MI": 75.48,
+      "band": "moderate"
+    },
+    {
+      "file": "padel_desk/analytics.py",
+      "function": "_days",
+      "line": 72,
+      "V": 62.91,
+      "CC": 2,
+      "NCLOC": 5,
+      "MI": 122.93,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/analytics.py",
+      "function": "booking_trend",
+      "line": 79,
+      "V": 518.06,
+      "CC": 6,
+      "NCLOC": 16,
+      "MI": 92.2,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/analytics.py",
+      "function": "revenue_trend",
+      "line": 98,
+      "V": 549.68,
+      "CC": 5,
+      "NCLOC": 16,
+      "MI": 92.13,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/analytics.py",
+      "function": "court_utilization",
+      "line": 117,
+      "V": 544.55,
+      "CC": 4,
+      "NCLOC": 16,
+      "MI": 92.4,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/analytics.py",
+      "function": "popular_courts",
+      "line": 136,
+      "V": 237.74,
+      "CC": 3,
+      "NCLOC": 4,
+      "MI": 119.4,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/analytics.py",
+      "function": "hourly_demand",
+      "line": 142,
+      "V": 420.6,
+      "CC": 5,
+      "NCLOC": 9,
+      "MI": 102.84,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/analytics.py",
+      "function": "integrity_audit",
+      "line": 178,
+      "V": 345.0,
+      "CC": 3,
+      "NCLOC": 9,
+      "MI": 104.33,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/bookings.py",
+      "function": "list_courts",
+      "line": 16,
+      "V": 25.27,
+      "CC": 1,
+      "NCLOC": 2,
+      "MI": 142.75,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/bookings.py",
+      "function": "get_court",
+      "line": 20,
+      "V": 131.77,
+      "CC": 2,
+      "NCLOC": 6,
+      "MI": 116.13,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/bookings.py",
+      "function": "require_active_court",
+      "line": 28,
+      "V": 108.05,
+      "CC": 2,
+      "NCLOC": 6,
+      "MI": 117.16,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/bookings.py",
+      "function": "get_booking",
+      "line": 36,
+      "V": 116.69,
+      "CC": 2,
+      "NCLOC": 5,
+      "MI": 119.72,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/bookings.py",
+      "function": "find_conflicts",
+      "line": 43,
+      "V": 257.62,
+      "CC": 5,
+      "NCLOC": 12,
+      "MI": 100.73,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/bookings.py",
+      "function": "_conflict_error",
+      "line": 62,
+      "V": 38.05,
+      "CC": 1,
+      "NCLOC": 6,
+      "MI": 122.82,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/bookings.py",
+      "function": "quote",
+      "line": 70,
+      "V": 92.0,
+      "CC": 1,
+      "NCLOC": 4,
+      "MI": 124.8,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/bookings.py",
+      "function": "create_booking",
+      "line": 76,
+      "V": 1144.44,
+      "CC": 3,
+      "NCLOC": 30,
+      "MI": 78.59,
+      "band": "moderate"
+    },
+    {
+      "file": "padel_desk/bookings.py",
+      "function": "starts_at",
+      "line": 110,
+      "V": 57.36,
+      "CC": 1,
+      "NCLOC": 2,
+      "MI": 138.48,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/bookings.py",
+      "function": "ensure_modifiable",
+      "line": 114,
+      "V": 92.0,
+      "CC": 3,
+      "NCLOC": 6,
+      "MI": 117.77,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/bookings.py",
+      "function": "update_booking",
+      "line": 123,
+      "V": 1326.74,
+      "CC": 5,
+      "NCLOC": 33,
+      "MI": 75.82,
+      "band": "moderate"
+    },
+    {
+      "file": "padel_desk/bookings.py",
+      "function": "cancel_booking",
+      "line": 163,
+      "V": 573.26,
+      "CC": 3,
+      "NCLOC": 21,
+      "MI": 87.96,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/bookings.py",
+      "function": "search_bookings",
+      "line": 187,
+      "V": 799.86,
+      "CC": 7,
+      "NCLOC": 21,
+      "MI": 85.31,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/bookings.py",
+      "function": "slot_state",
+      "line": 211,
+      "V": 160.47,
+      "CC": 4,
+      "NCLOC": 8,
+      "MI": 109.99,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/bookings.py",
+      "function": "availability",
+      "line": 222,
+      "V": 884.55,
+      "CC": 8,
+      "NCLOC": 20,
+      "MI": 85.35,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/db.py",
+      "function": "connect",
+      "line": 116,
+      "V": 222.91,
+      "CC": 2,
+      "NCLOC": 9,
+      "MI": 106.83,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/db.py",
+      "function": "init_db",
+      "line": 128,
+      "V": 156.08,
+      "CC": 2,
+      "NCLOC": 8,
+      "MI": 110.59,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/db.py",
+      "function": "transaction",
+      "line": 140,
+      "V": 85.11,
+      "CC": 2,
+      "NCLOC": 8,
+      "MI": 113.74,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/errors.py",
+      "function": "__init__",
+      "line": 7,
+      "V": 59.79,
+      "CC": 2,
+      "NCLOC": 4,
+      "MI": 126.81,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/payments.py",
+      "function": "_next_reference",
+      "line": 14,
+      "V": 59.21,
+      "CC": 1,
+      "NCLOC": 3,
+      "MI": 131.75,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/payments.py",
+      "function": "process_payment",
+      "line": 19,
+      "V": 1106.12,
+      "CC": 7,
+      "NCLOC": 35,
+      "MI": 75.35,
+      "band": "moderate"
+    },
+    {
+      "file": "padel_desk/payments.py",
+      "function": "refund_captured_payment",
+      "line": 63,
+      "V": 485.97,
+      "CC": 2,
+      "NCLOC": 18,
+      "MI": 91.55,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/payments.py",
+      "function": "get_transaction",
+      "line": 88,
+      "V": 116.69,
+      "CC": 2,
+      "NCLOC": 8,
+      "MI": 112.1,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/payments.py",
+      "function": "list_transactions",
+      "line": 98,
+      "V": 427.35,
+      "CC": 5,
+      "NCLOC": 16,
+      "MI": 93.43,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/pricing.py",
+      "function": "is_peak",
+      "line": 10,
+      "V": 15.51,
+      "CC": 1,
+      "NCLOC": 2,
+      "MI": 145.29,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/pricing.py",
+      "function": "calculate_price",
+      "line": 14,
+      "V": 492.89,
+      "CC": 8,
+      "NCLOC": 11,
+      "MI": 98.07,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/pricing.py",
+      "function": "format_sar",
+      "line": 28,
+      "V": 2.0,
+      "CC": 1,
+      "NCLOC": 2,
+      "MI": 155.94,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/seed.py",
+      "function": "seed_demo_data",
+      "line": 21,
+      "V": 825.98,
+      "CC": 5,
+      "NCLOC": 15,
+      "MI": 91.05,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/seed.py",
+      "function": "_seed_one",
+      "line": 39,
+      "V": 1458.21,
+      "CC": 7,
+      "NCLOC": 25,
+      "MI": 79.36,
+      "band": "moderate"
+    },
+    {
+      "file": "padel_desk/settings.py",
+      "function": "env_bool",
+      "line": 22,
+      "V": 94.01,
+      "CC": 2,
+      "NCLOC": 3,
+      "MI": 129.12,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/settings.py",
+      "function": "env_int",
+      "line": 27,
+      "V": 112.59,
+      "CC": 2,
+      "NCLOC": 3,
+      "MI": 128.18,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/settings.py",
+      "function": "make_clock",
+      "line": 32,
+      "V": 135.93,
+      "CC": 2,
+      "NCLOC": 5,
+      "MI": 118.92,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/settings.py",
+      "function": "load",
+      "line": 55,
+      "V": 646.26,
+      "CC": 7,
+      "NCLOC": 13,
+      "MI": 94.19,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/settings.py",
+      "function": "clock",
+      "line": 51,
+      "V": 15.51,
+      "CC": 1,
+      "NCLOC": 2,
+      "MI": 145.29,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/validation.py",
+      "function": "_text",
+      "line": 19,
+      "V": 44.97,
+      "CC": 2,
+      "NCLOC": 2,
+      "MI": 139.52,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/validation.py",
+      "function": "clean_int",
+      "line": 24,
+      "V": 92.0,
+      "CC": 2,
+      "NCLOC": 5,
+      "MI": 120.95,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/validation.py",
+      "function": "clean_name",
+      "line": 32,
+      "V": 253.82,
+      "CC": 4,
+      "NCLOC": 9,
+      "MI": 105.69,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/validation.py",
+      "function": "clean_phone",
+      "line": 43,
+      "V": 123.19,
+      "CC": 2,
+      "NCLOC": 5,
+      "MI": 119.44,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/validation.py",
+      "function": "clean_notes",
+      "line": 50,
+      "V": 123.19,
+      "CC": 2,
+      "NCLOC": 5,
+      "MI": 119.44,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/validation.py",
+      "function": "parse_date",
+      "line": 57,
+      "V": 116.76,
+      "CC": 3,
+      "NCLOC": 8,
+      "MI": 111.87,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/validation.py",
+      "function": "clean_booking_date",
+      "line": 68,
+      "V": 199.04,
+      "CC": 4,
+      "NCLOC": 9,
+      "MI": 106.96,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/validation.py",
+      "function": "clean_start_hour",
+      "line": 79,
+      "V": 171.3,
+      "CC": 4,
+      "NCLOC": 8,
+      "MI": 109.65,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/validation.py",
+      "function": "clean_duration",
+      "line": 89,
+      "V": 159.91,
+      "CC": 4,
+      "NCLOC": 7,
+      "MI": 112.17,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/validation.py",
+      "function": "schedule_errors",
+      "line": 98,
+      "V": 216.22,
+      "CC": 3,
+      "NCLOC": 8,
+      "MI": 108.67,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/validation.py",
+      "function": "validate_booking",
+      "line": 109,
+      "V": 884.19,
+      "CC": 5,
+      "NCLOC": 24,
+      "MI": 83.09,
+      "band": "moderate"
+    },
+    {
+      "file": "padel_desk/validation.py",
+      "function": "clean_payment_method",
+      "line": 141,
+      "V": 101.95,
+      "CC": 2,
+      "NCLOC": 6,
+      "MI": 117.47,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/validation.py",
+      "function": "clean_filters",
+      "line": 149,
+      "V": 602.54,
+      "CC": 6,
+      "NCLOC": 12,
+      "MI": 96.08,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/validation.py",
+      "function": "clean_date_range",
+      "line": 164,
+      "V": 254.19,
+      "CC": 5,
+      "NCLOC": 8,
+      "MI": 107.37,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/web/charts.py",
+      "function": "_nice_max",
+      "line": 15,
+      "V": 217.13,
+      "CC": 4,
+      "NCLOC": 8,
+      "MI": 108.41,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/web/charts.py",
+      "function": "_divisions",
+      "line": 26,
+      "V": 84.0,
+      "CC": 3,
+      "NCLOC": 5,
+      "MI": 121.2,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/web/charts.py",
+      "function": "_data_table",
+      "line": 34,
+      "V": 176.42,
+      "CC": 4,
+      "NCLOC": 7,
+      "MI": 111.66,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/web/charts.py",
+      "function": "_grid",
+      "line": 43,
+      "V": 235.56,
+      "CC": 2,
+      "NCLOC": 11,
+      "MI": 103.29,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/web/charts.py",
+      "function": "_bar",
+      "line": 56,
+      "V": 146.72,
+      "CC": 1,
+      "NCLOC": 9,
+      "MI": 109.23,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/web/charts.py",
+      "function": "_legend",
+      "line": 68,
+      "V": 118.59,
+      "CC": 3,
+      "NCLOC": 6,
+      "MI": 116.45,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/web/charts.py",
+      "function": "bar_chart",
+      "line": 76,
+      "V": 1546.21,
+      "CC": 9,
+      "NCLOC": 25,
+      "MI": 78.6,
+      "band": "moderate"
+    },
+    {
+      "file": "padel_desk/web/charts.py",
+      "function": "hbar_list",
+      "line": 108,
+      "V": 359.41,
+      "CC": 7,
+      "NCLOC": 13,
+      "MI": 97.24,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/web/exports.py",
+      "function": "safe_cell",
+      "line": 24,
+      "V": 112.59,
+      "CC": 3,
+      "NCLOC": 4,
+      "MI": 123.29,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/web/exports.py",
+      "function": "to_csv",
+      "line": 34,
+      "V": 242.9,
+      "CC": 4,
+      "NCLOC": 7,
+      "MI": 109.99,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/web/exports.py",
+      "function": "bookings_csv",
+      "line": 43,
+      "V": 138.3,
+      "CC": 1,
+      "NCLOC": 10,
+      "MI": 107.84,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/web/exports.py",
+      "function": "transactions_csv",
+      "line": 56,
+      "V": 718.68,
+      "CC": 6,
+      "NCLOC": 11,
+      "MI": 96.57,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/web/exports.py",
+      "function": "utilisation_csv",
+      "line": 70,
+      "V": 296.13,
+      "CC": 2,
+      "NCLOC": 5,
+      "MI": 114.87,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/web/layout.py",
+      "function": "esc",
+      "line": 31,
+      "V": 60.92,
+      "CC": 2,
+      "NCLOC": 2,
+      "MI": 137.94,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/web/layout.py",
+      "function": "sar",
+      "line": 35,
+      "V": 31.7,
+      "CC": 2,
+      "NCLOC": 2,
+      "MI": 141.34,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/web/layout.py",
+      "function": "hour_label",
+      "line": 39,
+      "V": 2.0,
+      "CC": 1,
+      "NCLOC": 2,
+      "MI": 155.94,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/web/layout.py",
+      "function": "icon",
+      "line": 43,
+      "V": 8.0,
+      "CC": 1,
+      "NCLOC": 3,
+      "MI": 142.16,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/web/layout.py",
+      "function": "page",
+      "line": 48,
+      "V": 111.49,
+      "CC": 5,
+      "NCLOC": 33,
+      "MI": 88.69,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/web/layout.py",
+      "function": "notice_html",
+      "line": 83,
+      "V": 89.92,
+      "CC": 3,
+      "NCLOC": 6,
+      "MI": 117.89,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/web/layout.py",
+      "function": "badge",
+      "line": 106,
+      "V": 70.31,
+      "CC": 1,
+      "NCLOC": 3,
+      "MI": 130.86,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/web/layout.py",
+      "function": "kpi",
+      "line": 111,
+      "V": 38.05,
+      "CC": 2,
+      "NCLOC": 4,
+      "MI": 129.16,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/web/layout.py",
+      "function": "card",
+      "line": 117,
+      "V": 28.53,
+      "CC": 2,
+      "NCLOC": 3,
+      "MI": 135.32,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/web/layout.py",
+      "function": "empty_state",
+      "line": 122,
+      "V": 33.22,
+      "CC": 2,
+      "NCLOC": 4,
+      "MI": 129.87,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/web/layout.py",
+      "function": "table",
+      "line": 128,
+      "V": 218.72,
+      "CC": 5,
+      "NCLOC": 8,
+      "MI": 108.15,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/web/layout.py",
+      "function": "field_error",
+      "line": 138,
+      "V": 46.6,
+      "CC": 2,
+      "NCLOC": 3,
+      "MI": 132.77,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/web/layout.py",
+      "function": "described_by",
+      "line": 143,
+      "V": 33.22,
+      "CC": 2,
+      "NCLOC": 2,
+      "MI": 141.09,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/web/layout.py",
+      "function": "options",
+      "line": 147,
+      "V": 48.11,
+      "CC": 3,
+      "NCLOC": 4,
+      "MI": 127.71,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/web/layout.py",
+      "function": "hour_choices",
+      "line": 153,
+      "V": 74.01,
+      "CC": 2,
+      "NCLOC": 2,
+      "MI": 136.93,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/web/layout.py",
+      "function": "duration_choices",
+      "line": 157,
+      "V": 78.14,
+      "CC": 3,
+      "NCLOC": 3,
+      "MI": 129.85,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/web/pages.py",
+      "function": "time_range",
+      "line": 20,
+      "V": 2.0,
+      "CC": 1,
+      "NCLOC": 2,
+      "MI": 155.94,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/web/pages.py",
+      "function": "booking_link",
+      "line": 24,
+      "V": 2.0,
+      "CC": 1,
+      "NCLOC": 2,
+      "MI": 155.94,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/web/pages.py",
+      "function": "activity_list",
+      "line": 28,
+      "V": 99.4,
+      "CC": 3,
+      "NCLOC": 9,
+      "MI": 110.8,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/web/pages.py",
+      "function": "transactions_table",
+      "line": 39,
+      "V": 407.0,
+      "CC": 3,
+      "NCLOC": 8,
+      "MI": 105.38,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/web/pages.py",
+      "function": "_dashboard_kpis",
+      "line": 51,
+      "V": 943.8,
+      "CC": 2,
+      "NCLOC": 23,
+      "MI": 84.13,
+      "band": "moderate"
+    },
+    {
+      "file": "padel_desk/web/pages.py",
+      "function": "_dashboard_charts",
+      "line": 76,
+      "V": 811.96,
+      "CC": 6,
+      "NCLOC": 12,
+      "MI": 94.53,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/web/pages.py",
+      "function": "court_label",
+      "line": 90,
+      "V": 39.86,
+      "CC": 2,
+      "NCLOC": 2,
+      "MI": 140.15,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/web/pages.py",
+      "function": "_dashboard_tables",
+      "line": 94,
+      "V": 1176.82,
+      "CC": 4,
+      "NCLOC": 14,
+      "MI": 90.56,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/web/pages.py",
+      "function": "dashboard",
+      "line": 110,
+      "V": 228.23,
+      "CC": 1,
+      "NCLOC": 25,
+      "MI": 90.39,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/web/pages.py",
+      "function": "courts_page",
+      "line": 139,
+      "V": 999.38,
+      "CC": 7,
+      "NCLOC": 52,
+      "MI": 69.46,
+      "band": "moderate"
+    },
+    {
+      "file": "padel_desk/web/pages.py",
+      "function": "_court_options",
+      "line": 195,
+      "V": 44.97,
+      "CC": 2,
+      "NCLOC": 3,
+      "MI": 132.95,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/web/pages.py",
+      "function": "_paid_edit_warning",
+      "line": 200,
+      "V": 72.0,
+      "CC": 3,
+      "NCLOC": 6,
+      "MI": 119.04,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/web/pages.py",
+      "function": "_form_labels",
+      "line": 208,
+      "V": 212.61,
+      "CC": 2,
+      "NCLOC": 7,
+      "MI": 111.15,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/web/pages.py",
+      "function": "_pricing_card",
+      "line": 218,
+      "V": 73.57,
+      "CC": 2,
+      "NCLOC": 12,
+      "MI": 107.93,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/web/pages.py",
+      "function": "booking_form",
+      "line": 232,
+      "V": 380.39,
+      "CC": 3,
+      "NCLOC": 56,
+      "MI": 74.21,
+      "band": "moderate"
+    },
+    {
+      "file": "padel_desk/web/pages.py",
+      "function": "bookings_list",
+      "line": 292,
+      "V": 598.61,
+      "CC": 10,
+      "NCLOC": 29,
+      "MI": 80.9,
+      "band": "moderate"
+    },
+    {
+      "file": "padel_desk/web/pages.py",
+      "function": "_booking_facts",
+      "line": 325,
+      "V": 72.0,
+      "CC": 3,
+      "NCLOC": 20,
+      "MI": 99.54,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/web/pages.py",
+      "function": "_payment_card",
+      "line": 350,
+      "V": 108.05,
+      "CC": 3,
+      "NCLOC": 12,
+      "MI": 105.71,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/web/pages.py",
+      "function": "_modify_card",
+      "line": 364,
+      "V": 77.66,
+      "CC": 2,
+      "NCLOC": 9,
+      "MI": 112.31,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/web/pages.py",
+      "function": "_booking_actions",
+      "line": 375,
+      "V": 253.82,
+      "CC": 4,
+      "NCLOC": 12,
+      "MI": 101.03,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/web/pages.py",
+      "function": "booking_detail",
+      "line": 389,
+      "V": 120.93,
+      "CC": 1,
+      "NCLOC": 10,
+      "MI": 108.53,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/web/pages.py",
+      "function": "payments_page",
+      "line": 403,
+      "V": 549.19,
+      "CC": 4,
+      "NCLOC": 30,
+      "MI": 82.18,
+      "band": "moderate"
+    },
+    {
+      "file": "padel_desk/web/quality_page.py",
+      "function": "kind_tag",
+      "line": 19,
+      "V": 2.0,
+      "CC": 1,
+      "NCLOC": 2,
+      "MI": 155.94,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/web/quality_page.py",
+      "function": "met_badge",
+      "line": 27,
+      "V": 15.51,
+      "CC": 1,
+      "NCLOC": 2,
+      "MI": 145.29,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/web/quality_page.py",
+      "function": "load",
+      "line": 31,
+      "V": 235.53,
+      "CC": 3,
+      "NCLOC": 8,
+      "MI": 108.22,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/web/quality_page.py",
+      "function": "_headline",
+      "line": 41,
+      "V": 260.06,
+      "CC": 1,
+      "NCLOC": 12,
+      "MI": 101.6,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/web/quality_page.py",
+      "function": "_gqm_section",
+      "line": 55,
+      "V": 444.68,
+      "CC": 4,
+      "NCLOC": 17,
+      "MI": 92.48,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/web/quality_page.py",
+      "function": "_loc_section",
+      "line": 74,
+      "V": 832.16,
+      "CC": 3,
+      "NCLOC": 12,
+      "MI": 95.09,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/web/quality_page.py",
+      "function": "_fp_section",
+      "line": 88,
+      "V": 778.19,
+      "CC": 4,
+      "NCLOC": 17,
+      "MI": 89.57,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/web/quality_page.py",
+      "function": "_cocomo_section",
+      "line": 107,
+      "V": 356.72,
+      "CC": 2,
+      "NCLOC": 10,
+      "MI": 102.68,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/web/quality_page.py",
+      "function": "_halstead_section",
+      "line": 119,
+      "V": 495.42,
+      "CC": 2,
+      "NCLOC": 7,
+      "MI": 106.75,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/web/quality_page.py",
+      "function": "_cc_section",
+      "line": 128,
+      "V": 790.14,
+      "CC": 4,
+      "NCLOC": 16,
+      "MI": 90.47,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/web/quality_page.py",
+      "function": "_tests_section",
+      "line": 146,
+      "V": 638.78,
+      "CC": 3,
+      "NCLOC": 12,
+      "MI": 96.46,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/web/quality_page.py",
+      "function": "_runtime_section",
+      "line": 160,
+      "V": 315.37,
+      "CC": 3,
+      "NCLOC": 11,
+      "MI": 101.54,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/web/quality_page.py",
+      "function": "render",
+      "line": 173,
+      "V": 463.01,
+      "CC": 5,
+      "NCLOC": 30,
+      "MI": 82.83,
+      "band": "moderate"
+    },
+    {
+      "file": "padel_desk/web/reports.py",
+      "function": "_period_kpis",
+      "line": 10,
+      "V": 553.96,
+      "CC": 1,
+      "NCLOC": 11,
+      "MI": 99.08,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/web/reports.py",
+      "function": "_trend_charts",
+      "line": 23,
+      "V": 909.58,
+      "CC": 7,
+      "NCLOC": 14,
+      "MI": 91.21,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/web/reports.py",
+      "function": "_utilisation_section",
+      "line": 39,
+      "V": 707.45,
+      "CC": 4,
+      "NCLOC": 10,
+      "MI": 98.66,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/web/reports.py",
+      "function": "_demand_chart",
+      "line": 51,
+      "V": 182.84,
+      "CC": 3,
+      "NCLOC": 5,
+      "MI": 117.15,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/web/reports.py",
+      "function": "_audit_table",
+      "line": 62,
+      "V": 285.0,
+      "CC": 3,
+      "NCLOC": 5,
+      "MI": 114.84,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/web/reports.py",
+      "function": "reports_page",
+      "line": 69,
+      "V": 249.98,
+      "CC": 1,
+      "NCLOC": 35,
+      "MI": 84.46,
+      "band": "moderate"
+    },
+    {
+      "file": "padel_desk/web/server.py",
+      "function": "redirect",
+      "line": 40,
+      "V": 135.71,
+      "CC": 3,
+      "NCLOC": 5,
+      "MI": 118.7,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/web/server.py",
+      "function": "notice_from",
+      "line": 47,
+      "V": 114.45,
+      "CC": 3,
+      "NCLOC": 5,
+      "MI": 119.59,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/web/server.py",
+      "function": "first_values",
+      "line": 54,
+      "V": 60.92,
+      "CC": 2,
+      "NCLOC": 2,
+      "MI": 137.94,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/web/server.py",
+      "function": "csv_response",
+      "line": 270,
+      "V": 55.51,
+      "CC": 1,
+      "NCLOC": 3,
+      "MI": 132.09,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/web/server.py",
+      "function": "json_response",
+      "line": 275,
+      "V": 39.86,
+      "CC": 1,
+      "NCLOC": 2,
+      "MI": 140.38,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/web/server.py",
+      "function": "not_found",
+      "line": 279,
+      "V": 92.0,
+      "CC": 1,
+      "NCLOC": 3,
+      "MI": 129.46,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/web/server.py",
+      "function": "server_error",
+      "line": 284,
+      "V": 98.1,
+      "CC": 1,
+      "NCLOC": 4,
+      "MI": 124.46,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/web/server.py",
+      "function": "static_file",
+      "line": 290,
+      "V": 395.92,
+      "CC": 6,
+      "NCLOC": 9,
+      "MI": 102.92,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/web/server.py",
+      "function": "forbidden",
+      "line": 335,
+      "V": 64.53,
+      "CC": 1,
+      "NCLOC": 3,
+      "MI": 131.3,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/web/server.py",
+      "function": "make_server",
+      "line": 440,
+      "V": 297.25,
+      "CC": 1,
+      "NCLOC": 10,
+      "MI": 103.86,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/web/server.py",
+      "function": "__init__",
+      "line": 33,
+      "V": 155.59,
+      "CC": 3,
+      "NCLOC": 5,
+      "MI": 117.99,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/web/server.py",
+      "function": "__init__",
+      "line": 61,
+      "V": 1033.15,
+      "CC": 1,
+      "NCLOC": 24,
+      "MI": 83.2,
+      "band": "moderate"
+    },
+    {
+      "file": "padel_desk/web/server.py",
+      "function": "handle",
+      "line": 86,
+      "V": 496.09,
+      "CC": 6,
+      "NCLOC": 12,
+      "MI": 97.09,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/web/server.py",
+      "function": "dashboard",
+      "line": 100,
+      "V": 356.12,
+      "CC": 1,
+      "NCLOC": 6,
+      "MI": 111.19,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/web/server.py",
+      "function": "courts",
+      "line": 107,
+      "V": 255.41,
+      "CC": 2,
+      "NCLOC": 5,
+      "MI": 115.64,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/web/server.py",
+      "function": "new_booking",
+      "line": 113,
+      "V": 360.0,
+      "CC": 1,
+      "NCLOC": 7,
+      "MI": 108.64,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/web/server.py",
+      "function": "create_booking",
+      "line": 121,
+      "V": 165.0,
+      "CC": 2,
+      "NCLOC": 7,
+      "MI": 112.47,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/web/server.py",
+      "function": "_form_error",
+      "line": 129,
+      "V": 267.19,
+      "CC": 2,
+      "NCLOC": 5,
+      "MI": 115.41,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/web/server.py",
+      "function": "bookings_list",
+      "line": 135,
+      "V": 150.12,
+      "CC": 1,
+      "NCLOC": 5,
+      "MI": 118.64,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/web/server.py",
+      "function": "booking_detail",
+      "line": 141,
+      "V": 613.17,
+      "CC": 2,
+      "NCLOC": 17,
+      "MI": 91.27,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/web/server.py",
+      "function": "edit_booking",
+      "line": 159,
+      "V": 375.08,
+      "CC": 2,
+      "NCLOC": 9,
+      "MI": 104.12,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/web/server.py",
+      "function": "update_booking",
+      "line": 169,
+      "V": 393.59,
+      "CC": 4,
+      "NCLOC": 11,
+      "MI": 100.16,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/web/server.py",
+      "function": "cancel_booking",
+      "line": 181,
+      "V": 282.49,
+      "CC": 4,
+      "NCLOC": 11,
+      "MI": 101.89,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/web/server.py",
+      "function": "pay_booking",
+      "line": 193,
+      "V": 285.0,
+      "CC": 4,
+      "NCLOC": 10,
+      "MI": 103.39,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/web/server.py",
+      "function": "payments",
+      "line": 204,
+      "V": 461.25,
+      "CC": 5,
+      "NCLOC": 9,
+      "MI": 102.36,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/web/server.py",
+      "function": "_report_range",
+      "line": 214,
+      "V": 129.27,
+      "CC": 1,
+      "NCLOC": 4,
+      "MI": 123.03,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/web/server.py",
+      "function": "reports",
+      "line": 219,
+      "V": 97.67,
+      "CC": 1,
+      "NCLOC": 3,
+      "MI": 129.15,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/web/server.py",
+      "function": "export_bookings",
+      "line": 223,
+      "V": 89.86,
+      "CC": 1,
+      "NCLOC": 3,
+      "MI": 129.58,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/web/server.py",
+      "function": "export_utilisation",
+      "line": 227,
+      "V": 89.86,
+      "CC": 1,
+      "NCLOC": 4,
+      "MI": 124.92,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/web/server.py",
+      "function": "export_transactions",
+      "line": 232,
+      "V": 491.14,
+      "CC": 7,
+      "NCLOC": 10,
+      "MI": 99.87,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/web/server.py",
+      "function": "quality",
+      "line": 244,
+      "V": 39.86,
+      "CC": 1,
+      "NCLOC": 2,
+      "MI": 140.38,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/web/server.py",
+      "function": "flowgraph_image",
+      "line": 247,
+      "V": 147.16,
+      "CC": 2,
+      "NCLOC": 5,
+      "MI": 118.51,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/web/server.py",
+      "function": "api_quote",
+      "line": 253,
+      "V": 684.92,
+      "CC": 7,
+      "NCLOC": 11,
+      "MI": 96.59,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/web/server.py",
+      "function": "health",
+      "line": 265,
+      "V": 121.01,
+      "CC": 1,
+      "NCLOC": 3,
+      "MI": 128.03,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/web/server.py",
+      "function": "__init__",
+      "line": 315,
+      "V": 59.79,
+      "CC": 1,
+      "NCLOC": 4,
+      "MI": 127.04,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/web/server.py",
+      "function": "allow",
+      "line": 320,
+      "V": 474.06,
+      "CC": 7,
+      "NCLOC": 13,
+      "MI": 95.8,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/web/server.py",
+      "function": "do_GET",
+      "line": 346,
+      "V": 11.61,
+      "CC": 1,
+      "NCLOC": 2,
+      "MI": 146.79,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/web/server.py",
+      "function": "do_POST",
+      "line": 349,
+      "V": 11.61,
+      "CC": 1,
+      "NCLOC": 2,
+      "MI": 146.79,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/web/server.py",
+      "function": "client_address_key",
+      "line": 352,
+      "V": 153.73,
+      "CC": 3,
+      "NCLOC": 5,
+      "MI": 118.05,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/web/server.py",
+      "function": "cross_site",
+      "line": 358,
+      "V": 162.52,
+      "CC": 3,
+      "NCLOC": 5,
+      "MI": 117.76,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/web/server.py",
+      "function": "_guard_post",
+      "line": 365,
+      "V": 137.61,
+      "CC": 3,
+      "NCLOC": 7,
+      "MI": 113.18,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/web/server.py",
+      "function": "_dispatch",
+      "line": 373,
+      "V": 876.51,
+      "CC": 10,
+      "NCLOC": 21,
+      "MI": 84.14,
+      "band": "moderate"
+    },
+    {
+      "file": "padel_desk/web/server.py",
+      "function": "_discard_body",
+      "line": 395,
+      "V": 287.34,
+      "CC": 5,
+      "NCLOC": 11,
+      "MI": 101.57,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/web/server.py",
+      "function": "_read_form",
+      "line": 413,
+      "V": 240.44,
+      "CC": 3,
+      "NCLOC": 7,
+      "MI": 110.28,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/web/server.py",
+      "function": "_send",
+      "line": 421,
+      "V": 264.7,
+      "CC": 2,
+      "NCLOC": 7,
+      "MI": 110.01,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/web/server.py",
+      "function": "log_message",
+      "line": 429,
+      "V": 55.51,
+      "CC": 2,
+      "NCLOC": 3,
+      "MI": 131.86,
+      "band": "high"
+    }
+  ],
+  "modules": [
+    {
+      "file": "app.py",
+      "functions": 1,
+      "avg_V": 1324.6,
+      "avg_CC": 5.0,
+      "avg_NCLOC": 27.0,
+      "MI": 79.08,
+      "band": "moderate"
+    },
+    {
+      "file": "padel_desk/activity.py",
+      "functions": 4,
+      "avg_V": 43.9,
+      "avg_CC": 1.25,
+      "avg_NCLOC": 3.0,
+      "MI": 133.25,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/analytics.py",
+      "functions": 9,
+      "avg_V": 440.8,
+      "avg_CC": 4.56,
+      "avg_NCLOC": 13.1,
+      "MI": 96.6,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/bookings.py",
+      "functions": 15,
+      "avg_V": 387.2,
+      "avg_CC": 3.2,
+      "avg_NCLOC": 12.1,
+      "MI": 98.84,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/db.py",
+      "functions": 3,
+      "avg_V": 154.7,
+      "avg_CC": 2.0,
+      "avg_NCLOC": 8.3,
+      "MI": 109.98,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/errors.py",
+      "functions": 1,
+      "avg_V": 59.8,
+      "avg_CC": 2.0,
+      "avg_NCLOC": 4.0,
+      "MI": 126.81,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/payments.py",
+      "functions": 5,
+      "avg_V": 439.1,
+      "avg_CC": 3.4,
+      "avg_NCLOC": 16.0,
+      "MI": 93.66,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/pricing.py",
+      "functions": 3,
+      "avg_V": 170.1,
+      "avg_CC": 3.33,
+      "avg_NCLOC": 5.0,
+      "MI": 117.45,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/seed.py",
+      "functions": 2,
+      "avg_V": 1142.1,
+      "avg_CC": 6.0,
+      "avg_NCLOC": 20.0,
+      "MI": 84.48,
+      "band": "moderate"
+    },
+    {
+      "file": "padel_desk/settings.py",
+      "functions": 5,
+      "avg_V": 200.9,
+      "avg_CC": 2.8,
+      "avg_NCLOC": 5.2,
+      "MI": 116.07,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/validation.py",
+      "functions": 14,
+      "avg_V": 238.8,
+      "avg_CC": 3.43,
+      "avg_NCLOC": 8.3,
+      "MI": 107.48,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/web/charts.py",
+      "functions": 8,
+      "avg_V": 360.5,
+      "avg_CC": 4.12,
+      "avg_NCLOC": 10.5,
+      "MI": 101.34,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/web/exports.py",
+      "functions": 5,
+      "avg_V": 301.7,
+      "avg_CC": 3.2,
+      "avg_NCLOC": 7.4,
+      "MI": 108.15,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/web/layout.py",
+      "functions": 16,
+      "avg_V": 60.8,
+      "avg_CC": 2.38,
+      "avg_NCLOC": 5.2,
+      "MI": 122.23,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/web/pages.py",
+      "functions": 22,
+      "avg_V": 330.6,
+      "avg_CC": 3.14,
+      "avg_NCLOC": 16.1,
+      "MI": 95.06,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/web/quality_page.py",
+      "functions": 13,
+      "avg_V": 432.9,
+      "avg_CC": 2.77,
+      "avg_NCLOC": 12.0,
+      "MI": 98.54,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/web/reports.py",
+      "functions": 6,
+      "avg_V": 481.5,
+      "avg_CC": 3.17,
+      "avg_NCLOC": 13.3,
+      "MI": 96.19,
+      "band": "high"
+    },
+    {
+      "file": "padel_desk/web/server.py",
+      "functions": 46,
+      "avg_V": 252.8,
+      "avg_CC": 2.67,
+      "avg_NCLOC": 7.0,
+      "MI": 110.14,
+      "band": "high"
+    }
+  ],
+  "summary": {
+    "functions_measured": 178,
+    "functions_skipped": 0,
+    "mean_MI": 112.16,
+    "min_MI": 69.46,
+    "min_function": "courts_page",
+    "bands": {
+      "high": 161,
+      "moderate": 17,
+      "low": 0
+    },
+    "share_at_least_65": 1.0
+  }
+}

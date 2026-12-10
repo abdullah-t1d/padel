@@ -1,0 +1,22 @@
+id,type,name,dets,ftrs,rets,complexity,weight,requirements,dets_list,ftrs_list,note
+EI1,EI,Create booking,9,3,,complex,6,"FR3, FR4, FR5, FR6","court, date, start time, duration, customer name, mobile, notes, confirm action, validation/confirmation message","Bookings, Courts, Activity log",
+EI2,EI,Edit booking,10,4,,complex,6,FR7,booking reference + the nine DETs of Create booking,"Bookings, Courts, Payment ledger, Activity log",
+EI3,EI,Cancel booking (with automatic refund),3,3,,average,4,"FR9, FR12, FR13","booking reference, cancel action, result message","Bookings, Payment ledger, Activity log",
+EI4,EI,Record simulated payment,4,3,,average,4,"FR10, FR11","booking reference, payment method, pay action, result message","Bookings, Payment ledger, Activity log",
+EO1,EO,"Dashboard (derived KPIs, trends, utilisation)",34,4,,complex,7,"FR15, FR16","12 KPI values, trend day/count, revenue day/collected/refunded, utilisation court/%, popular court/surface/bookings/hours/value, upcoming booking columns, activity items, transaction columns","Bookings, Courts, Payment ledger, Activity log",
+EO2,EO,Reports and analytics for a period,32,4,,complex,7,"FR17, FR18","date range, 8 period KPIs, booking and revenue trends, utilisation table (8 columns), hourly demand, audit checks, activity log","Bookings, Courts, Payment ledger, Activity log",
+EO3,EO,Bookings CSV export,16,2,,average,5,FR19,"date from, date to, 14 exported columns (reference, court, surface, date, start, end, hours, customer, phone, price, status, payment status, created, updated)","Bookings, Courts",
+EO4,EO,Court availability grid,10,2,,average,5,"FR1, FR2","date, court name, surface, off-peak rate, peak rate, court status, hour, slot state, booking reference, free hours (derived)","Courts, Bookings",
+EO5,EO,Price quote (calculated price),7,1,,simple,4,FR5,"court, start time, duration, total, hour, hourly rate, peak flag",Courts,
+EO6,EO,Payments page with totals and reconciliation,18,2,,average,5,"FR14, FR18","type/from/to filters, 4 totals, reconciliation result, 8 transaction columns, transaction count","Payment ledger, Bookings",
+EO7,EO,Booking details with price breakdown,21,4,,complex,7,"FR5, FR8","10 booking fields, breakdown hour/rate type/price/total, transaction list, history list, available actions","Bookings, Courts, Payment ledger, Activity log",
+EO8,EO,Payments and refunds CSV export,13,2,,average,5,FR19,"type filter (all / payments / refunds), date from, date to, 10 exported columns including the derived signed ledger effect and the reversed payment reference","Payment ledger, Bookings","The refunds-only and payments-only downloads use the same processing logic with a filter value, so they are counted once (IFPUG uniqueness rule)."
+EO9,EO,Court utilisation CSV export,12,2,,average,5,FR19,"date from, date to, court, surface, status, bookings, booked hours, capacity, utilisation % (derived), booked value, period start, period end","Courts, Bookings",
+EQ1,EQ,Search and filter bookings,15,2,,average,4,FR8,"search text, status, payment, court, date from, date to + 9 result columns","Bookings, Courts",
+EQ2,EQ,View activity log,3,1,,simple,3,FR20,"time, action, details",Activity log,
+EQ3,EQ,View software quality metrics,30,1,,average,4,FR22,"GQM goals/questions/metrics/targets/results, LOC, FP, COCOMO, Halstead, CC, test and coverage figures",Measurement results (external file),
+ILF1,ILF,Bookings,15,,1,simple,5,FR3-FR9,"id, reference, court, customer name, phone, date, start, end, price, status, payment status, notes, created, updated, cancelled",,"Maintained by EI1, EI2, EI3, EI4."
+ILF2,ILF,Payment ledger (transactions),10,,1,simple,5,FR10-FR14,"id, reference, booking, kind, method, amount, status, idempotency key, related payment, created",,"Maintained by EI2, EI3, EI4."
+ILF3,ILF,Activity log,6,,1,simple,5,FR20,"id, time, action, entity, entity id, details",,Written by every EI.
+ILF4,ILF,Courts,6,,1,simple,5,FR1,"id, name, surface, off-peak rate, peak rate, status",,A logical master file inside the boundary (course definition of an internal file). It is created at installation and has no maintenance screen; under strict IFPUG rules it could be excluded. See the sensitivity analysis.
+EIF1,EIF,Software measurement results,30,,8,complex,15,FR22,"LOC, Halstead, cyclomatic, FP, COCOMO, test, coverage and GQM values",,Produced and maintained by the separate measurement toolkit (quality/run_all.py) and only read by the application.

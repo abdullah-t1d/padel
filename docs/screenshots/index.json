@@ -1,0 +1,131 @@
+{
+  "captured_at": "2026-12-10T08:33",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "device_scale_factor": 2,
+  "data": "fictional demonstration data (seed 415) on a temporary database",
+  "screenshots": [
+    {
+      "file": "01-dashboard.png",
+      "caption": "Dashboard: KPIs, trends, utilisation and recent activity",
+      "url": "/"
+    },
+    {
+      "file": "02-available-courts.png",
+      "caption": "Available courts: hourly availability grid with prices",
+      "url": "/courts?date=2026-12-11"
+    },
+    {
+      "file": "03-new-booking.png",
+      "caption": "New booking form",
+      "url": "/bookings/new"
+    },
+    {
+      "file": "04-manage-bookings.png",
+      "caption": "Manage bookings: search, filter and status badges",
+      "url": "/bookings"
+    },
+    {
+      "file": "05-booking-detail.png",
+      "caption": "Booking detail with payment and modification options",
+      "url": "/bookings/131"
+    },
+    {
+      "file": "06-payments.png",
+      "caption": "Payments and transactions ledger (simulated payments and refunds)",
+      "url": "/payments"
+    },
+    {
+      "file": "07-reports.png",
+      "caption": "Reports and analytics with integrity audit",
+      "url": "/reports"
+    },
+    {
+      "file": "08-quality-metrics.png",
+      "caption": "Software quality metrics: GQM, LOC, FP, COCOMO, Halstead, flowgraphs",
+      "url": "/quality"
+    },
+    {
+      "file": "09-validation-errors.png",
+      "caption": "Server-side validation: past start time, short name, invalid phone",
+      "url": "/bookings"
+    },
+    {
+      "file": "10-overlap-rejected.png",
+      "caption": "Overlapping booking rejected with a clear conflict message",
+      "url": "/bookings"
+    },
+    {
+      "file": "flow-01-dashboard-before.png",
+      "caption": "Before: dashboard totals",
+      "url": "/"
+    },
+    {
+      "file": "flow-02-courts-before.png",
+      "caption": "Before: court 3 free at 18:00 on 2026-12-13",
+      "url": "/courts?date=2026-12-13"
+    },
+    {
+      "file": "flow-03-booking-form-filled.png",
+      "caption": "Booking creation: form with live SAR price estimate",
+      "url": "/bookings/new"
+    },
+    {
+      "file": "flow-04-booking-created.png",
+      "caption": "After creation: confirmed and unpaid booking",
+      "url": "/bookings/133?success=Booking%20PD-00133%20confirmed.%20Amount%20due%3A%20SAR%20220."
+    },
+    {
+      "file": "flow-05-courts-after-booking.png",
+      "caption": "After creation: the slot is now unavailable",
+      "url": "/courts?date=2026-12-13"
+    },
+    {
+      "file": "flow-06-dashboard-after-booking.png",
+      "caption": "After creation: confirmed and unpaid counts increase",
+      "url": "/"
+    },
+    {
+      "file": "flow-07-payment-recorded.png",
+      "caption": "After payment: simulated card payment captured, booking paid",
+      "url": "/bookings/133?success=Simulated%20payment%20TX-000125%20of%20SAR%20220%20recorded."
+    },
+    {
+      "file": "flow-08-dashboard-after-payment.png",
+      "caption": "After payment: gross and net collected increase",
+      "url": "/"
+    },
+    {
+      "file": "flow-09-booking-cancelled-refunded.png",
+      "caption": "After cancellation: booking cancelled, payment refunded",
+      "url": "/bookings/133?success=Booking%20PD-00133%20cancelled%20and%20the%20slot%20released.%20SAR%20220%20was%20refunded%20%28simulated%29."
+    },
+    {
+      "file": "flow-10-payments-refund.png",
+      "caption": "Ledger: the automatic refund appears next to the original payment",
+      "url": "/payments"
+    },
+    {
+      "file": "flow-11-courts-slot-released.png",
+      "caption": "After cancellation: the slot is available again",
+      "url": "/courts?date=2026-12-13"
+    },
+    {
+      "file": "flow-12-dashboard-after-cancellation.png",
+      "caption": "After cancellation: refunded total, cancellation rate update",
+      "url": "/"
+    },
+    {
+      "file": "11-mobile-dashboard.png",
+      "caption": "Responsive layout: dashboard on a 390 px phone",
+      "url": "/"
+    },
+    {
+      "file": "12-mobile-new-booking.png",
+      "caption": "Responsive layout: booking form on a phone",
+      "url": "/bookings/new"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+measure,value
+threads,8
+operations,600
+elapsed_seconds,3.68
+throughput_rps,163.1
+failures,0
+failure_rate,0.0
+server_errors,0
+invalid_inputs,65
+invalid_inputs_rejected,65
+conflicts_attempted,63
+conflicts_rejected,63
+conflicts_skipped,9
+conflicts_released,1
+integrity_audit_passed,True

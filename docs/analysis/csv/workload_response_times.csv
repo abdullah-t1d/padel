@@ -1,0 +1,11 @@
+request,requests,mean_ms,median_ms,p95_ms,max_ms
+/,40,17.67,12.37,36.99,48.89
+/courts,40,12.57,7.89,27.13,29.31
+/bookings/new,40,11.67,5.49,25.93,36.62
+/bookings,40,17.85,13.6,34.26,39.3
+/bookings?status=confirmed&payment=paid,40,17.95,10.87,33.51,47.01
+/bookings/1,40,10.58,5.76,26.15,27.88
+/payments,40,20.21,16.29,34.28,49.86
+/reports,40,20.61,15.13,37.39,47.94
+/quality,40,17.57,12.04,35.63,38.09
+POST /bookings (create),40,13.71,10.64,29.83,36.19
