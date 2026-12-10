@@ -20,7 +20,7 @@ measurement techniques taught in the course.
 | **Instructor** | Dr. Mohammed Taher |
 | **Team** | Abdullah Alahmadi · Osama Alghamdi |
 | **Stack** | Python 3.12 standard library (`http.server`, `sqlite3`), HTML, CSS, a little JavaScript |
-| **Live demo** | _Not deployed yet. See [Deploying to Railway](#deploying-to-railway)._ |
+| **Live demo** | <https://padel-desk-production.up.railway.app> (hosted on Railway; fictional data, simulated payments) |
 
 > **Demonstration system.** All payments are simulated and all customer data is
 > fictional. The application never asks for, stores or transmits card
@@ -280,6 +280,20 @@ The repository also includes `requirements.txt` and `.python-version`
 4. Under **Settings → Networking**, select **Generate Domain**. Railway
    provides `PORT`, and the app binds to `0.0.0.0` automatically.
 5. Open `https://<your-domain>/health`. It should return `{"status": "ok", …}`.
+
+If the service was created with the Railway CLI, Railway may not apply
+`railway.json` on its own. In that case, set the start command
+(`python app.py`), the health check path (`/health`) and the restart policy
+under the service's **Settings → Deploy**.
+
+The live demo above was deployed this way and checked on 2026-12-10:
+- **Pages:** every page, the CSV exports and the flowgraph images return 200.
+- **Booking flow:** one booking went through creation, simulated payment, then
+  cancellation and refund, and the dashboard figures updated at each step.
+- **Rejected requests:** overlapping bookings return 409, invalid input 400,
+  cross-site POSTs 403, and the 61st POST in a minute 429.
+- **Persistence:** after a redeploy, the test booking was still there and the
+  demo data was not seeded a second time.
 
 Check your Railway plan's pricing before you deploy. Volumes and always-on
 services may need a paid plan or trial credit.
