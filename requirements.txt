@@ -1,0 +1,3 @@
+# Padel Desk has no third-party runtime dependencies: it uses only the
+# Python 3.12 standard library (http.server, sqlite3). This file exists so
+# hosting platforms such as Railway detect a Python application.

@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Runtime databases (never commit)
+*.db
+*.db-wal
+*.db-shm
+*.sqlite3
+
+# Coverage / tooling caches
+.coverage
+.coverage.*
+htmlcov/
+.pytest_cache/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

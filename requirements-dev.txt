@@ -1,0 +1,4 @@
+# Tools for tests, measurement and documentation (not needed at runtime).
+coverage>=7.4
+matplotlib>=3.8
+playwright>=1.44
