@@ -1,0 +1,51 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+
+      - name: Install measurement tools
+        run: python -m pip install "coverage>=7.4" "matplotlib>=3.8"
+
+      # Runs the full test suite under coverage, then recomputes LOC, Halstead,
+      # cyclomatic complexity, FP, COCOMO, MI and GQM. Quick mode reuses the
+      # committed workload and mutation results (the full run takes minutes).
+      - name: Tests, coverage and static metrics
+        run: python -m quality.run_all --quick
+
+      - name: Enforce quality thresholds
+        run: python -m quality.check_thresholds
+
+      - name: Smoke test the server with Railway-style settings
+        env:
+          PORT: "8080"
+          DATABASE_PATH: ${{ runner.temp }}/padel/padel.db
+          TRUST_PROXY: "true"
+        run: |
+          python app.py &
+          for i in $(seq 1 20); do curl -fs http://127.0.0.1:8080/health && break; sleep 1; done
+          curl -fs http://127.0.0.1:8080/ > /dev/null
+          test "$(curl -s -o /dev/null -w '%{http_code}' -X POST -H 'Origin: https://example.invalid' http://127.0.0.1:8080/bookings)" = "403"
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: quality-results
+          path: docs/analysis/
